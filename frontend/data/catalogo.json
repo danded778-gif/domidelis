@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-26-54",
-  "ultimaActualizacion": "2026-11-28T18:26:54.165Z",
+  "version": "v2026-11-28T18-27-20",
+  "ultimaActualizacion": "2026-11-28T18:27:20.503Z",
   "tiendas": [
     {
       "id": 1,
@@ -7216,22 +7216,22 @@
       "min": 0
     },
     {
+      "id": 416,
+      "id_producto": 817,
+      "grupo": "Presentación",
+      "nombre": "frijoles",
+      "precio": 0,
+      "tipo": "1",
+      "max": 1,
+      "min": 0
+    },
+    {
       "id": 415,
       "id_producto": 817,
       "grupo": "",
       "nombre": "Sopa",
       "precio": 5000,
       "tipo": "extra",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 416,
-      "id_producto": 817,
-      "grupo": "Presentación",
-      "nombre": "frijoles",
-      "precio": 0,
-      "tipo": "",
       "max": null,
       "min": 0
     },
