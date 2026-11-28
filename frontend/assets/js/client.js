@@ -540,6 +540,13 @@ function filtrarPorCategoria(nombreCategoria, e) {
     const elemento = e.currentTarget;
     categoriaActiva = nombreCategoria;
 
+    //------------------------------------------------------------------------------------------------------
+            // ★ ANALYTICS v1: interés por categoría ★
+    if (typeof gtag === 'function' && nombreCategoria && nombreCategoria !== 'Todas') {
+        gtag('event', 'ver_categoria', { categoria: nombreCategoria });
+    }
+//------------------------------------------------------------------------------------------------------
+
     document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
     if (elemento) elemento.classList.add('active');
 
@@ -993,6 +1000,16 @@ async function verProductoDestacado(productoId) {
         mostrarNotificacion("Producto no encontrado", "error");
         return;
     }
+    //------------------------------------------------------------------------------------------------------
+           // ★ ANALYTICS v1: clic en producto destacado (vitrina estrella) ★
+    if (typeof gtag === 'function') {
+        gtag('event', 'clic_producto_destacado', {
+            producto_id: String(prod.id),
+            producto_nombre: prod.nombre || '',
+            categoria: prod.categoria || ''
+        });
+    }
+//------------------------------------------------------------------------------------------------------
 
     if (!prod.tiendaId) {
         const tiendaConProducto = tiendas.find(t => t.productos && t.productos.some(p => String(p.id) === String(productoId)));
@@ -1307,17 +1324,6 @@ function agregarAlCarrito(producto, cantidadTipo, selecciones, extrasVacios) {
     }
 
     const carritoVacio = carrito.length === 0;
-
-    if (typeof gtag === 'function') {
-        gtag('event', 'agregar_carrito', {
-            'event_category': 'ecommerce',
-            'event_label': producto.nombre || 'producto_sin_nombre',
-            'producto_id': producto.id,
-            'precio': producto.precio,
-            'tienda': producto.tiendaNombre || 'sin_tienda'
-        });
-    }
-
     const precioBase = parseFloat(producto.precio) || 0;
     let complementosTotal = 0;
 
@@ -1328,6 +1334,19 @@ function agregarAlCarrito(producto, cantidadTipo, selecciones, extrasVacios) {
     });
 
     const precioUnitario = precioBase + complementosTotal;
+    //------------------------------------------------------------------------------------------------------
+   // ★ v4.8 — GA4: evento de agregar al carrito con valor monetario y moneda //
+    if (typeof gtag === 'function') {
+    gtag('event', 'agregar_carrito', {
+        'producto_id': String(producto.id),
+        'producto_nombre': producto.nombre || 'producto_sin_nombre',
+        'precio': Number(precioUnitario),
+        'value': Number(precioUnitario),      // ← nombre que GA4 entiende como importe
+        'currency': 'COP',                     // ← necesario para informes de ingresos
+        'tienda': producto.tiendaNombre || 'sin_tienda'
+    });
+}
+//----------------------------------------------------------------------------------------------------------
 
     const item = {
         id: producto.id,

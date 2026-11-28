@@ -1,110 +1,81 @@
 /* ==========================================================
    DOMIDELIS - RECORRIDO INICIAL + GUIA DEL CHAT DE DOMI IA
-   (ARCHIVO ARCHIVADO - NO ACTIVO)
+   (ACTIVO: se carga desde index.html -> assets/js/)
    ----------------------------------------------------------
-   ESTE ARCHIVO NO SE CARGA: no esta enlazado desde ninguna
-   pagina, ruta ni etiqueta <script>. Queda guardado en el
-   repositorio SOLO como respaldo, separado del codigo vivo.
+     - Sin tarjeta de recorrido ni botones (Siguiente / Anterior /
+     Saltar / "Entendido" eliminados): nada bloquea la pantalla
+     ni roba un tap. Toast y halo son pointer-events: none.
+   - Cada aviso se va SOLO: toast ~3 s, halo de refuerzo ~4 s.
+   - El recorrido ya no arrastra la pantalla (nada de
+     scrollIntoView): cada tip aparece cuando el usuario PASA
+     POR su seccion (la primera vez que esta a la vista),
+     en el orden del recorrido y una sola vez por persona.
 
-   Contenido (lo que antes vivia junto a la guia del carrito
-   en el archivo unico "GUIAS VISUALES (VERSION UNICA)"):
-   - El recorrido inicial: categorias -> destacados ->
-     tiendas -> DOMI IA.
-   - La guia dedicada del chat de DOMI IA (el mensajito con
-     "Entendido" que sale cada vez que se abre el chat).
+   Comportamiento:
+   1. TIPS DEL RECORRIDO (una vez, en orden): categorias ->
+      destacados -> tiendas -> DOMI IA. Se arman cuando el
+      catalogo esta listo y el usuario interactua por primera
+      vez (scroll o toque). Cada tip dispara al pasar por su
+      seccion; los banners de instalacion los aplazan.
+   2. Un solo toast a la vez. Si se abre el carrito, el
+      buscador, el menu movil o el chat, el tip se retira sin
+      quedar como visto: cuando ese algo se cierra, vuelve a
+      salir al pasar de nuevo por la seccion.
+   3. Al mostrarse los 4 tips (o saltarse los que no aplican)
+      queda guardado como recorrido visto y no vuelve.
+   4. GUIA DEL CHAT: la primera vez que se abre el chat de
+      DOMI IA sale el toast junto al panel y queda marcado
+      como visto SOLO al desvanecerse solo. Si se cerro el
+      chat antes de tiempo, vuelve en la proxima apertura.
+      Nunca se marca solo por abrir el chat.
+   5. En paginas sin catalogo (no hay secciones del inicio)
+      solo funciona la guia del chat; el archivo no estorba.
+   6. IDs de DOMI IA centralizados en SELECTOR_IA_*: si tu IA
+      usa otros IDs, cambialos ahi y todo se ajusta solo.
 
-   La guia del carrito (halo + "¡Producto agregado!") ya NO
-   esta aqui: es un archivo aparte y ACTIVO llamado
-   domidelis-guia-carrito.js. Los bloques marcados con ★
-   eran piezas de esa guia y se dejaron COMENTADOS (no se
-   borro nada) para poder recombinar todo algun dia.
-
-   COMO REACTIVAR ESTE ARCHIVO (si algun dia se quiere):
-   1. Agregar al HTML la etiqueta
-      <script src="domidelis-recorrido-guia-ia.js"></script>
-      o servirlo por la ruta que corresponda.
-   2. NO cargarlo a la vez que domidelis-guia-carrito.js
-      sin revisar antes: ambos comparten los IDs de estilos
-      y elementos (domidelis-guia-carrito-estilos,
-      domidelis-carrito-halo, domidelis-carrito-mensaje) y
-      el que se ejecuta segundo se apaga solo por el
-      chequeo de HALO_ID.
-
-   Comportamiento (igual que el original):
-   1. UN solo recorrido: categorias -> destacados -> tiendas
-      -> DOMI IA. Arranque rapido: sale con la PRIMERA
-      interaccion (scroll o toque) en cuanto el catalogo esta
-      listo y ningun banner de instalacion este visible.
-   2. Nada cierra el recorrido sin querer: tocar categorias,
-      productos o tiendas NO lo cierra. Solo "Saltar",
-      "Terminar" o la tecla ESC lo cierran.
-   3. Si se abre CUALQUIER cosa (carrito, buscador, menu
-      movil, chat de DOMI IA) el recorrido NO se acaba: se
-      OCULTA y sigue donde iba al cerrarse eso mismo.
-   4. Si el usuario entra a una categoria o a una tienda (o
-      cualquier vista que esconda el inicio), el recorrido
-      tambien se oculta y guarda el paso en que iba: al
-      volver al inicio aparece otra vez en el mismo paso.
-   5. GUIA DEDICADA DEL CHAT (el mensajito con "Entendido"):
-      aparece CADA VEZ que el usuario abre el chat de DOMI IA,
-      mientras el chat este abierto. Desaparece al pulsar
-      "Entendido" (o a los 12 segundos) y despues ya no vuelve.
-      Nunca se marca como vista solo por abrir el chat.
-   6. IDs de DOMI IA centralizados en las constantes
-      SELECTOR_IA_* de abajo: si tu IA usa otros IDs,
-      cambialos ahi y todo se ajusta solo.
+   El recorrido antiguo (tarjeta con botones, halos que
+   arrastraban la pantalla con scrollIntoView y guardado de
+   paso en sessionStorage) fue reemplazado a pedido del
+   usuario para unificar todo con el estandar del toast del
+   carrito; el codigo original queda en su respaldo.
    ========================================================== */
 
 (() => {
     'use strict';
 
     // =========================================================
-    // SECCION 1: IDENTIFICADORES Y CLAVES
+    // SECCION 1: IDENTIFICADORES, TIEMPOS Y CLAVES
     // =========================================================
 
-    const ESTILO_ID = 'domidelis-guia-carrito-estilos';
-    const HALO_ID = 'domidelis-carrito-halo';
-    const MENSAJE_ID = 'domidelis-carrito-mensaje';
+    const ESTILO_ID = 'domidelis-recorrido-ia-estilos';
+    const MENSAJE_ID = 'domidelis-recorrido-ia-mensaje';
     const RECORRIDO_HALO_ID = 'domidelis-recorrido-halo';
-    const RECORRIDO_CARD_ID = 'domidelis-recorrido-card';
 
-    // ★ La guia del carrito se separo a su propio archivo
-    // activo (domidelis-guia-carrito.js). Sus constantes
-    // eran estas; quedan anotadas por si algun dia se
-    // recombina todo en un solo archivo.
-    // const CLAVE_VISTA = 'domidelis_guia_carrito_v1_vista';
+    // Mismo estandar delivery del toast del carrito: el toast
+    // se va solo (aqui ~3 s, textos de guia un poco mas largos
+    // que el del carrito) y el halo de refuerzo se queda ~4 s.
+    const DURACION_TOAST_GUIA = 3000;
+    const DURACION_HALO_GUIA = 4000;
 
-    // ★ Clave nueva (v2): el mensajito del chat vuelve a salir
-    // para todos, tambien para quien lo marco como visto en
-    // pruebas anteriores sin haberlo visto de verdad.
+    // La guia del chat queda como vista al desvanecerse sola.
     const CLAVE_VISTA_IA = 'domidelis_guia_ia_v2_vista';
+    // El recorrido completo queda como visto al mostrar sus tips.
     const CLAVE_RECORRIDO = 'domidelis_recorrido_inicio_v2_visto';
-    // Paso en curso: sobrevive a los cambios de pagina de la
-    // misma pestana (entrada a tienda/categoria y regreso).
-    const CLAVE_RECORRIDO_PASO = 'domidelis_recorrido_paso';
 
-    // ★ Constantes de la guia del carrito (comentadas: viven
-    // en domidelis-guia-carrito.js).
-    // const DURACION_GUIA_CARRITO = 8000;
-    const DURACION_GUIA_IA = 12000;
-
-    // ★ Texto de la guia del carrito (comentado).
-    // const TEXTO_GUIA_CARRITO =
-    //     '¡Producto agregado! ☝️ Mira el carrito en la parte superior.';
     const TEXTO_GUIA_IA =
         'Este es DOMI IA. Pídele lo que necesitas: recomendaciones, armar tu pedido o resolver tus dudas.';
 
     // =========================================================
-    // SECCION 2: SELECTORES DE DOMI IA Y CAPAS
+    // SECCION 2: SELECTORES, CAPAS Y TIPS DEL RECORRIDO
     // =========================================================
 
-    // ★ DOMI IA — IDs centralizados. Si tu boton o panel usan
+    // DOMI IA — IDs centralizados. Si tu boton o panel usan
     // otros IDs, cambia SOLO estas tres constantes.
     const SELECTOR_IA_FLOTANTE = '#ia-float';
     const SELECTOR_IA_PANEL = '#ia-panel';
     const SELECTOR_IA_OVERLAY = '#ia-overlay';
 
-    // Capas que pausan las guias al abrirse. El menu movil
+    // Capas que aplazan tips y guias al abrirse. El menu movil
     // (header .nav-links) tambien: lo tapa todo.
     const SELECTORES_CAPAS = [
         ['#cart-panel', 'active'],
@@ -115,6 +86,41 @@
         ['header .nav-links', 'active'],
         [SELECTOR_IA_PANEL, 'abierta'],
         [SELECTOR_IA_OVERLAY, 'visible']
+    ];
+
+    // Banners de instalacion: mientras uno este visible, los
+    // tips del recorrido esperan (mismos IDs y clase "mostrar"
+    // que la app real).
+    const SELECTORES_BANNERS = [
+        '#install-banner',
+        '#install-manual-banner'
+    ];
+
+    // Tips del recorrido, EN ORDEN. alFinal: solo cuando todos
+    // los anteriores ya pasaron (el boton de DOMI IA es fijo,
+    // no se "pasa por el" scrolleando).
+    const TIPS_RECORRIDO = [
+        {
+            selector: '#categories-wrapper',
+            titulo: 'Explora por categorías',
+            texto: 'Elige una categoría y desliza para descubrir más.'
+        },
+        {
+            selector: '#productos-destacados-grid',
+            titulo: 'Productos estrella',
+            texto: 'Mira aquí algunas opciones destacadas para empezar.'
+        },
+        {
+            selector: '#stores-grid',
+            titulo: 'Encuentra una tienda',
+            texto: 'Explora las tiendas y toca una para ver su menú.'
+        },
+        {
+            selector: SELECTOR_IA_FLOTANTE,
+            titulo: 'Pide ayuda a DOMI IA',
+            texto: 'Tócala para pedir recomendaciones o armar tu pedido.',
+            alFinal: true
+        }
     ];
 
     // =========================================================
@@ -164,56 +170,21 @@
     // =========================================================
     // SECCION 4: INICIALIZACION
     // =========================================================
-    // (En el archivo unico esta funcion se llamaba
-    // iniciarGuiaCarrito; aqui se llama iniciarGuias porque
-    // la guia del carrito ya no vive en este archivo.)
 
     function iniciarGuias() {
-        const carrito = document.querySelector('#header-cart');
-        const listaCarrito = document.querySelector('#cart-items');
-
-        // Evitar inicializar dos veces. Si la pagina no tiene
-        // carrito, no interferimos con la aplicacion. (Este
-        // requisito venia del archivo unico, donde todo
-        // compartia el carrito como ancla.)
-        if (document.getElementById(HALO_ID)) return;
-        if (!carrito || !listaCarrito) return;
+        // Evitar inicializar dos veces (doble carga del script).
+        // A diferencia de la version antigua, NO exige carrito:
+        // este archivo ya no depende de el.
+        if (document.getElementById(ESTILO_ID)) return;
 
         // =====================================================
-        // SECCION 5: ESTILOS
+        // SECCION 5: ESTILOS (halo de recorrido + toast Opcion B)
         // =====================================================
 
         const estilos = document.createElement('style');
         estilos.id = ESTILO_ID;
 
         estilos.textContent = `
-            #${HALO_ID} {
-                position: fixed;
-                z-index: 99998;
-                pointer-events: none;
-                border: 3px solid #E63946;
-                border-radius: 50%;
-                box-shadow:
-                    0 0 0 7px rgba(230,57,70,.22),
-                    0 0 24px rgba(230,57,70,.55);
-                animation: domidelisPulso 1.2s ease-in-out infinite;
-                display: none;
-            }
-
-            #${HALO_ID}.activo {
-                display: block;
-            }
-
-            #${HALO_ID}::after {
-                content: '☝️';
-                position: absolute;
-                right: -12px;
-                bottom: -29px;
-                font-size: 29px;
-                filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
-                animation: domidelisDedo 0.7s ease-in-out infinite alternate;
-            }
-
             #${RECORRIDO_HALO_ID} {
                 position: fixed;
                 z-index: 99997;
@@ -224,7 +195,7 @@
                 box-shadow:
                     0 0 0 6px rgba(230,57,70,.16),
                     0 0 22px rgba(230,57,70,.4);
-                animation: domidelisPulso 1.2s ease-in-out infinite;
+                animation: domidelisRecorridoPulso 1.2s ease-in-out infinite;
             }
 
             #${RECORRIDO_HALO_ID}.activo {
@@ -234,6 +205,7 @@
             #${MENSAJE_ID} {
                 position: fixed;
                 z-index: 99999;
+                pointer-events: none;
                 width: max-content;
                 max-width: min(270px, calc(100vw - 24px));
                 padding: 12px 14px;
@@ -249,103 +221,26 @@
 
             #${MENSAJE_ID}.activo {
                 display: block;
+                animation: domidelisRecorridoEntra 0.22s ease-out;
             }
 
-            #${MENSAJE_ID} button {
-                display: block;
-                margin: 9px auto 0;
-                padding: 7px 13px;
-                border: 0;
-                border-radius: 8px;
-                background: #E63946;
-                color: #fff;
-                font: 600 12px system-ui, sans-serif;
-                cursor: pointer;
-            }
-
-            #${RECORRIDO_CARD_ID} {
-                position: fixed;
-                z-index: 99999;
-                display: none;
-                width: min(320px, calc(100vw - 24px));
-                padding: 14px;
-                box-sizing: border-box;
-                border: 1px solid rgba(230,57,70,.2);
-                border-radius: 14px;
-                background: #fff;
-                color: #252525;
-                box-shadow: 0 8px 28px rgba(0,0,0,.22);
-                font: 500 13px/1.45 Poppins, sans-serif;
-            }
-
-            #${RECORRIDO_CARD_ID}.activo {
-                display: block;
-            }
-
-            #${RECORRIDO_CARD_ID} .recorrido-progreso {
-                display: inline-block;
-                margin-bottom: 7px;
-                padding: 3px 8px;
-                border-radius: 20px;
-                background: rgba(230,57,70,.1);
+            #${MENSAJE_ID} strong {
                 color: #C62828;
-                font-size: 11px;
-                font-weight: 700;
             }
 
-            #${RECORRIDO_CARD_ID} strong {
-                display: block;
-                margin-bottom: 4px;
-                font-size: 14px;
-            }
-
-            #${RECORRIDO_CARD_ID} p {
-                margin: 0;
-            }
-
-            #${RECORRIDO_CARD_ID} .recorrido-acciones {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 8px;
-                margin-top: 12px;
-            }
-
-            #${RECORRIDO_CARD_ID} button {
-                min-height: 36px;
-                padding: 7px 10px;
-                border: 0;
-                border-radius: 8px;
-                background: transparent;
-                color: #5D4037;
-                font: 600 12px Poppins, sans-serif;
-                cursor: pointer;
-            }
-
-            #${RECORRIDO_CARD_ID} .recorrido-siguiente {
-                background: #E63946;
-                color: #fff;
-            }
-
-            #${RECORRIDO_CARD_ID} button:focus-visible {
-                outline: 3px solid #5D4037;
-                outline-offset: 2px;
-            }
-
-            @keyframes domidelisPulso {
+            @keyframes domidelisRecorridoPulso {
                 0%, 100% { transform: scale(.94); }
                 50% { transform: scale(1.08); }
             }
 
-            @keyframes domidelisDedo {
-                from { transform: translateY(0); }
-                to { transform: translateY(-5px); }
+            @keyframes domidelisRecorridoEntra {
+                from { opacity: 0; transform: translateY(-6px); }
+                to { opacity: 1; transform: translateY(0); }
             }
 
             @media (prefers-reduced-motion: reduce) {
-                #${HALO_ID},
-                #${HALO_ID}::after,
-                #${RECORRIDO_HALO_ID} {
+                #${RECORRIDO_HALO_ID},
+                #${MENSAJE_ID}.activo {
                     animation: none;
                 }
             }
@@ -356,121 +251,46 @@
         // =====================================================
         // SECCION 6: ELEMENTOS DE INTERFAZ
         // =====================================================
-        // Un solo halo y un solo mensaje compartidos: la guia
-        // del chat de DOMI IA reutiliza lo mismo (sin estilos
-        // ni elementos duplicados). El halo queda creado pero
-        // DORMIDO aqui: la guia del carrito, que era quien lo
-        // usaba, vive en domidelis-guia-carrito.js.
-
-        const halo = document.createElement('div');
-        halo.id = HALO_ID;
-        document.body.appendChild(halo);
-
-        const mensaje = document.createElement('div');
-        mensaje.id = MENSAJE_ID;
-
-        const textoGuia = document.createElement('span');
-        mensaje.appendChild(textoGuia);
-
-        const botonCerrar = document.createElement('button');
-        botonCerrar.type = 'button';
-        botonCerrar.textContent = 'Entendido';
-        mensaje.appendChild(botonCerrar);
-        document.body.appendChild(mensaje);
+        // Un solo halo (de recorrido, rectangular) y un solo
+        // toast compartidos por tips y guia del chat. El toast
+        // NO lleva boton y NO recibe toques (pointer-events:
+        // none). role="status" + aria-live para lectores de
+        // pantalla, igual que el toast del carrito.
 
         const recorridoHalo = document.createElement('div');
         recorridoHalo.id = RECORRIDO_HALO_ID;
         recorridoHalo.setAttribute('aria-hidden', 'true');
         document.body.appendChild(recorridoHalo);
 
-        const recorridoCard = document.createElement('section');
-        recorridoCard.id = RECORRIDO_CARD_ID;
-        recorridoCard.setAttribute('role', 'dialog');
-        recorridoCard.setAttribute('aria-modal', 'false');
-        recorridoCard.setAttribute('aria-live', 'polite');
-        recorridoCard.setAttribute('aria-label', 'Recorrido de DOMIDELIS');
+        const mensaje = document.createElement('div');
+        mensaje.id = MENSAJE_ID;
+        mensaje.setAttribute('role', 'status');
+        mensaje.setAttribute('aria-live', 'polite');
 
-        const progreso = document.createElement('span');
-        progreso.className = 'recorrido-progreso';
-        recorridoCard.appendChild(progreso);
-
-        const tituloRecorrido = document.createElement('strong');
-        recorridoCard.appendChild(tituloRecorrido);
-
-        const textoRecorrido = document.createElement('p');
-        recorridoCard.appendChild(textoRecorrido);
-
-        const accionesRecorrido = document.createElement('div');
-        accionesRecorrido.className = 'recorrido-acciones';
-
-        const botonSaltar = document.createElement('button');
-        botonSaltar.type = 'button';
-        botonSaltar.textContent = 'Saltar';
-        accionesRecorrido.appendChild(botonSaltar);
-
-        const navegacionRecorrido = document.createElement('div');
-        const botonAnterior = document.createElement('button');
-        botonAnterior.type = 'button';
-        botonAnterior.textContent = 'Anterior';
-        navegacionRecorrido.appendChild(botonAnterior);
-
-        const botonSiguiente = document.createElement('button');
-        botonSiguiente.type = 'button';
-        botonSiguiente.className = 'recorrido-siguiente';
-        botonSiguiente.textContent = 'Siguiente';
-        navegacionRecorrido.appendChild(botonSiguiente);
-
-        accionesRecorrido.appendChild(navegacionRecorrido);
-        recorridoCard.appendChild(accionesRecorrido);
-        document.body.appendChild(recorridoCard);
+        const textoToast = document.createElement('span');
+        mensaje.appendChild(textoToast);
+        document.body.appendChild(mensaje);
 
         // =====================================================
         // SECCION 7: ESTADO
         // =====================================================
 
-        let guiaFlotante = null;
-        let temporizador = null;
-        let recorridoActivo = false;
-        let recorridoSuspendido = false;
-        let pasosRecorrido = [];
-        let indiceRecorrido = 0;
-        let esperaPaso = 0;
-        // ★ guiaCarritoPendiente era el puente entre el
-        // recorrido y la guia del carrito. Comentado: esa
-        // guia ahora es independiente.
-        // let guiaCarritoPendiente = false;
+        let tipActivo = -1;          // indice del tip mostrandose
+        let guiaIAVisible = false;   // toast del chat mostrandose
+        let temporizadorToast = null;
+        let temporizadorHalo = null;
+        let recorridoArmado = false;
         let observadorCapas = null;
         let intervaloVisibilidad = null;
 
-        // =====================================================
-        // SECCION 8: UTILIDADES DE ESTADO DEL RECORRIDO
-        // =====================================================
-
-        function leerPasoGuardado() {
-            try {
-                const valor = sessionStorage.getItem(CLAVE_RECORRIDO_PASO);
-                if (valor === null) return null;
-                const indice = parseInt(valor, 10);
-                return Number.isFinite(indice) ? indice : null;
-            } catch (_) {
-                return null;
-            }
-        }
-
-        function guardarPasoActual() {
-            try {
-                sessionStorage.setItem(CLAVE_RECORRIDO_PASO, String(indiceRecorrido));
-            } catch (_) {}
-        }
-
-        function borrarPasoGuardado() {
-            try {
-                sessionStorage.removeItem(CLAVE_RECORRIDO_PASO);
-            } catch (_) {}
-        }
+        // Estado de cada tip: mostrado (leido completo) o
+        // saltado (no aplica: seccion sin contenido o boton de
+        // IA ausente).
+        const tipMostrado = TIPS_RECORRIDO.map(() => false);
+        const tipSaltado = TIPS_RECORRIDO.map(() => false);
 
         // =====================================================
-        // SECCION 9: CONSULTAS DE CAPAS Y VISIBILIDAD
+        // SECCION 8: CONSULTAS DE CAPAS, BANNERS Y VISIBILIDAD
         // =====================================================
 
         function capaIAAbierta() {
@@ -487,8 +307,8 @@
             });
         }
 
-        // Capas distintas al chat de DOMI IA (carrito, buscador,
-        // menu movil): tapan el mensajito del chat.
+        // Capas distintas al chat de DOMI IA: tapan el toast del
+        // chat mientras esten abiertas.
         function hayOtraCapaAbierta() {
             return SELECTORES_CAPAS.some(([selector, clase]) => {
                 if (selector === SELECTOR_IA_PANEL) return false;
@@ -498,25 +318,34 @@
             });
         }
 
-        function objetivoVisible(elemento) {
+        function bannerVisible() {
+            return SELECTORES_BANNERS.some(selector => {
+                const banner = document.querySelector(selector);
+                return banner && banner.classList.contains('mostrar');
+            });
+        }
+
+        // "Pasar por" la seccion: materialmente a la vista, no
+        // basta con que asome un borde.
+        function seccionEnPantalla(elemento) {
             if (!elemento || !elemento.isConnected) return false;
             const rect = elemento.getBoundingClientRect();
-            return rect.width > 0 && rect.height > 0;
+            if (rect.width <= 0 || rect.height <= 0) return false;
+            return rect.top < window.innerHeight - 90 && rect.bottom > 90;
         }
 
         // =====================================================
-        // SECCION 10: MONITOREO PERMANENTE
+        // SECCION 9: MONITOREO PERMANENTE
         // =====================================================
         // Observador (respuesta inmediata al abrir/cerrar capas)
         // + intervalo liviano de respaldo que cubre capas
-        // inyectadas tarde y cambios de vista (categoria/tienda)
-        // que no pasan por classList. Vive todo el tiempo:
-        // cuando no hay guias activas solo hace unas lecturas
-        // de DOM, y gracias a eso el mensajito del chat dispara
-        // aunque el usuario nunca haya hecho el recorrido.
+        // inyectadas tarde (panel y overlay de DOMI IA), los
+        // banners y el paso del usuario por las secciones. Vive
+        // todo el tiempo; cuando no hay nada activo solo hace
+        // unas lecturas de DOM.
 
         function iniciarMonitoreo() {
-            observadorCapas = new MutationObserver(refrescarVisibilidad);
+            observadorCapas = new MutationObserver(refrescarTodo);
             SELECTORES_CAPAS.forEach(([selector]) => {
                 const elemento = document.querySelector(selector);
                 if (elemento) {
@@ -540,401 +369,343 @@
                 }, 8000);
             });
 
-            intervaloVisibilidad = setInterval(refrescarVisibilidad, 450);
+            intervaloVisibilidad = setInterval(refrescarTodo, 450);
         }
 
         // =====================================================
-        // SECCION 11: GUIA FLOTANTE COMPARTIDA
+        // SECCION 10: TOAST COMPARTIDO (estandar Opcion B)
         // =====================================================
-        // Mismo halo, mismo mensaje, mismos tiempos. Aqui solo
-        // se usa con tipo 'ia' (el chat de DOMI IA); la rama de
-        // posicionamiento del 'carrito' queda DORMIDA porque
-        // esa guia vive en domidelis-guia-carrito.js.
 
-        // tipo = 'carrito' | 'ia'.
-        function posicionarGuiaFlotante() {
-            if (!guiaFlotante || guiaFlotante.pausada) return;
+        function pintarTextoToast(titulo, texto) {
+            textoToast.textContent = '';
+            if (titulo) {
+                const fuerte = document.createElement('strong');
+                fuerte.textContent = titulo + '. ';
+                textoToast.appendChild(fuerte);
+            }
+            textoToast.appendChild(document.createTextNode(texto));
+        }
 
-            const objetivo = guiaFlotante.objetivo;
-            if (!objetivo || !objetivo.isConnected) return;
+        function limpiarTemporizadoresToast() {
+            if (temporizadorToast) {
+                clearTimeout(temporizadorToast);
+                temporizadorToast = null;
+            }
+            if (temporizadorHalo) {
+                clearTimeout(temporizadorHalo);
+                temporizadorHalo = null;
+            }
+        }
 
+        // tipo = 'seccion' (tip del recorrido) | 'ia' (guia del
+        // chat, junto al panel abierto).
+        function posicionarToast(objetivo, tipo) {
             const rect = objetivo.getBoundingClientRect();
+            const anchoToast = Math.min(270, window.innerWidth - 24);
+            const altoToast = mensaje.offsetHeight || 80;
 
-            // Guia del chat: SOLO mensajito, junto al panel
-            // abierto (el boton esta detras del chat, un halo
-            // sobre el no tendria sentido aqui).
-            if (guiaFlotante.tipo === 'ia') {
-                const altoMensaje = mensaje.offsetHeight || 80;
-                const anchoMensaje = Math.min(270, window.innerWidth - 24);
-                const izquierda = Math.max(12, Math.min(
-                    rect.left + 16,
-                    window.innerWidth - anchoMensaje - 12
-                ));
+            if (tipo === 'ia') {
+                // Caso normal: hay sitio ENCIMA del panel y el
+                // toast queda apenas indentado respecto a su borde.
+                let izquierda = rect.left + 16;
+                let arriba = rect.top - altoToast - 12;
 
-                let arriba = rect.top - altoMensaje - 12;
-                if (arriba < 12) arriba = rect.bottom + 12;
-                if (arriba + altoMensaje > window.innerHeight - 12) {
-                    arriba = 12;
+                if (arriba < 12) {
+                    // Respaldo para paneles de altura completa (un
+                    // cajon lateral): el toast pasa a la IZQUIERDA
+                    // del panel; dentro quedaria tapado por el. Si
+                    // ahi tampoco cabe (pantalla angosta), se pega
+                    // al borde libre que quede.
+                    if (rect.left - anchoToast - 24 >= 12) {
+                        izquierda = rect.left - anchoToast - 12;
+                        arriba = Math.max(12, Math.min(
+                            rect.top + 16,
+                            window.innerHeight - altoToast - 12
+                        ));
+                    } else {
+                        izquierda = Math.max(12, rect.left - anchoToast - 12);
+                        arriba = rect.bottom + 12;
+                        if (arriba + altoToast > window.innerHeight - 12) {
+                            arriba = 12;
+                        }
+                    }
                 }
+
+                izquierda = Math.max(12, Math.min(
+                    izquierda,
+                    window.innerWidth - anchoToast - 12
+                ));
 
                 mensaje.style.left = izquierda + 'px';
                 mensaje.style.top = arriba + 'px';
                 return;
             }
 
-            // Guia del carrito: halo + mensaje (rama dormida
-            // en este archivo).
-            halo.style.left = Math.max(2, rect.left - 7) + 'px';
-            halo.style.top = Math.max(2, rect.top - 7) + 'px';
-            halo.style.width = Math.max(36, rect.width + 14) + 'px';
-            halo.style.height = Math.max(36, rect.height + 14) + 'px';
-
-            // Mantener el mensaje dentro de la pantalla.
-            const anchoMensaje = Math.min(270, window.innerWidth - 24);
-            let izquierda = rect.right - anchoMensaje;
-            izquierda = Math.max(12, Math.min(
-                izquierda,
-                window.innerWidth - anchoMensaje - 12
+            // Tip de seccion: debajo del elemento (o encima si no
+            // cabe), siempre dentro de la pantalla.
+            let izquierda = Math.max(12, Math.min(
+                rect.left,
+                window.innerWidth - anchoToast - 12
             ));
 
-            let arriba = rect.bottom + 20;
-
-            if (arriba + 100 > window.innerHeight) {
-                arriba = Math.max(12, rect.top - 105);
+            let arriba = rect.bottom + 14;
+            if (arriba + altoToast > window.innerHeight - 12) {
+                arriba = rect.top - altoToast - 14;
             }
+            if (arriba < 12) arriba = 12;
 
             mensaje.style.left = izquierda + 'px';
-            mensaje.style.top = arriba + 'px';
+            mensaje.style.top = Math.max(12, Math.min(
+                arriba,
+                window.innerHeight - altoToast - 12
+            )) + 'px';
         }
 
-        function programarTemporizador() {
-            if (temporizador) {
-                clearTimeout(temporizador);
-                temporizador = null;
-            }
-            if (!guiaFlotante) return;
-            temporizador = setTimeout(() => {
-                temporizador = null;
-                if (guiaFlotante) ocultarGuiaFlotante(guiaFlotante.marcarAlExpirar);
-            }, guiaFlotante.duracion);
-        }
-
-        function ocultarGuiaFlotante(marcarVista) {
-            if (!guiaFlotante) return;
-
-            if (temporizador) {
-                clearTimeout(temporizador);
-                temporizador = null;
-            }
-
-            if (marcarVista && guiaFlotante.clave) {
-                guardarVista(guiaFlotante.clave);
-            }
-
-            halo.classList.remove('activo');
-            mensaje.classList.remove('activo');
-            guiaFlotante = null;
-        }
-
-        function mostrarGuiaFlotante(tipo, objetivo, texto, clave, duracion, marcarAlExpirar) {
-            if (!objetivo || !objetivo.isConnected) return;
-
-            if (guiaFlotante) {
-                if (guiaFlotante.tipo === tipo) {
-                    posicionarGuiaFlotante();
-                    return;
-                }
-                ocultarGuiaFlotante(false);
-            }
-
-            guiaFlotante = {
-                tipo,
-                objetivo,
-                clave,
-                marcarAlExpirar,
-                duracion,
-                pausada: false
-            };
-
-            textoGuia.textContent = texto;
-            halo.classList.toggle('activo', tipo !== 'ia');
-            mensaje.classList.add('activo');
-            posicionarGuiaFlotante();
-            programarTemporizador();
-            refrescarVisibilidad();
-        }
-
-        // =====================================================
-        // SECCION 12: GUIA DEDICADA DEL CHAT DE DOMI IA
-        // =====================================================
-        // ★ El mensajito con "Entendido" sale CADA VEZ que se
-        // abre el chat, mientras el chat este abierto. Solo
-        // queda como vista cuando se pulsa "Entendido" (o al
-        // cumplir los 12 segundos). Abrir el chat NUNCA lo
-        // marca como visto por si solo.
-
-        function mostrarGuiaIA() {
-            const panel = document.querySelector(SELECTOR_IA_PANEL);
-            if (!panel) return;
-
-            mostrarGuiaFlotante(
-                'ia',
-                panel,
-                TEXTO_GUIA_IA,
-                CLAVE_VISTA_IA,
-                DURACION_GUIA_IA,
-                true
-            );
-        }
-
-        // =====================================================
-        // SECCION 13: VISIBILIDAD - OCULTAR Y REANUDAR
-        // =====================================================
-        // Reglas unicas:
-        // - Recorrido: se oculta si se abre una capa (carrito,
-        //   buscador, menu, chat) o el objetivo deja de verse
-        //   (entrada a categoria/tienda). Al volver, reaparece
-        //   donde estaba.
-        // - Guia del chat: vive MIENTRAS el chat este abierto;
-        //   se tapa si se abre otra cosa encima y reanuda al
-        //   cerrarse esa otra cosa.
-        // - (La guia del carrito, que antes se cancelaba aqui,
-        //   vive en domidelis-guia-carrito.js; su rama queda
-        //   DORMIDA en este archivo.)
-
-        function refrescarVisibilidad() {
-            const capaAbierta = hayCapaAbierta();
-            const chatAbierto = capaIAAbierta();
-
-            // --- Recorrido ---
-            if (recorridoActivo) {
-                const paso = pasosRecorrido[indiceRecorrido];
-                const objetivo = paso && document.querySelector(paso.selector);
-                const suspendido = capaAbierta || !objetivoVisible(objetivo);
-
-                if (suspendido !== recorridoSuspendido) {
-                    recorridoSuspendido = suspendido;
-                    recorridoCard.classList.toggle('activo', !suspendido);
-                    recorridoHalo.classList.toggle('activo', !suspendido);
-                    if (!suspendido) posicionarRecorrido();
-                }
-            }
-
-            // --- Guia del chat de DOMI IA ---
-            if (guiaFlotante && guiaFlotante.tipo === 'ia') {
-                if (!chatAbierto) {
-                    // El chat se cerro: el mensajito se va (sin
-                    // quedar como vista si nunca se pulso
-                    // "Entendido"). Vuelve en la proxima apertura.
-                    ocultarGuiaFlotante(false);
-                } else if (hayOtraCapaAbierta()) {
-                    if (!guiaFlotante.pausada) {
-                        if (temporizador) {
-                            clearTimeout(temporizador);
-                            temporizador = null;
-                        }
-                        guiaFlotante.pausada = true;
-                        mensaje.classList.remove('activo');
-                    }
-                } else {
-                    const estabaPausada = guiaFlotante.pausada;
-                    guiaFlotante.pausada = false;
-                    mensaje.classList.add('activo');
-                    posicionarGuiaFlotante();
-                    if (estabaPausada) programarTemporizador();
-                }
-            } else if (guiaFlotante) {
-                // --- Guia del carrito (rama dormida aqui) ---
-                const visible = !capaAbierta && objetivoVisible(guiaFlotante.objetivo);
-                if (!visible) {
-                    ocultarGuiaFlotante(false);
-                }
-            }
-
-            // --- Disparo del mensajito del chat ---
-            // Funciona incluso para quien ya hizo el recorrido
-            // (por eso el monitoreo es permanente).
-            if (!guiaFlotante && chatAbierto && !yaVista(CLAVE_VISTA_IA)) {
-                mostrarGuiaIA();
-            }
-        }
-
-        // =====================================================
-        // SECCION 14: RECORRIDO INICIAL
-        // =====================================================
-
-        function posicionarRecorrido() {
-            if (!recorridoActivo) return;
-
-            const paso = pasosRecorrido[indiceRecorrido];
-            const objetivo = paso && document.querySelector(paso.selector);
-            if (!objetivo || !objetivo.isConnected) return;
-
+        function posicionarHaloSeccion(objetivo) {
             const rect = objetivo.getBoundingClientRect();
             recorridoHalo.style.left = Math.max(4, rect.left - 6) + 'px';
             recorridoHalo.style.top = Math.max(4, rect.top - 6) + 'px';
             recorridoHalo.style.width = Math.max(36, rect.width + 12) + 'px';
             recorridoHalo.style.height = Math.max(36, rect.height + 12) + 'px';
-
-            const ancho = recorridoCard.offsetWidth;
-            const alto = recorridoCard.offsetHeight;
-            const izquierda = Math.max(12, Math.min(
-                rect.left,
-                window.innerWidth - ancho - 12
-            ));
-            let arriba = rect.bottom + 14;
-
-            if (arriba + alto > window.innerHeight - 12) {
-                arriba = rect.top - alto - 14;
-            }
-
-            recorridoCard.style.left = izquierda + 'px';
-            recorridoCard.style.top = Math.max(
-                12,
-                Math.min(arriba, window.innerHeight - alto - 12)
-            ) + 'px';
         }
 
-        function pintarPaso(objetivo) {
-            const paso = pasosRecorrido[indiceRecorrido];
-            if (!paso || !objetivo) {
-                terminarRecorrido();
-                return;
-            }
-
-            recorridoActivo = true;
-            progreso.textContent = `${indiceRecorrido + 1} / ${pasosRecorrido.length}`;
-            tituloRecorrido.textContent = paso.titulo;
-            textoRecorrido.textContent = paso.texto;
-            botonAnterior.hidden = indiceRecorrido === 0;
-            botonSiguiente.textContent = indiceRecorrido === pasosRecorrido.length - 1
-                ? 'Terminar'
-                : 'Siguiente';
-            recorridoSuspendido = false;
-            guardarPasoActual();
-            recorridoCard.classList.add('activo');
-            recorridoHalo.classList.add('activo');
-            refrescarVisibilidad();
-
-            objetivo.scrollIntoView({
-                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                    ? 'auto'
-                    : 'smooth',
-                block: 'center',
-                inline: 'nearest'
-            });
-            requestAnimationFrame(posicionarRecorrido);
-        }
-
-        function mostrarPasoRecorrido(indice) {
-            indiceRecorrido = indice;
-            const paso = pasosRecorrido[indiceRecorrido];
-
-            if (!paso) {
-                terminarRecorrido();
-                return;
-            }
-
-            const objetivo = document.querySelector(paso.selector);
-            if (objetivo && objetivo.isConnected) {
-                pintarPaso(objetivo);
-                return;
-            }
-
-            // El objetivo puede inyectarse tarde (ej. el boton de
-            // DOMI IA). Se oculta la tarjeta un momento; si el
-            // objetivo no aparece, el recorrido termina sin molestar.
-            const espera = ++esperaPaso;
-            recorridoCard.classList.remove('activo');
-            recorridoHalo.classList.remove('activo');
-            esperarElemento(paso.selector, encontrado => {
-                if (espera !== esperaPaso) return;
-                if (!encontrado) {
-                    terminarRecorrido();
-                    return;
+        // Reposicionar lo que este visible al scrollear o
+        // cambiar el tamano de la pantalla.
+        function reposicionarLoActivo() {
+            if (guiaIAVisible) {
+                const panel = document.querySelector(SELECTOR_IA_PANEL);
+                if (panel) posicionarToast(panel, 'ia');
+            } else if (tipActivo >= 0) {
+                const objetivo = document.querySelector(TIPS_RECORRIDO[tipActivo].selector);
+                if (objetivo) {
+                    posicionarHaloSeccion(objetivo);
+                    posicionarToast(objetivo, 'seccion');
                 }
-                pintarPaso(encontrado);
-            }, 2500);
-        }
-
-        function terminarRecorrido() {
-            recorridoActivo = false;
-            recorridoSuspendido = false;
-            esperaPaso++;
-            recorridoCard.classList.remove('activo');
-            recorridoHalo.classList.remove('activo');
-            borrarPasoGuardado();
-            guardarVista(CLAVE_RECORRIDO);
-
-            // ★ El disparo de la guia del carrito al terminar el
-            // recorrido vivia aqui. Comentado: esa guia ahora es
-            // independiente y vive en domidelis-guia-carrito.js.
-            // if (guiaCarritoPendiente) {
-            //     guiaCarritoPendiente = false;
-            //     setTimeout(mostrarGuiaCarrito, 0);
-            // }
-        }
-
-        function manejarTeclaRecorrido(evento) {
-            if (
-                evento.key === 'Escape' &&
-                recorridoActivo &&
-                !recorridoSuspendido
-            ) {
-                terminarRecorrido();
             }
         }
 
-        // ★ Sin salidas accidentales: tocar el elemento iluminado
-        // (categoria, producto, tienda) NO cierra el recorrido.
-        // Solo "Saltar", "Terminar" o ESC lo cierran.
+        // =====================================================
+        // SECCION 11: GUIA DEL CHAT DE DOMI IA (Opcion B)
+        // =====================================================
+        // La primera vez que se abre el chat sale el toast junto
+        // al panel. Queda como vista SOLO cuando se desvanece
+        // solo; si el chat u otra capa lo tapa antes, vuelve a
+        // intentar en cuanto pueda.
+
+        function intentarGuiaIA() {
+            const panel = document.querySelector(SELECTOR_IA_PANEL);
+            if (!panel) return;
+
+            limpiarTemporizadoresToast();
+            guiaIAVisible = true;
+            recorridoHalo.classList.remove('activo');
+            pintarTextoToast('', TEXTO_GUIA_IA);
+            mensaje.classList.add('activo');
+            posicionarToast(panel, 'ia');
+
+            temporizadorToast = setTimeout(() => {
+                temporizadorToast = null;
+                mensaje.classList.remove('activo');
+                guiaIAVisible = false;
+                // Leido completo: no vuelve a salir.
+                guardarVista(CLAVE_VISTA_IA);
+            }, DURACION_TOAST_GUIA);
+        }
+
+        function apagarGuiaIA() {
+            limpiarTemporizadoresToast();
+            mensaje.classList.remove('activo');
+            guiaIAVisible = false;
+            // Sin marcar: si no llego a verse completo, la
+            // proxima apertura lo vuelve a mostrar.
+        }
+
+        // =====================================================
+        // SECCION 12: TIPS DEL RECORRIDO (Opcion B, por cercania)
+        // =====================================================
+
+        function comprobarCompletado() {
+            const quedanPendientes = TIPS_RECORRIDO.some((_, i) =>
+                !tipMostrado[i] && !tipSaltado[i]
+            );
+            if (quedanPendientes) return;
+            guardarVista(CLAVE_RECORRIDO);
+            recorridoArmado = false;
+        }
+
+        function marcarTipVisto(indice) {
+            tipMostrado[indice] = true;
+            comprobarCompletado();
+        }
+
+        function saltarTip(indice) {
+            tipSaltado[indice] = true;
+            comprobarCompletado();
+        }
+
+        function cancelarTipActivo() {
+            limpiarTemporizadoresToast();
+            mensaje.classList.remove('activo');
+            recorridoHalo.classList.remove('activo');
+            tipActivo = -1;
+            // Sin marcar: si no llego a leerse, vuelve a salir
+            // al pasar de nuevo por la seccion.
+        }
+
+        // Siguiente tip disparable, en orden. Si su seccion no
+        // existe se salta; si el usuario todavia no pasa por ella,
+        // no se avanza a la siguiente (el recorrido respeta orden).
+        function siguienteTipDisparable() {
+            for (let i = 0; i < TIPS_RECORRIDO.length; i++) {
+                if (tipMostrado[i] || tipSaltado[i]) continue;
+
+                const tip = TIPS_RECORRIDO[i];
+                if (tip.alFinal) {
+                    const quedanAnteriores = TIPS_RECORRIDO.some((_, j) =>
+                        j < i && !tipMostrado[j] && !tipSaltado[j]
+                    );
+                    if (quedanAnteriores) return -1;
+                }
+
+                const objetivo = document.querySelector(tip.selector);
+                if (!objetivo || !objetivo.isConnected) {
+                    saltarTip(i);
+                    continue;
+                }
+                // El boton de DOMI IA es FIJO (siempre a la vista,
+                // abajo a la derecha): no se le exige el paso por
+                // pantalla; a los demas tips si, son secciones que
+                // se cruzan scrolleando.
+                if (!tip.alFinal && !seccionEnPantalla(objetivo)) return -1;
+                return i;
+            }
+            return -1;
+        }
+
+        function dispararTip(indice) {
+            const tip = TIPS_RECORRIDO[indice];
+            const objetivo = document.querySelector(tip.selector);
+            if (!objetivo) return;
+
+            limpiarTemporizadoresToast();
+            tipActivo = indice;
+            pintarTextoToast(tip.titulo, tip.texto);
+            recorridoHalo.classList.add('activo');
+            posicionarHaloSeccion(objetivo);
+            mensaje.classList.add('activo');
+            posicionarToast(objetivo, 'seccion');
+
+            temporizadorToast = setTimeout(() => {
+                temporizadorToast = null;
+                mensaje.classList.remove('activo');
+                marcarTipVisto(indice);
+            }, DURACION_TOAST_GUIA);
+
+            temporizadorHalo = setTimeout(() => {
+                temporizadorHalo = null;
+                recorridoHalo.classList.remove('activo');
+                tipActivo = -1;
+            }, DURACION_HALO_GUIA);
+        }
+
+        // =====================================================
+        // SECCION 13: ORQUESTADOR (capas, banners, IA y tips)
+        // =====================================================
+        // Orden fijo: primero retirar lo que algo tapo, despues
+        // dar prioridad al chat (si esta abierto, los tips ya
+        // quedaron aplazados por la capa) y al final los tips
+        // por cercania.
+
+        function refrescarTodo() {
+            const capaAbierta = hayCapaAbierta();
+            const chatAbierto = capaIAAbierta();
+
+            // --- Tip activo: retirar si algo lo tapa, aparece un
+            // banner, su seccion dejo de estar a la vista o el
+            // elemento desaparecio. El tip "alFinal" (boton FIJO
+            // de DOMI IA) no se cancela por posicion: siempre
+            // esta a la vista aunque viva abajo de todo.
+            if (tipActivo >= 0) {
+                const tip = TIPS_RECORRIDO[tipActivo];
+                const objetivo = document.querySelector(tip.selector);
+                const objetivoPerdido = !objetivo || !objetivo.isConnected;
+                const salioDeVista = !tip.alFinal && !seccionEnPantalla(objetivo);
+                if (capaAbierta || bannerVisible() || objetivoPerdido || salioDeVista) {
+                    cancelarTipActivo();
+                }
+            }
+
+            // --- Guia del chat: retirar si el chat se cerro o
+            // otra capa la tapo (sin quedar como vista).
+            if (guiaIAVisible && (!chatAbierto || hayOtraCapaAbierta())) {
+                apagarGuiaIA();
+            }
+
+            // --- Disparo de la guia del chat.
+            if (
+                !guiaIAVisible &&
+                chatAbierto &&
+                !hayOtraCapaAbierta() &&
+                !yaVista(CLAVE_VISTA_IA)
+            ) {
+                intentarGuiaIA();
+            }
+
+            // --- Reposicion del toast del chat mientras siga
+            // abierto: el panel puede estar aun animando su
+            // entrada cuando el toast se dispara, y solo con los
+            // listeners de scroll/resize no basta para seguirlo.
+            if (guiaIAVisible) {
+                const panel = document.querySelector(SELECTOR_IA_PANEL);
+                if (panel) posicionarToast(panel, 'ia');
+            }
+
+            // --- Disparo de tips: solo con el recorrido armado,
+            // slot libre, sin capas ni banners de instalacion.
+            if (
+                recorridoArmado &&
+                tipActivo === -1 &&
+                !guiaIAVisible &&
+                !capaAbierta &&
+                !bannerVisible()
+            ) {
+                const indice = siguienteTipDisparable();
+                if (indice >= 0) dispararTip(indice);
+            }
+        }
+
+        // =====================================================
+        // SECCION 14: ARMADO DEL RECORRIDO
+        // =====================================================
 
         function iniciarRecorrido() {
             const categorias = document.getElementById('categories-scroll');
             const destacados = document.getElementById('productos-destacados-grid');
             const tiendas = document.getElementById('stores-grid');
 
+            // Sin catalogo (otra pagina distinta al inicio): no
+            // hay recorrido; la guia del chat sigue funcionando.
             if (!categorias || !destacados || !tiendas) return;
 
-            // Quien ya hizo el recorrido no lo ve de nuevo. El
-            // mensajito del chat no depende de esto: sale solo al
-            // abrir el chat (monitoreo permanente).
-            let tourYaVisto = false;
-            try {
-                tourYaVisto = localStorage.getItem(CLAVE_RECORRIDO) === '1';
-            } catch (_) {}
-            if (tourYaVisto) return;
+            // Quien ya vio el recorrido completo no lo ve de nuevo.
+            // La guia del chat no depende de esto.
+            if (yaVista(CLAVE_RECORRIDO)) return;
 
             let catalogoListo = false;
             let interaccionVista = false;
-            const bannersInstalacion = [
-                document.getElementById('install-banner'),
-                document.getElementById('install-manual-banner')
-            ].filter(Boolean);
             const observadorCatalogo = new MutationObserver(comprobarCatalogo);
-            const observadorInstalacion = new MutationObserver(iniciarSiDisponible);
 
-            function iniciarSiDisponible() {
-                if (!catalogoListo) return;
-
-                // Un recorrido guardado (regreso desde una tienda o
-                // categoria) NO espera interaccion: aparece solo.
-                if (!interaccionVista && leerPasoGuardado() === null) return;
-
-                if (bannersInstalacion.some(banner => banner.classList.contains('mostrar'))) return;
-
-                observadorInstalacion.disconnect();
+            function intentarArmar() {
+                if (!catalogoListo || !interaccionVista || recorridoArmado) return;
                 quitarEscuchaInteraccion();
-                prepararRecorrido();
+                armarTips(destacados);
             }
 
-            // ★ Arranque por interaccion: la PRIMERA vez que el
-            // usuario scrollea o toca la pagina, sin temporizador
-            // fijo (antes eran 6.5 segundos).
+            // Primera interaccion real del usuario (scroll o toque).
             function marcarInteraccion() {
                 if (interaccionVista) return;
                 interaccionVista = true;
-                iniciarSiDisponible();
+                intentarArmar();
             }
 
             function quitarEscuchaInteraccion() {
@@ -951,57 +722,35 @@
                 capture: true
             });
 
-            function prepararRecorrido() {
-                pasosRecorrido = [{
-                    selector: '#categories-wrapper',
-                    titulo: 'Explora por categorías',
-                    texto: 'Elige una categoría y desliza para descubrir más.'
-                }];
+            function armarTips(destacadosGrid) {
+                recorridoArmado = true;
 
+                // Destacados sin contenido u ocultos: ese tip no
+                // aplica y no bloquea el resto del recorrido.
+                const indiceDestacados = TIPS_RECORRIDO.findIndex(
+                    tip => tip.selector === '#productos-destacados-grid'
+                );
                 if (
-                    destacados.style.display !== 'none' &&
-                    destacados.querySelector('.destacado-card')
+                    indiceDestacados >= 0 &&
+                    (
+                        destacadosGrid.style.display === 'none' ||
+                        !destacadosGrid.querySelector('.destacado-card')
+                    )
                 ) {
-                    pasosRecorrido.push({
-                        selector: '#productos-destacados-grid',
-                        titulo: 'Productos estrella',
-                        texto: 'Mira aquí algunas opciones destacadas para empezar.'
-                    });
+                    saltarTip(indiceDestacados);
                 }
 
-                pasosRecorrido.push({
-                    selector: '#stores-grid',
-                    titulo: 'Encuentra una tienda',
-                    texto: 'Explora las tiendas y toca una para ver su menú.'
-                });
-
-                // ★ DOMI IA: el boton puede inyectarse despues del
-                // catalogo. Se espera maximo 1s antes de decidir si
-                // el paso entra al recorrido.
-                const pasoIA = {
-                    selector: SELECTOR_IA_FLOTANTE,
-                    titulo: 'Pide ayuda a DOMI IA',
-                    texto: 'Tócala para pedir recomendaciones. El recorrido se pausa mientras conversas y continúa al cerrar el chat.'
-                };
-
-                const lanzar = () => {
-                    const pasoGuardado = leerPasoGuardado();
-                    const indiceInicial =
-                        pasoGuardado !== null && pasoGuardado < pasosRecorrido.length
-                            ? pasoGuardado
-                            : 0;
-                    mostrarPasoRecorrido(indiceInicial);
-                };
-
-                if (document.querySelector(SELECTOR_IA_FLOTANTE)) {
-                    pasosRecorrido.push(pasoIA);
-                    lanzar();
-                } else {
-                    esperarElemento(SELECTOR_IA_FLOTANTE, existe => {
-                        if (existe) pasosRecorrido.push(pasoIA);
-                        lanzar();
-                    }, 1000);
-                }
+                // DOMI IA: el boton puede inyectarse despues del
+                // catalogo. Se espera maximo 3 s antes de decidir
+                // si el tip aplica (es el ultimo, no apura a nadie).
+                esperarElemento(SELECTOR_IA_FLOTANTE, existe => {
+                    if (!existe && recorridoArmado) {
+                        const indiceIA = TIPS_RECORRIDO.findIndex(
+                            tip => tip.selector === SELECTOR_IA_FLOTANTE
+                        );
+                        if (indiceIA >= 0) saltarTip(indiceIA);
+                    }
+                }, 3000);
             }
 
             function comprobarCatalogo() {
@@ -1016,14 +765,7 @@
 
                 catalogoListo = true;
                 observadorCatalogo.disconnect();
-                bannersInstalacion.forEach(banner => {
-                    observadorInstalacion.observe(banner, {
-                        attributes: true,
-                        attributeFilter: ['class']
-                    });
-                });
-
-                iniciarSiDisponible();
+                intentarArmar();
             }
 
             [categorias, destacados, tiendas].forEach(elemento => {
@@ -1038,109 +780,24 @@
         }
 
         // =====================================================
-        // SECCION 15: GUIA DEL CARRITO (COMENTADA - ARCHIVO ACTIVO)
+        // SECCION 15: LISTENERS
         // =====================================================
-        // ★ Esta funcion se mudó a domidelis-guia-carrito.js
-        // (archivo ACTIVO). Queda aqui solo como referencia del
-        // codigo original, comentada.
-        //
-        // function mostrarGuiaCarrito() {
-        //     if (recorridoActivo) {
-        //         guiaCarritoPendiente = true;
-        //         return;
-        //     }
-        //
-        //     if (yaVista(CLAVE_VISTA)) return;
-        //
-        //     mostrarGuiaFlotante(
-        //         'carrito',
-        //         carrito,
-        //         TEXTO_GUIA_CARRITO,
-        //         CLAVE_VISTA,
-        //         DURACION_GUIA_CARRITO,
-        //         false
-        //     );
-        // }
-
-        // =====================================================
-        // SECCION 16: LISTENERS
-        // =====================================================
-
-        botonCerrar.addEventListener('click', () => {
-            ocultarGuiaFlotante(true);
-        });
-
-        // ★ Al tocar el carrito desaparecia su guia (y quedaba
-        // como vista). Comentado: la guia del carrito vive en
-        // domidelis-guia-carrito.js.
-        // carrito.addEventListener('click', () => {
-        //     if (guiaFlotante && guiaFlotante.tipo === 'carrito') {
-        //         guardarVista(CLAVE_VISTA);
-        //         ocultarGuiaFlotante(false);
-        //     }
-        // }, true);
 
         window.addEventListener('resize', () => {
-            posicionarGuiaFlotante();
-            posicionarRecorrido();
+            reposicionarLoActivo();
         }, {
             passive: true
         });
 
         window.addEventListener('scroll', () => {
-            posicionarGuiaFlotante();
-            posicionarRecorrido();
+            reposicionarLoActivo();
         }, {
             passive: true,
             capture: true
         });
 
-        document.addEventListener('keydown', manejarTeclaRecorrido);
-
-        // Navegacion del recorrido: unica forma de avanzar o salir.
-        // Tocar el elemento iluminado no cierra nada (regla 2).
-        botonSaltar.addEventListener('click', terminarRecorrido);
-        botonAnterior.addEventListener('click', () => {
-            if (indiceRecorrido > 0) mostrarPasoRecorrido(indiceRecorrido - 1);
-        });
-        botonSiguiente.addEventListener('click', () => {
-            if (indiceRecorrido === pasosRecorrido.length - 1) {
-                terminarRecorrido();
-            } else {
-                mostrarPasoRecorrido(indiceRecorrido + 1);
-            }
-        });
-
         // =====================================================
-        // SECCION 17: DISPARADOR DEL CARRITO (COMENTADO - ACTIVO)
-        // =====================================================
-        // ★ Este observador era el disparador de la guia del
-        // carrito ("cualquier cambio en el carrito"). Se mudo a
-        // domidelis-guia-carrito.js (archivo ACTIVO). Queda
-        // aqui solo como referencia, comentado.
-        //
-        // let estadoAnterior = listaCarrito.innerHTML;
-        //
-        // const observador = new MutationObserver(() => {
-        //     const estadoNuevo = listaCarrito.innerHTML;
-        //     const tieneProductos = listaCarrito.children.length > 0;
-        //
-        //     if (tieneProductos && estadoNuevo !== estadoAnterior) {
-        //         mostrarGuiaCarrito();
-        //     }
-        //
-        //     estadoAnterior = estadoNuevo;
-        // });
-        //
-        // observador.observe(listaCarrito, {
-        //     childList: true,
-        //     subtree: true,
-        //     characterData: true,
-        //     attributes: true
-        // });
-
-        // =====================================================
-        // SECCION 18: ENCENDIDO
+        // SECCION 16: ENCENDIDO
         // =====================================================
 
         iniciarMonitoreo();
@@ -1148,7 +805,7 @@
     }
 
     // =========================================================
-    // SECCION 19: ARRANQUE
+    // SECCION 17: ARRANQUE
     // =========================================================
 
     if (document.readyState === 'loading') {

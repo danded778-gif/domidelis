@@ -1,21 +1,40 @@
 /* ==========================================================
-   DOMIDELIS - GUIA DEL CARRITO (ARCHIVO ACTIVO / COMUN)
+   DOMIDELIS - FEEDBACK DEL CARRITO (ARCHIVO ACTIVO / COMUN)
    ----------------------------------------------------------
-    Solo contiene la guia del carrito.
+   Version 2 de este archivo. La antigua "guia del carrito"
+   (halo + mensajito con boton "Entendido", mostrada una sola
+   vez) se convirtio en FEEDBACK estandar de app de delivery.
 
-   
-   Comportamiento de la guia del carrito (identico al que
-   tenia en el archivo original):
+   Que cambio respecto a la version anterior:
+   - Sin boton "Entendido": el aviso se va solo. Nadie tiene
+     que tocar nada para cerrarlo.
+   - Sin memoria (localStorage): ya no existe el "una sola
+     vez". Es confirmacion de la accion, no una leccion, y
+     aparece en CADA cambio del carrito.
+   - Dura ~2.6 segundos (estandar delivery: 2-3 s). El halo
+     pulsante sobre el carrito se queda un poco mas (~4 s)
+     como refuerzo de ubicacion.
+   - pointer-events: none en TODO (toast y halo): no roban
+     ningun tap y no estorban para abrir el carrito,
+     scrollear ni tocar productos.
+   - Sigue cancelandose al instante si se abre el panel del
+     carrito, el buscador, el menu movil o el chat de DOMI IA
+     (algo que tape el icono o mueva el foco).
+
+   Este archivo vive separado del archivo archivado
+   domidelis-recorrido-guia-ia.js (recorrido inicial + guia
+   del chat de DOMI IA, sin ruta que lo active).
+
+   Comportamiento actual:
    1. Un observador vigila #cart-items. CUALQUIER cambio con
       productos dentro (agregar, quitar, cambiar cantidades)
-      dispara la guia: halo pulsante sobre #header-cart +
-      mensaje "¡Producto agregado! ☝️ ..." durante 8 s.
-   2. Queda como vista SOLO al pulsar "Entendido" o al tocar
-      el carrito. Los 8 segundos NO la marcan como vista; y
-      una vez vista ya no vuelve nunca.
-   3. Si se abre el panel del carrito, el buscador, el menu
-      movil o el chat de DOMI IA (algo que tape el icono),
-      la guia se cancela y espera al proximo cambio.
+      dispara el feedback: toast breve + halo pulsante sobre
+      #header-cart.
+   2. El toast desaparece solo a los 2.6 s y el halo a los
+      4 s. Con cada nuevo cambio del carrito se reinician.
+   3. No interfiere con ningun toque: toast y halo son
+      pointer-events: none. Abrir el modal del carrito sigue
+      funcionando exactamente igual.
    4. Si la pagina no tiene carrito, el archivo no hace nada:
       no interfiere con la aplicacion.
    ========================================================== */
@@ -24,28 +43,28 @@
     'use strict';
 
     // =========================================================
-    // SECCION 1: IDENTIFICADORES Y CLAVES
+    // SECCION 1: IDENTIFICADORES Y TIEMPOS
     // =========================================================
 
     const ESTILO_ID = 'domidelis-guia-carrito-estilos';
     const HALO_ID = 'domidelis-carrito-halo';
     const MENSAJE_ID = 'domidelis-carrito-mensaje';
 
-    // Memoria de "ya vista" en localStorage: solo se marca al
-    // pulsar "Entendido" o al tocar el carrito.
-    const CLAVE_VISTA = 'domidelis_guia_carrito_v1_vista';
+    // Estandar delivery: el toast dura ~2.6 s (rango 2-3 s) y
+    // se va solo. El halo (refuerzo de ubicacion) se queda
+    // un poco mas, ~4 s.
+    const DURACION_TOAST_CARRITO = 2600;
+    const DURACION_HALO_CARRITO = 4000;
 
-    const DURACION_GUIA_CARRITO = 8000;
-
-    const TEXTO_GUIA_CARRITO =
+    const TEXTO_FEEDBACK_CARRITO =
         '¡Producto agregado! ☝️ Mira el carrito en la parte superior.';
 
-    // Capas que cancelan la guia al abrirse porque tapan el
-    // icono del carrito. El menu movil (header .nav-links)
-    // tambien: lo tapa todo. Los selectores del chat de DOMI
-    // IA van aqui como texto plano: las constantes
-    // SELECTOR_IA_* del archivo original quedaron en el
-    // archivo archivado (domidelis-recorrido-guia-ia.js).
+    // Capas que cancelan el feedback al abrirse porque tapan
+    // el icono del carrito o mueven el foco. El menu movil
+    // (header .nav-links) tambien: lo tapa todo. Los
+    // selectores del chat de DOMI IA van aqui como texto
+    // plano: las constantes SELECTOR_IA_* viven en el archivo
+    // archivado (domidelis-recorrido-guia-ia.js).
     const SELECTORES_CAPAS = [
         ['#cart-panel', 'active'],
         ['#cart-overlay', 'active'],
@@ -58,24 +77,20 @@
     ];
 
     // =========================================================
-    // SECCION 2: UTILIDADES DE ALMACENAMIENTO
+    // SECCION 2: LO QUE SE ELIMINO DE LA VERSION ANTERIOR
     // =========================================================
+    // - yaVista / guardarVista / CLAVE_VISTA (localStorage):
+    //   el feedback es confirmacion de la accion, no una
+    //   leccion, asi que se muestra en CADA cambio del
+    //   carrito y no guarda memoria de "una sola vez".
+    // - El boton "Entendido" y su listener: el toast se va
+    //   solo, nadie tiene que cerrarlo.
+    // - El listener que marcaba la guia como vista al tocar
+    //   el carrito: ya no hay nada que confirmar. Abrir el
+    //   modal del carrito sigue funcionando igual, y el
+    //   feedback se cancela solo cuando el panel se abre.
 
-    function yaVista(clave) {
-        try {
-            return localStorage.getItem(clave) === '1';
-        } catch (_) {
-            return false;
-        }
-    }
-
-    function guardarVista(clave) {
-        try {
-            localStorage.setItem(clave, '1');
-        } catch (_) {}
-    }
-
-    function iniciarGuiaCarrito() {
+    function iniciarFeedbackCarrito() {
         const carrito = document.querySelector('#header-cart');
         const listaCarrito = document.querySelector('#cart-items');
 
@@ -85,7 +100,7 @@
         if (!carrito || !listaCarrito) return;
 
         // =====================================================
-        // SECCION 3: ESTILOS (halo + mensaje)
+        // SECCION 3: ESTILOS (halo + toast)
         // =====================================================
 
         const estilos = document.createElement('style');
@@ -122,6 +137,7 @@
             #${MENSAJE_ID} {
                 position: fixed;
                 z-index: 99999;
+                pointer-events: none;
                 width: max-content;
                 max-width: min(270px, calc(100vw - 24px));
                 padding: 12px 14px;
@@ -137,18 +153,12 @@
 
             #${MENSAJE_ID}.activo {
                 display: block;
+                animation: domidelisToastEntra 0.22s ease-out;
             }
 
-            #${MENSAJE_ID} button {
-                display: block;
-                margin: 9px auto 0;
-                padding: 7px 13px;
-                border: 0;
-                border-radius: 8px;
-                background: #E63946;
-                color: #fff;
-                font: 600 12px system-ui, sans-serif;
-                cursor: pointer;
+            @keyframes domidelisToastEntra {
+                from { opacity: 0; transform: translateY(-6px); }
+                to { opacity: 1; transform: translateY(0); }
             }
 
             @keyframes domidelisPulso {
@@ -163,7 +173,8 @@
 
             @media (prefers-reduced-motion: reduce) {
                 #${HALO_ID},
-                #${HALO_ID}::after {
+                #${HALO_ID}::after,
+                #${MENSAJE_ID}.activo {
                     animation: none;
                 }
             }
@@ -174,8 +185,11 @@
         // =====================================================
         // SECCION 4: ELEMENTOS DE INTERFAZ
         // =====================================================
-        // Halo alrededor del icono del carrito y mensajito con
-        // el boton "Entendido".
+        // Halo alrededor del icono del carrito y toast de
+        // feedback. El toast NO lleva boton y NO recibe toques
+        // (pointer-events: none en los estilos): solo informa.
+        // role="status" + aria-live para que lectores de
+        // pantalla lo anuncien sin robar el foco.
 
         const halo = document.createElement('div');
         halo.id = HALO_ID;
@@ -183,22 +197,20 @@
 
         const mensaje = document.createElement('div');
         mensaje.id = MENSAJE_ID;
+        mensaje.setAttribute('role', 'status');
+        mensaje.setAttribute('aria-live', 'polite');
 
-        const textoGuia = document.createElement('span');
-        mensaje.appendChild(textoGuia);
-
-        const botonCerrar = document.createElement('button');
-        botonCerrar.type = 'button';
-        botonCerrar.textContent = 'Entendido';
-        mensaje.appendChild(botonCerrar);
+        const textoFeedback = document.createElement('span');
+        mensaje.appendChild(textoFeedback);
         document.body.appendChild(mensaje);
 
         // =====================================================
         // SECCION 5: ESTADO
         // =====================================================
 
-        let guiaFlotante = null;
-        let temporizador = null;
+        let feedbackVisible = false;
+        let temporizadorToast = null;
+        let temporizadorHalo = null;
         let observadorCapas = null;
         let intervaloVisibilidad = null;
 
@@ -225,8 +237,8 @@
         // Observador (respuesta inmediata al abrir/cerrar capas)
         // + intervalo liviano de respaldo que cubre capas
         // inyectadas tarde (por ejemplo el panel y el overlay de
-        // DOMI IA). Vive todo el tiempo: cuando no hay guia
-        // activa solo hace unas lecturas de DOM.
+        // DOMI IA). Vive todo el tiempo: cuando no hay feedback
+        // activo solo hace unas lecturas de DOM.
 
         function iniciarMonitoreo() {
             observadorCapas = new MutationObserver(refrescarVisibilidad);
@@ -244,16 +256,13 @@
         }
 
         // =====================================================
-        // SECCION 8: GUIA FLOTANTE (halo + mensaje)
+        // SECCION 8: FEEDBACK FLOTANTE (halo + toast)
         // =====================================================
 
-        function posicionarGuiaFlotante() {
-            if (!guiaFlotante || guiaFlotante.pausada) return;
+        function posicionarFeedback() {
+            if (!feedbackVisible) return;
 
-            const objetivo = guiaFlotante.objetivo;
-            if (!objetivo || !objetivo.isConnected) return;
-
-            const rect = objetivo.getBoundingClientRect();
+            const rect = carrito.getBoundingClientRect();
 
             // Halo alrededor del icono del carrito.
             halo.style.left = Math.max(2, rect.left - 7) + 'px';
@@ -261,13 +270,13 @@
             halo.style.width = Math.max(36, rect.width + 14) + 'px';
             halo.style.height = Math.max(36, rect.height + 14) + 'px';
 
-            // Mensaje debajo del icono (o encima si no cabe),
+            // Toast debajo del icono (o encima si no cabe),
             // siempre dentro de la pantalla.
-            const anchoMensaje = Math.min(270, window.innerWidth - 24);
-            let izquierda = rect.right - anchoMensaje;
+            const anchoToast = Math.min(270, window.innerWidth - 24);
+            let izquierda = rect.right - anchoToast;
             izquierda = Math.max(12, Math.min(
                 izquierda,
-                window.innerWidth - anchoMensaje - 12
+                window.innerWidth - anchoToast - 12
             ));
 
             let arriba = rect.bottom + 20;
@@ -280,139 +289,99 @@
             mensaje.style.top = arriba + 'px';
         }
 
-        function programarTemporizador() {
-            if (temporizador) {
-                clearTimeout(temporizador);
-                temporizador = null;
+        function limpiarTemporizadores() {
+            if (temporizadorToast) {
+                clearTimeout(temporizadorToast);
+                temporizadorToast = null;
             }
-            if (!guiaFlotante) return;
-            temporizador = setTimeout(() => {
-                temporizador = null;
-                if (guiaFlotante) ocultarGuiaFlotante(guiaFlotante.marcarAlExpirar);
-            }, guiaFlotante.duracion);
+            if (temporizadorHalo) {
+                clearTimeout(temporizadorHalo);
+                temporizadorHalo = null;
+            }
         }
 
-        function ocultarGuiaFlotante(marcarVista) {
-            if (!guiaFlotante) return;
-
-            if (temporizador) {
-                clearTimeout(temporizador);
-                temporizador = null;
-            }
-
-            if (marcarVista && guiaFlotante.clave) {
-                guardarVista(guiaFlotante.clave);
-            }
-
+        function ocultarFeedback() {
+            limpiarTemporizadores();
             halo.classList.remove('activo');
             mensaje.classList.remove('activo');
-            guiaFlotante = null;
+            feedbackVisible = false;
         }
 
-        function mostrarGuiaFlotante(tipo, objetivo, texto, clave, duracion, marcarAlExpirar) {
-            if (!objetivo || !objetivo.isConnected) return;
-
-            if (guiaFlotante) {
-                if (guiaFlotante.tipo === tipo) {
-                    posicionarGuiaFlotante();
-                    return;
-                }
-                ocultarGuiaFlotante(false);
-            }
-
-            guiaFlotante = {
-                tipo,
-                objetivo,
-                clave,
-                marcarAlExpirar,
-                duracion,
-                pausada: false
-            };
-
-            textoGuia.textContent = texto;
-            halo.classList.toggle('activo', tipo !== 'ia');
+        function mostrarFeedback() {
+            feedbackVisible = true;
+            textoFeedback.textContent = TEXTO_FEEDBACK_CARRITO;
+            halo.classList.add('activo');
             mensaje.classList.add('activo');
-            posicionarGuiaFlotante();
-            programarTemporizador();
+            posicionarFeedback();
             refrescarVisibilidad();
+
+            // Dos temporizadores: el toast se va primero
+            // (estandar delivery, 2-3 s); el halo de refuerzo
+            // se queda un poco mas. Un cambio nuevo del carrito
+            // reinicia ambos tiempos.
+            if (temporizadorToast) {
+                clearTimeout(temporizadorToast);
+            }
+            if (temporizadorHalo) {
+                clearTimeout(temporizadorHalo);
+            }
+            temporizadorToast = setTimeout(() => {
+                temporizadorToast = null;
+                mensaje.classList.remove('activo');
+            }, DURACION_TOAST_CARRITO);
+            temporizadorHalo = setTimeout(() => {
+                temporizadorHalo = null;
+                halo.classList.remove('activo');
+                feedbackVisible = false;
+            }, DURACION_HALO_CARRITO);
         }
 
         // =====================================================
         // SECCION 9: VISIBILIDAD
         // =====================================================
-        // La guia del carrito se cancela si se abre una capa
-        // (carrito, buscador, menu movil, chat de DOMI IA) o si
-        // el icono deja de verse en pantalla. En ese caso vuelve
-        // con el proximo cambio del carrito, mientras no este
-        // marcada como vista.
+        // El feedback se cancela si se abre una capa (panel del
+        // carrito, buscador, menu movil, chat de DOMI IA) o si
+        // el icono del carrito deja de verse en pantalla. No
+        // hay nada que "reanudar": el proximo cambio del
+        // carrito lo vuelve a mostrar.
 
         function refrescarVisibilidad() {
-            if (!guiaFlotante) return;
+            if (!feedbackVisible) return;
 
-            const visible = !hayCapaAbierta() && objetivoVisible(guiaFlotante.objetivo);
+            const visible = !hayCapaAbierta() && objetivoVisible(carrito);
             if (!visible) {
-                ocultarGuiaFlotante(false);
+                ocultarFeedback();
             }
         }
 
         // =====================================================
-        // SECCION 10: GUIA DEL CARRITO
+        // SECCION 10: LISTENERS
         // =====================================================
-
-        function mostrarGuiaCarrito() {
-            // (En el archivo original esta funcion esperaba al
-            // recorrido inicial si estaba activo; ese chequeo
-            // desaparecio junto con el recorrido, que ahora vive
-            // en el archivo archivado.)
-            if (yaVista(CLAVE_VISTA)) return;
-
-            mostrarGuiaFlotante(
-                'carrito',
-                carrito,
-                TEXTO_GUIA_CARRITO,
-                CLAVE_VISTA,
-                DURACION_GUIA_CARRITO,
-                false
-            );
-        }
-
-        // =====================================================
-        // SECCION 11: LISTENERS
-        // =====================================================
-
-        botonCerrar.addEventListener('click', () => {
-            ocultarGuiaFlotante(true);
-        });
-
-        // Al tocar el carrito, desaparece su guia (y queda como
-        // vista). El evento original del carrito sigue funcionando.
-        carrito.addEventListener('click', () => {
-            if (guiaFlotante && guiaFlotante.tipo === 'carrito') {
-                guardarVista(CLAVE_VISTA);
-                ocultarGuiaFlotante(false);
-            }
-        }, true);
+        // (La version anterior tenia aqui el listener del boton
+        // "Entendido" y el que marcaba la guia como vista al
+        // tocar el carrito: eliminados, ya no hay nada que
+        // confirmar ni memoria que guardar.)
 
         window.addEventListener('resize', () => {
-            posicionarGuiaFlotante();
+            posicionarFeedback();
         }, {
             passive: true
         });
 
         window.addEventListener('scroll', () => {
-            posicionarGuiaFlotante();
+            posicionarFeedback();
         }, {
             passive: true,
             capture: true
         });
 
         // =====================================================
-        // SECCION 12: DISPARADOR - CAMBIOS EN EL CARRITO
+        // SECCION 11: DISPARADOR - CAMBIOS EN EL CARRITO
         // =====================================================
         // Detectar cambios en el contenido del carrito sin
         // modificar la funcion que agrega productos: cualquier
-        // cambio de #cart-items habiendo productos dispara la
-        // guia (agregar, quitar o cambiar cantidades).
+        // cambio de #cart-items habiendo productos dispara el
+        // feedback (agregar, quitar o cambiar cantidades).
 
         let estadoAnterior = listaCarrito.innerHTML;
 
@@ -421,7 +390,7 @@
             const tieneProductos = listaCarrito.children.length > 0;
 
             if (tieneProductos && estadoNuevo !== estadoAnterior) {
-                mostrarGuiaCarrito();
+                mostrarFeedback();
             }
 
             estadoAnterior = estadoNuevo;
@@ -435,23 +404,23 @@
         });
 
         // =====================================================
-        // SECCION 13: ENCENDIDO DEL MONITOREO
+        // SECCION 12: ENCENDIDO DEL MONITOREO
         // =====================================================
 
         iniciarMonitoreo();
     }
 
     // =========================================================
-    // SECCION 14: ARRANQUE
+    // SECCION 13: ARRANQUE
     // =========================================================
 
     if (document.readyState === 'loading') {
         document.addEventListener(
             'DOMContentLoaded',
-            iniciarGuiaCarrito,
+            iniciarFeedbackCarrito,
             { once: true }
         );
     } else {
-        iniciarGuiaCarrito();
+        iniciarFeedbackCarrito();
     }
 })();
