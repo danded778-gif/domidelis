@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-25-58",
-  "ultimaActualizacion": "2026-11-28T18:25:58.551Z",
+  "version": "v2026-11-28T18-26-28",
+  "ultimaActualizacion": "2026-11-28T18:26:28.899Z",
   "tiendas": [
     {
       "id": 1,
@@ -7227,8 +7227,8 @@
     },
     {
       "id": 416,
-      "id_producto": "",
-      "grupo": "",
+      "id_producto": 817,
+      "grupo": "presentacion",
       "nombre": "",
       "precio": 0,
       "tipo": "",
