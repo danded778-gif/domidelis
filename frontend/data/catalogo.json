@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-28-08",
-  "ultimaActualizacion": "2026-11-28T18:28:08.930Z",
+  "version": "v2026-11-28T18-29-21",
+  "ultimaActualizacion": "2026-11-28T18:29:21.618Z",
   "tiendas": [
     {
       "id": 1,
@@ -7216,7 +7216,7 @@
       "min": 0
     },
     {
-      "id": 416,
+      "id": 415,
       "id_producto": 817,
       "grupo": "Presentación",
       "nombre": "frijoles",
@@ -7226,10 +7226,40 @@
       "min": 1
     },
     {
-      "id": 418,
+      "id": 416,
       "id_producto": 817,
       "grupo": "Presentación",
       "nombre": "sopa",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 417,
+      "id_producto": 817,
+      "grupo": "",
+      "nombre": "Sopa",
+      "precio": 5000,
+      "tipo": "extra",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 418,
+      "id_producto": 818,
+      "grupo": "",
+      "nombre": "Sopa",
+      "precio": 5000,
+      "tipo": "extra",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 419,
+      "id_producto": 818,
+      "grupo": "Presentación",
+      "nombre": "frijoles",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -7237,46 +7267,16 @@
     },
     {
       "id": 420,
-      "id_producto": 817,
-      "grupo": "",
-      "nombre": "Sopa",
-      "precio": 5000,
-      "tipo": "extra",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 422,
-      "id_producto": 818,
-      "grupo": "",
-      "nombre": "Sopa",
-      "precio": 5000,
-      "tipo": "extra",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 424,
       "id_producto": 818,
       "grupo": "Presentación",
-      "nombre": "frijoles",
+      "nombre": "Sopa",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
       "min": 1
     },
     {
-      "id": 426,
-      "id_producto": 818,
-      "grupo": "Presentación",
-      "nombre": "sopa",
-      "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
-    },
-    {
-      "id": 428,
+      "id": 421,
       "id_producto": 803,
       "grupo": "",
       "nombre": "Sopa",
@@ -7286,7 +7286,7 @@
       "min": 0
     },
     {
-      "id": 430,
+      "id": 422,
       "id_producto": 805,
       "grupo": "",
       "nombre": "Sopa",
@@ -7296,7 +7296,7 @@
       "min": 0
     },
     {
-      "id": 432,
+      "id": 423,
       "id_producto": 806,
       "grupo": "Presentación",
       "nombre": "Pechuga Ala",
@@ -7306,7 +7306,7 @@
       "min": 1
     },
     {
-      "id": 434,
+      "id": 424,
       "id_producto": 806,
       "grupo": "Presentación",
       "nombre": "Muslo Contramuslo",
@@ -7316,7 +7316,7 @@
       "min": 1
     },
     {
-      "id": 436,
+      "id": 425,
       "id_producto": 806,
       "grupo": "",
       "nombre": "Sopa",
@@ -7326,7 +7326,7 @@
       "min": 0
     },
     {
-      "id": 438,
+      "id": 426,
       "id_producto": 810,
       "grupo": "",
       "nombre": "Sopa",
