@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-26-28",
-  "ultimaActualizacion": "2026-11-28T18:26:28.899Z",
+  "version": "v2026-11-28T18-26-54",
+  "ultimaActualizacion": "2026-11-28T18:26:54.165Z",
   "tiendas": [
     {
       "id": 1,
@@ -7228,8 +7228,8 @@
     {
       "id": 416,
       "id_producto": 817,
-      "grupo": "presentacion",
-      "nombre": "",
+      "grupo": "Presentación",
+      "nombre": "frijoles",
       "precio": 0,
       "tipo": "",
       "max": null,
