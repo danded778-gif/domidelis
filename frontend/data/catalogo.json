@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-27-44",
-  "ultimaActualizacion": "2026-11-28T18:27:44.493Z",
+  "version": "v2026-11-28T18-28-06",
+  "ultimaActualizacion": "2026-11-28T18:28:06.728Z",
   "tiendas": [
     {
       "id": 1,
@@ -7226,7 +7226,17 @@
       "min": 1
     },
     {
-      "id": 415,
+      "id": 418,
+      "id_producto": 817,
+      "grupo": "Presentación",
+      "nombre": "sopa",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 420,
       "id_producto": 817,
       "grupo": "",
       "nombre": "Sopa",
@@ -7236,7 +7246,7 @@
       "min": 0
     },
     {
-      "id": 417,
+      "id": 422,
       "id_producto": 818,
       "grupo": "",
       "nombre": "Sopa",
@@ -7246,8 +7256,8 @@
       "min": 0
     },
     {
-      "id": 418,
-      "id_producto": 817,
+      "id": 424,
+      "id_producto": 818,
       "grupo": "Presentación",
       "nombre": "frijoles",
       "precio": 0,
@@ -7256,7 +7266,17 @@
       "min": 1
     },
     {
-      "id": 419,
+      "id": 426,
+      "id_producto": 818,
+      "grupo": "Presentación",
+      "nombre": "sopa",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 428,
       "id_producto": 803,
       "grupo": "",
       "nombre": "Sopa",
@@ -7266,7 +7286,7 @@
       "min": 0
     },
     {
-      "id": 420,
+      "id": 430,
       "id_producto": 805,
       "grupo": "",
       "nombre": "Sopa",
@@ -7276,7 +7296,7 @@
       "min": 0
     },
     {
-      "id": 421,
+      "id": 432,
       "id_producto": 806,
       "grupo": "Presentación",
       "nombre": "Pechuga Ala",
@@ -7286,7 +7306,7 @@
       "min": 1
     },
     {
-      "id": 422,
+      "id": 434,
       "id_producto": 806,
       "grupo": "Presentación",
       "nombre": "Muslo Contramuslo",
@@ -7296,7 +7316,7 @@
       "min": 1
     },
     {
-      "id": 423,
+      "id": 436,
       "id_producto": 806,
       "grupo": "",
       "nombre": "Sopa",
@@ -7306,7 +7326,7 @@
       "min": 0
     },
     {
-      "id": 424,
+      "id": 438,
       "id_producto": 810,
       "grupo": "",
       "nombre": "Sopa",
