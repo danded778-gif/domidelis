@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-27-20",
-  "ultimaActualizacion": "2026-11-28T18:27:20.503Z",
+  "version": "v2026-11-28T18-27-44",
+  "ultimaActualizacion": "2026-11-28T18:27:44.493Z",
   "tiendas": [
     {
       "id": 1,
@@ -7221,9 +7221,9 @@
       "grupo": "Presentación",
       "nombre": "frijoles",
       "precio": 0,
-      "tipo": "1",
+      "tipo": "opcion",
       "max": 1,
-      "min": 0
+      "min": 1
     },
     {
       "id": 415,
@@ -7247,13 +7247,13 @@
     },
     {
       "id": 418,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
+      "id_producto": 817,
+      "grupo": "Presentación",
+      "nombre": "frijoles",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 419,
