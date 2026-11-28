@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-29-21",
-  "ultimaActualizacion": "2026-11-28T18:29:21.618Z",
+  "version": "v2026-11-28T18-31-24",
+  "ultimaActualizacion": "2026-11-28T18:31:24.046Z",
   "tiendas": [
     {
       "id": 1,
@@ -1808,6 +1808,18 @@
       ]
     },
     {
+      "id": 23,
+      "nombre": "Gusto Pan",
+      "descripcion": "",
+      "direccion": "Sector Hospital",
+      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
+      "rating": 5,
+      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
+      "promovida": 1,
+      "activo": true,
+      "productos": []
+    },
+    {
       "id": 21,
       "nombre": "Pika Peke",
       "descripcion": "Aqui No Hay Remordimiento",
@@ -2157,18 +2169,6 @@
           "tiendaNombre": "Mr Pollo"
         }
       ]
-    },
-    {
-      "id": 23,
-      "nombre": "Gusto Pan",
-      "descripcion": "",
-      "direccion": "Sector Hospital",
-      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
-      "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
-      "promovida": 1,
-      "activo": true,
-      "productos": []
     }
   ],
   "productosGlobal": [
@@ -7219,7 +7219,7 @@
       "id": 415,
       "id_producto": 817,
       "grupo": "Presentación",
-      "nombre": "frijoles",
+      "nombre": "Frijoles",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -7229,7 +7229,7 @@
       "id": 416,
       "id_producto": 817,
       "grupo": "Presentación",
-      "nombre": "sopa",
+      "nombre": "Sopa",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -7259,7 +7259,7 @@
       "id": 419,
       "id_producto": 818,
       "grupo": "Presentación",
-      "nombre": "frijoles",
+      "nombre": "Frijoles",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
