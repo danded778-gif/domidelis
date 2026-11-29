@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-29T22-45-59",
-  "ultimaActualizacion": "2026-11-29T22:45:59.643Z",
+  "version": "v2026-11-29T22-46-22",
+  "ultimaActualizacion": "2026-11-29T22:46:22.869Z",
   "tiendas": [
     {
       "id": 1,
@@ -4082,6 +4082,45 @@
       "activo": true,
       "tiendaId": "21",
       "tiendaNombre": "Pika Peke"
+    },
+    {
+      "id": 1001,
+      "nombre": "Corrientazo",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "NUEVO",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23000",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1002,
+      "nombre": "Bandeja Paisa",
+      "descripcion": "Arroz frijoles tajada madura aguacate y huevo frito carne molido Chorizo morcilla chicharrón 250 G",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "NUEVO",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23000",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1003,
+      "nombre": "Mojarra Frita",
+      "descripcion": "Sopa del día arroz ensalada del día patacón mojarra 250 G Limonada",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "NUEVO",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23000",
+      "tiendaNombre": "Sin tienda"
     }
   ],
   "complementosGlobal": [
