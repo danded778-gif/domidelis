@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-28T18-31-24",
-  "ultimaActualizacion": "2026-11-28T18:31:24.046Z",
+  "version": "v2026-11-29T22-39-51",
+  "ultimaActualizacion": "2026-11-29T22:39:51.335Z",
   "tiendas": [
     {
       "id": 1,
@@ -1574,6 +1574,18 @@
       ]
     },
     {
+      "id": 23,
+      "nombre": "Gusto Pan",
+      "descripcion": "",
+      "direccion": "Sector Hospital",
+      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
+      "rating": 5,
+      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
+      "promovida": 1,
+      "activo": true,
+      "productos": []
+    },
+    {
       "id": 18,
       "nombre": "Don perro",
       "descripcion": "Sabor Criminal",
@@ -1806,18 +1818,6 @@
           "tiendaNombre": "Kiosko la Judea"
         }
       ]
-    },
-    {
-      "id": 23,
-      "nombre": "Gusto Pan",
-      "descripcion": "",
-      "direccion": "Sector Hospital",
-      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
-      "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
-      "promovida": 1,
-      "activo": true,
-      "productos": []
     },
     {
       "id": 21,
@@ -2160,7 +2160,7 @@
           "nombre": "Alas BBQ",
           "descripcion": "A las apanadas con salsa Armiku Papa francesa y salsa de la casa",
           "precio": 18000,
-          "imagen_url": "",
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Mr.pollo/Bandeja%20de%20carne%20BBQ%20y%20papas%20fritas_200kb.webp",
           "badge": "NUEVO",
           "categoria": "Otras",
           "cantidadTipo": "UND",
@@ -3997,7 +3997,7 @@
       "nombre": "Alas BBQ",
       "descripcion": "A las apanadas con salsa Armiku Papa francesa y salsa de la casa",
       "precio": 18000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Mr.pollo/Bandeja%20de%20carne%20BBQ%20y%20papas%20fritas_200kb.webp",
       "badge": "NUEVO",
       "categoria": "Otras",
       "cantidadTipo": "UND",
