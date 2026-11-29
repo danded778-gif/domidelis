@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-29T22-47-30",
-  "ultimaActualizacion": "2026-11-29T22:47:30.882Z",
+  "version": "v2026-11-29T23-02-35",
+  "ultimaActualizacion": "2026-11-29T23:02:35.991Z",
   "tiendas": [
     {
       "id": 1,
@@ -1583,7 +1583,21 @@
       "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
       "promovida": 1,
       "activo": true,
-      "productos": []
+      "productos": [
+        {
+          "id": 1001,
+          "nombre": "Corrientazo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 18000,
+          "imagen_url": "",
+          "badge": "NUEVO",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        }
+      ]
     },
     {
       "id": 18,
@@ -4093,8 +4107,8 @@
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
       "activo": true,
-      "tiendaId": "23000",
-      "tiendaNombre": "Sin tienda"
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
     },
     {
       "id": 1002,
@@ -4126,13 +4140,78 @@
       "id": 1004,
       "nombre": "Menu Niñ@",
       "descripcion": "Nuggests de Pollo",
-      "precio": 0,
+      "precio": 16000,
       "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
       "activo": true,
       "tiendaId": "23000",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1005,
+      "nombre": "",
+      "descripcion": "",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1006,
+      "nombre": "",
+      "descripcion": "",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1007,
+      "nombre": "",
+      "descripcion": "",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1008,
+      "nombre": "",
+      "descripcion": "",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1009,
+      "nombre": "",
+      "descripcion": "",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
       "tiendaNombre": "Sin tienda"
     }
   ],
