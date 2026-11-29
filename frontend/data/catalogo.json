@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-29T22-46-22",
-  "ultimaActualizacion": "2026-11-29T22:46:22.869Z",
+  "version": "v2026-11-29T22-46-25",
+  "ultimaActualizacion": "2026-11-29T22:46:25.016Z",
   "tiendas": [
     {
       "id": 1,
@@ -4113,6 +4113,19 @@
       "id": 1003,
       "nombre": "Mojarra Frita",
       "descripcion": "Sopa del día arroz ensalada del día patacón mojarra 250 G Limonada",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "NUEVO",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23000",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1004,
+      "nombre": "Menu Niñ@",
+      "descripcion": "",
       "precio": 0,
       "imagen_url": "",
       "badge": "NUEVO",
