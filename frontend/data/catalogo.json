@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-29T22-47-02",
-  "ultimaActualizacion": "2026-11-29T22:47:02.263Z",
+  "version": "v2026-11-29T22-47-27",
+  "ultimaActualizacion": "2026-11-29T22:47:27.892Z",
   "tiendas": [
     {
       "id": 1,
@@ -4087,7 +4087,7 @@
       "id": 1001,
       "nombre": "Corrientazo",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-      "precio": 0,
+      "precio": 18000,
       "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
