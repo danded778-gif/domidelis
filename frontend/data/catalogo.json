@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-29T22-46-25",
-  "ultimaActualizacion": "2026-11-29T22:46:25.016Z",
+  "version": "v2026-11-29T22-47-02",
+  "ultimaActualizacion": "2026-11-29T22:47:02.263Z",
   "tiendas": [
     {
       "id": 1,
@@ -4125,7 +4125,7 @@
     {
       "id": 1004,
       "nombre": "Menu Niñ@",
-      "descripcion": "",
+      "descripcion": "Nuggests de Pollo",
       "precio": 0,
       "imagen_url": "",
       "badge": "NUEVO",
