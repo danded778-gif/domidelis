@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-30T07-24-42",
-  "ultimaActualizacion": "2026-11-30T07:24:42.504Z",
+  "version": "v2026-11-30T07-25-12",
+  "ultimaActualizacion": "2026-11-30T07:25:12.808Z",
   "tiendas": [
     {
       "id": 1,
@@ -6456,16 +6456,6 @@
       "min": 1
     },
     {
-      "id": 252,
-      "id_producto": 500,
-      "grupo": "",
-      "nombre": "Und Mango biche",
-      "precio": 10000,
-      "tipo": "extra",
-      "max": null,
-      "min": 0
-    },
-    {
       "id": 253,
       "id_producto": 502,
       "grupo": "Presentación",
@@ -6536,16 +6526,6 @@
       "min": 1
     },
     {
-      "id": 260,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "Und Fresas con Crema",
-      "precio": 9000,
-      "tipo": "extra",
-      "max": null,
-      "min": 0
-    },
-    {
       "id": 261,
       "id_producto": 504,
       "grupo": "Presentación",
@@ -6614,16 +6594,6 @@
       "tipo": "opcion",
       "max": 1,
       "min": 1
-    },
-    {
-      "id": 268,
-      "id_producto": 504,
-      "grupo": "",
-      "nombre": "Und Fresas con Crema",
-      "precio": 16000,
-      "tipo": "extra",
-      "max": null,
-      "min": 0
     },
     {
       "id": 269,
