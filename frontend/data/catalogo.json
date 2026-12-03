@@ -1,6 +1,6 @@
 {
-  "version": "v2026-11-30T07-25-12",
-  "ultimaActualizacion": "2026-11-30T07:25:12.808Z",
+  "version": "v2026-12-03T22-23-57",
+  "ultimaActualizacion": "2026-12-03T22:23:57.792Z",
   "tiendas": [
     {
       "id": 1,
@@ -1070,7 +1070,7 @@
           "id": 164,
           "nombre": "Chorizo Grande",
           "descripcion": "",
-          "precio": 13000,
+          "precio": 14000,
           "imagen_url": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@main/chorizosantuariano/chorizo__picado_100kb.jpg",
           "badge": "Disponible",
           "categoria": "Carnes",
@@ -2996,7 +2996,7 @@
       "id": 164,
       "nombre": "Chorizo Grande",
       "descripcion": "",
-      "precio": 13000,
+      "precio": 14000,
       "imagen_url": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@main/chorizosantuariano/chorizo__picado_100kb.jpg",
       "badge": "Disponible",
       "categoria": "Carnes",
