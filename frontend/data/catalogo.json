@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-03T22-27-02",
-  "ultimaActualizacion": "2026-12-03T22:27:02.074Z",
+  "version": "v2026-12-03T22-27-04",
+  "ultimaActualizacion": "2026-12-03T22:27:04.431Z",
   "tiendas": [
     {
       "id": 1,
@@ -7489,9 +7489,9 @@
       "id": 501,
       "id_producto": 163,
       "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
+      "nombre": "arepa y queso",
+      "precio": 2000,
+      "tipo": "extra",
       "max": null,
       "min": 0
     },
@@ -7499,9 +7499,9 @@
       "id": 502,
       "id_producto": "",
       "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
+      "nombre": "arepa y queso",
+      "precio": 2000,
+      "tipo": "extra",
       "max": null,
       "min": 0
     },
