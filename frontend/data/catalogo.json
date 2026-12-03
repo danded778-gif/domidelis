@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-03T22-25-52",
-  "ultimaActualizacion": "2026-12-03T22:25:52.927Z",
+  "version": "v2026-12-03T22-26-19",
+  "ultimaActualizacion": "2026-12-03T22:26:19.673Z",
   "tiendas": [
     {
       "id": 1,
@@ -7479,9 +7479,19 @@
       "id": 500,
       "id_producto": 164,
       "grupo": "",
-      "nombre": "porcion arroz",
-      "precio": 6000,
+      "nombre": "arepa y queso",
+      "precio": 2000,
       "tipo": "extra",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 501,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
       "max": null,
       "min": 0
     },
