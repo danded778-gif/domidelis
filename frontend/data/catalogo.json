@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-03T22-24-00",
-  "ultimaActualizacion": "2026-12-03T22:24:00.587Z",
+  "version": "v2026-12-03T22-25-02",
+  "ultimaActualizacion": "2026-12-03T22:25:02.744Z",
   "tiendas": [
     {
       "id": 1,
@@ -7472,6 +7472,16 @@
       "nombre": "Sopa",
       "precio": 5000,
       "tipo": "extra",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 164,
+      "id_producto": 164,
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
       "max": null,
       "min": 0
     },
