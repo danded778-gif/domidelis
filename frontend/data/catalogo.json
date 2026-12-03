@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-03T22-26-19",
-  "ultimaActualizacion": "2026-12-03T22:26:19.673Z",
+  "version": "v2026-12-03T22-27-02",
+  "ultimaActualizacion": "2026-12-03T22:27:02.074Z",
   "tiendas": [
     {
       "id": 1,
@@ -7487,6 +7487,46 @@
     },
     {
       "id": 501,
+      "id_producto": 163,
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 502,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 503,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 504,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 505,
       "id_producto": "",
       "grupo": "",
       "nombre": "",
