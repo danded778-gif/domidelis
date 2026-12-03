@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-03T22-25-04",
-  "ultimaActualizacion": "2026-12-03T22:25:04.942Z",
+  "version": "v2026-12-03T22-25-52",
+  "ultimaActualizacion": "2026-12-03T22:25:52.927Z",
   "tiendas": [
     {
       "id": 1,
@@ -7476,12 +7476,12 @@
       "min": 0
     },
     {
-      "id": 164,
+      "id": 500,
       "id_producto": 164,
       "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
+      "nombre": "porcion arroz",
+      "precio": 6000,
+      "tipo": "extra",
       "max": null,
       "min": 0
     },
