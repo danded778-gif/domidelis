@@ -500,6 +500,19 @@
         } catch (error) {
             console.warn('[Checkout] No se pudo cerrar la conversación de DOMI IA:', error);
         }
+//-------------------------------------------------------------------------------------------------------
+        // ★ ANALYTICS v1: pedido REAL validado y enviado por WhatsApp ★
+        if (typeof gtag === 'function') {
+            const numTiendas = new Set(carrito.filter(i => i.tiendaId).map(i => String(i.tiendaId))).size;
+            gtag('event', 'checkout_whatsapp', {
+                currency: 'COP',
+                value: total,
+                metodo_pago: metodoPago,
+                zona: zonaValue,
+                num_tiendas: numTiendas
+            });
+        }
+//-------------------------------------------------------------------------------------------------------
         abrirWhatsAppiOS(mensaje);
 
         setTimeout(() => {

@@ -477,23 +477,6 @@
             });
         }
     </script>
-
-    <!-- ★ Google Analytics: evento checkout_whatsapp ★ -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var btnConfirmar = document.getElementById('btnConfirmar');
-            if (btnConfirmar) {
-                btnConfirmar.addEventListener('click', function() {
-                    gtag('event', 'checkout_whatsapp', {
-                        'event_category': 'ecommerce',
-                        'event_label': 'confirmar_pedido'
-                    });
-                    console.log('✅ Evento checkout_whatsapp enviado a GA4');
-                });
-            }
-        });
-    </script>
-
 </body>
 
 </html> 

@@ -182,7 +182,7 @@
         });
     }
 
-    function abrirModal(alConfirmar) {
+    function abrirModal(alConfirmar) {   
         construirModal();
         const overlay = document.getElementById('cpd-overlay');
         const r = recolectarResumen();
@@ -216,14 +216,19 @@
 
         modalAbierto = true;
         document.body.style.overflow = 'hidden';
-        overlay.classList.add('abierto');
+        overlay.classList.add('abierto');     
+//----------------------------------------------------------------------------------------------------
+      // ANALYTICS v1 
+if (typeof gtag === 'function') gtag('event', 'checkout_modal_visto', {});
 
+//---------------------------------------------------------------------------------------------------
         document.getElementById('cpd-btn-volver').addEventListener('click', cerrarModal);
         document.getElementById('cpd-btn-enviar').addEventListener('click', () => {
             cerrarModal();
             enviando = true;
             const btn = document.getElementById('btnConfirmar');
             if (btn) btn.disabled = true; // anti doble-envío
+            if (typeof gtag === 'function') gtag('event', 'checkout_confirmado', {});
             alConfirmar();
         });
     }
