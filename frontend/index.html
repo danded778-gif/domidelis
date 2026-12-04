@@ -711,6 +711,7 @@
         });
     </script>
 
+     <!-- ---------------------------------------------------------------------------------------------------- -->
     <script>
         (function () {
             var deferredPrompt = null; var yaSeMostró = false;
@@ -732,7 +733,11 @@
 
             if (esIOS) {
                 stepsContainer.innerHTML = '<div class="install-manual-step"><div class="step-num">1</div><div class="step-text">Toca el botón <i class="fas fa-share-from-square"></i> <strong>Compartir</strong> aquí abajo</div></div><div class="install-manual-step"><div class="step-num">2</div><div class="step-text">Desplázate y busca <strong>"Agregar a pantalla de inicio"</strong></div></div><div class="install-manual-step"><div class="step-num">3</div><div class="step-text">Toca <strong>"Agregar"</strong> y hecho</div></div>';
-                setTimeout(function () { bannerManual.classList.add('mostrar'); }, 3000);
+                setTimeout(function () {
+                    bannerManual.classList.add('mostrar');
+                    // ★ ANALYTICS 4b: banner manual visto en iOS
+                    if (typeof gtag === 'function') gtag('event', 'instalar_banner_visto', { tipo: 'manual_ios' });
+                }, 3000);
                 configurarCierreManual(); return;
             }
 
@@ -747,13 +752,17 @@
                     if (esSamsung) { stepsContainer.innerHTML = '<div class="install-manual-step"><div class="step-num">1</div><div class="step-text">Toca el menú <i class="fas fa-bars"></i> (3 líneas) abajo a la derecha</div></div><div class="install-manual-step"><div class="step-num">2</div><div class="step-text">Busca <strong>"Agregar página a pantalla de inicio"</strong></div></div><div class="install-manual-step"><div class="step-num">3</div><div class="step-text">Toca <strong>"Agregar"</strong> y hecho</div></div>'; }
                     else if (esFirefox) { stepsContainer.innerHTML = '<div class="install-manual-step"><div class="step-num">1</div><div class="step-text">Toca el menú <i class="fas fa-ellipsis-v"></i> (tres puntos) del navegador</div></div><div class="install-manual-step"><div class="step-num">2</div><div class="step-text">Busca <strong>"Instalar"</strong> o <strong>"Agregar a pantalla de inicio"</strong></div></div><div class="install-manual-step"><div class="step-num">3</div><div class="step-text">Confirma tocando <strong>"Instalar"</strong></div></div>'; }
                     else { stepsContainer.innerHTML = '<div class="install-manual-step"><div class="step-num">1</div><div class="step-text">Toca el menú <i class="fas fa-ellipsis-v"></i> (tres puntos) arriba a la derecha</div></div><div class="install-manual-step"><div class="step-num">2</div><div class="step-text">Busca y toca <strong>"Instalar aplicación"</strong> o <strong>"Agregar a pantalla de inicio"</strong></div></div><div class="install-manual-step"><div class="step-num">3</div><div class="step-text">Confirma tocando <strong>"Instalar"</strong></div></div>'; }
-                    bannerManual.classList.add('mostrar'); configurarCierreManual();
+                    bannerManual.classList.add('mostrar');
+                    // ★ ANALYTICS 4c: banner manual visto (navegador sin prompt)
+                    if (typeof gtag === 'function') gtag('event', 'instalar_banner_visto', { tipo: 'manual_navegador' });
+                    configurarCierreManual();
                 }
             }, 6000);
 
             btnInstall.addEventListener('click', function (e) {
                 e.preventDefault(); e.stopPropagation();
-                gtag('event', 'clic_instalar_app', { 'event_category': 'engagement', 'event_label': 'banner_instalar' });
+                // ★ ANALYTICS 4d: clic en Instalar (tiene_prompt diagnostica la vía usada)
+                gtag('event', 'clic_instalar_app', { 'event_category': 'engagement', 'event_label': 'banner_instalar', 'tiene_prompt': deferredPrompt ? 'si' : 'no' });
                 if (!deferredPrompt) { ocultarBannerAuto(); bannerManual.classList.add('mostrar'); configurarCierreManual(); return; }
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then(function (choiceResult) {
@@ -763,12 +772,18 @@
             });
 
             btnCloseAuto.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ocultarBannerAuto(); guardarCierre(); });
-            window.addEventListener('appinstalled', function () { console.log('🎉 appinstalled disparado'); ocultarBannerAuto(); ocultarBannerManual(); deferredPrompt = null; });
+            window.addEventListener('appinstalled', function () {
+                // ★ ANALYTICS 4e: instalación completada
+                if (typeof gtag === 'function') gtag('event', 'app_instalada');
+                console.log('🎉 appinstalled disparado'); ocultarBannerAuto(); ocultarBannerManual(); deferredPrompt = null;
+            });
 
             function mostrarBannerAuto() {
                 var cartPanel = document.getElementById("cart-panel");
                 if (cartPanel && cartPanel.classList.contains("active")) { setTimeout(mostrarBannerAuto, 2000); return; }
                 bannerAuto.classList.add('mostrar');
+                // ★ ANALYTICS 4a: banner automático visto
+                if (typeof gtag === 'function') gtag('event', 'instalar_banner_visto', { tipo: 'automatico' });
             }
             function ocultarBannerAuto() { bannerAuto.classList.remove('mostrar'); }
             function ocultarBannerManual() { bannerManual.classList.remove('mostrar'); }
@@ -781,6 +796,7 @@
             function cerradoRecientemente() { try { var t = localStorage.getItem('install_banner_cerrado'); if (!t) return false; return (Date.now() - parseInt(t, 10)) < (1 * 24 * 60 * 60 * 1000); } catch (e) { return false; } }
         })();
     </script>
+    <!-- ---------------------------------------------------------------------------------------------------- -->
 
     <script>
         (function () {
