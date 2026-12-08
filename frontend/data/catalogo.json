@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T22-09-26",
-  "ultimaActualizacion": "2026-12-08T22:09:26.665Z",
+  "version": "v2026-12-08T22-09-29",
+  "ultimaActualizacion": "2026-12-08T22:09:29.461Z",
   "tiendas": [
     {
       "id": 1,
@@ -1589,7 +1589,7 @@
           "nombre": "Menú del día – pescado",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 20000,
-          "imagen_url": "",
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20pescado%20frito%20con%20guarniciones_200kb.webp",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
           "cantidadTipo": "UND",
@@ -4167,7 +4167,7 @@
       "nombre": "Menú del día – pescado",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 20000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20pescado%20frito%20con%20guarniciones_200kb.webp",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
