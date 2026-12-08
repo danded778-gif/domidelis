@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T22-07-32",
-  "ultimaActualizacion": "2026-12-08T22:07:32.292Z",
+  "version": "v2026-12-08T22-08-11",
+  "ultimaActualizacion": "2026-12-08T22:08:11.374Z",
   "tiendas": [
     {
       "id": 1,
@@ -1628,7 +1628,7 @@
           "nombre": "Menú del día – Cerdo",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 20000,
-          "imagen_url": "",
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20bistec%20con%20arroz%20y%20ensalada_comprimido.webp",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
           "cantidadTipo": "UND",
@@ -4206,7 +4206,7 @@
       "nombre": "Menú del día – Cerdo",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 20000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20bistec%20con%20arroz%20y%20ensalada_comprimido.webp",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
