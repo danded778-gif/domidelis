@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T23-04-51",
-  "ultimaActualizacion": "2026-12-08T23:04:51.766Z",
+  "version": "v2026-12-08T23-34-26",
+  "ultimaActualizacion": "2026-12-08T23:34:26.202Z",
   "tiendas": [
     {
       "id": 1,
@@ -2256,7 +2256,7 @@
       "direccion": "el santuario",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
-      "imagen": "",
+      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Arte%20carnes/El%20arte%20de%20la%20carne_%20calidad%20y%20sabor_200kb.webp",
       "promovida": 1,
       "activo": true,
       "productos": []
