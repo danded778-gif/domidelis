@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-10-58",
-  "ultimaActualizacion": "2026-12-08T21:10:58.048Z",
+  "version": "v2026-12-08T21-11-01",
+  "ultimaActualizacion": "2026-12-08T21:11:01.815Z",
   "tiendas": [
     {
       "id": 1,
@@ -1580,7 +1580,7 @@
       "direccion": "Sector Hospital",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
-      "imagen": "",
+      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Gusto_pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_200kb.webp",
       "promovida": 1,
       "activo": true,
       "productos": [
