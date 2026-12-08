@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T23-03-30",
-  "ultimaActualizacion": "2026-12-08T23:03:30.591Z",
+  "version": "v2026-12-08T23-04-28",
+  "ultimaActualizacion": "2026-12-08T23:04:28.929Z",
   "tiendas": [
     {
       "id": 1,
@@ -2248,6 +2248,18 @@
           "tiendaNombre": "Mr Pollo"
         }
       ]
+    },
+    {
+      "id": 24,
+      "nombre": "El Arte de la Carne",
+      "descripcion": "",
+      "direccion": "Sector Hospital",
+      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
+      "rating": 5,
+      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/gusto%20pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_201kb.webp",
+      "promovida": 1,
+      "activo": true,
+      "productos": []
     }
   ],
   "productosGlobal": [
