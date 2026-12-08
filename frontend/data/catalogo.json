@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-27-27",
-  "ultimaActualizacion": "2026-12-08T21:27:27.795Z",
+  "version": "v2026-12-08T21-28-05",
+  "ultimaActualizacion": "2026-12-08T21:28:05.294Z",
   "tiendas": [
     {
       "id": 1,
@@ -1599,7 +1599,7 @@
         },
         {
           "id": 1002,
-          "nombre": "Bandeja Paisa",
+          "nombre": "Corrientazo",
           "descripcion": "Arroz frijoles tajada madura aguacate y huevo frito carne molido Chorizo morcilla chicharrón 250 G",
           "precio": 29000,
           "imagen_url": "",
@@ -1612,7 +1612,7 @@
         },
         {
           "id": 1003,
-          "nombre": "Mojarra Frita",
+          "nombre": "Corrientazo",
           "descripcion": "Sopa del día arroz ensalada del día patacón mojarra 250 G Limonada",
           "precio": 26000,
           "imagen_url": "",
@@ -1625,7 +1625,7 @@
         },
         {
           "id": 1004,
-          "nombre": "Menu Niñ@",
+          "nombre": "Corrientazo",
           "descripcion": "Nuggests de Pollo",
           "precio": 16000,
           "imagen_url": "",
@@ -1638,7 +1638,7 @@
         },
         {
           "id": 1005,
-          "nombre": "",
+          "nombre": "Corrientazo",
           "descripcion": "",
           "precio": 0,
           "imagen_url": "",
@@ -4164,7 +4164,7 @@
     },
     {
       "id": 1002,
-      "nombre": "Bandeja Paisa",
+      "nombre": "Corrientazo",
       "descripcion": "Arroz frijoles tajada madura aguacate y huevo frito carne molido Chorizo morcilla chicharrón 250 G",
       "precio": 29000,
       "imagen_url": "",
@@ -4177,7 +4177,7 @@
     },
     {
       "id": 1003,
-      "nombre": "Mojarra Frita",
+      "nombre": "Corrientazo",
       "descripcion": "Sopa del día arroz ensalada del día patacón mojarra 250 G Limonada",
       "precio": 26000,
       "imagen_url": "",
@@ -4190,7 +4190,7 @@
     },
     {
       "id": 1004,
-      "nombre": "Menu Niñ@",
+      "nombre": "Corrientazo",
       "descripcion": "Nuggests de Pollo",
       "precio": 16000,
       "imagen_url": "",
@@ -4203,7 +4203,7 @@
     },
     {
       "id": 1005,
-      "nombre": "",
+      "nombre": "Corrientazo",
       "descripcion": "",
       "precio": 0,
       "imagen_url": "",
