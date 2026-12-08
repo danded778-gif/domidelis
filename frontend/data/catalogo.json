@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-28-05",
-  "ultimaActualizacion": "2026-12-08T21:28:05.294Z",
+  "version": "v2026-12-08T21-32-52",
+  "ultimaActualizacion": "2026-12-08T21:32:52.944Z",
   "tiendas": [
     {
       "id": 1,
@@ -1586,7 +1586,7 @@
       "productos": [
         {
           "id": 1001,
-          "nombre": "Corrientazo",
+          "nombre": "Menú del día – Pollo",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 18000,
           "imagen_url": "",
@@ -4151,7 +4151,7 @@
     },
     {
       "id": 1001,
-      "nombre": "Corrientazo",
+      "nombre": "Menú del día – Pollo",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 18000,
       "imagen_url": "",
