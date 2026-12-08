@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-06T21-22-35",
-  "ultimaActualizacion": "2026-12-06T21:22:35.170Z",
+  "version": "v2026-12-08T21-10-58",
+  "ultimaActualizacion": "2026-12-08T21:10:58.048Z",
   "tiendas": [
     {
       "id": 1,
@@ -1580,7 +1580,7 @@
       "direccion": "Sector Hospital",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
+      "imagen": "",
       "promovida": 1,
       "activo": true,
       "productos": [
