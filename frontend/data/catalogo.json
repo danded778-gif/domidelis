@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-32-52",
-  "ultimaActualizacion": "2026-12-08T21:32:52.944Z",
+  "version": "v2026-12-08T21-34-19",
+  "ultimaActualizacion": "2026-12-08T21:34:19.296Z",
   "tiendas": [
     {
       "id": 1,
@@ -1586,9 +1586,9 @@
       "productos": [
         {
           "id": 1001,
-          "nombre": "Menú del día – Pollo",
+          "nombre": "Menú del día – Carne asada",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 18000,
+          "precio": 20000,
           "imagen_url": "",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
@@ -1599,9 +1599,9 @@
         },
         {
           "id": 1002,
-          "nombre": "Corrientazo",
-          "descripcion": "Arroz frijoles tajada madura aguacate y huevo frito carne molido Chorizo morcilla chicharrón 250 G",
-          "precio": 29000,
+          "nombre": "Menú del día – Pollo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
           "imagen_url": "",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
@@ -1612,9 +1612,9 @@
         },
         {
           "id": 1003,
-          "nombre": "Corrientazo",
-          "descripcion": "Sopa del día arroz ensalada del día patacón mojarra 250 G Limonada",
-          "precio": 26000,
+          "nombre": "Menú del día – Pollo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
           "imagen_url": "",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
@@ -1625,9 +1625,9 @@
         },
         {
           "id": 1004,
-          "nombre": "Corrientazo",
-          "descripcion": "Nuggests de Pollo",
-          "precio": 16000,
+          "nombre": "Menú del día – Pollo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
           "imagen_url": "",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
@@ -1638,7 +1638,7 @@
         },
         {
           "id": 1005,
-          "nombre": "Corrientazo",
+          "nombre": "Menú del día – Pollo",
           "descripcion": "",
           "precio": 0,
           "imagen_url": "",
@@ -4151,9 +4151,9 @@
     },
     {
       "id": 1001,
-      "nombre": "Menú del día – Pollo",
+      "nombre": "Menú del día – Carne asada",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-      "precio": 18000,
+      "precio": 20000,
       "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
@@ -4164,9 +4164,9 @@
     },
     {
       "id": 1002,
-      "nombre": "Corrientazo",
-      "descripcion": "Arroz frijoles tajada madura aguacate y huevo frito carne molido Chorizo morcilla chicharrón 250 G",
-      "precio": 29000,
+      "nombre": "Menú del día – Pollo",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
       "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
@@ -4177,9 +4177,9 @@
     },
     {
       "id": 1003,
-      "nombre": "Corrientazo",
-      "descripcion": "Sopa del día arroz ensalada del día patacón mojarra 250 G Limonada",
-      "precio": 26000,
+      "nombre": "Menú del día – Pollo",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
       "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
@@ -4190,9 +4190,9 @@
     },
     {
       "id": 1004,
-      "nombre": "Corrientazo",
-      "descripcion": "Nuggests de Pollo",
-      "precio": 16000,
+      "nombre": "Menú del día – Pollo",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
       "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
@@ -4203,7 +4203,7 @@
     },
     {
       "id": 1005,
-      "nombre": "Corrientazo",
+      "nombre": "Menú del día – Pollo",
       "descripcion": "",
       "precio": 0,
       "imagen_url": "",
