@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T22-18-47",
-  "ultimaActualizacion": "2026-12-08T22:18:47.164Z",
+  "version": "v2026-12-08T22-26-48",
+  "ultimaActualizacion": "2026-12-08T22:26:48.036Z",
   "tiendas": [
     {
       "id": 1,
@@ -761,7 +761,7 @@
       "nombre": "Candela Burger",
       "descripcion": "Hamburguesas-perros-picadas y algo mas",
       "direccion": "parque lineal",
-      "horario": "{\"mon\":\"16:30 - 22:30\",\"tue\":\"16:30 - 22:30\",\"wed\":\"Cerr\",\"thu\":\"16:30 - 22:30\",\"fri\":\"16:30 - 22:30\",\"sat\":\"16:30 - 23:00\",\"sun\":\"16:30 - 23:00\"}",
+      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerr\",\"thu\":\"16:30 - 22:30\",\"fri\":\"16:30 - 22:30\",\"sat\":\"16:30 - 23:00\",\"sun\":\"16:30 - 23:00\"}",
       "rating": 5,
       "imagen": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@refs/heads/main/candela%20burger/candela_burger_150kb.jpg",
       "promovida": 0,
