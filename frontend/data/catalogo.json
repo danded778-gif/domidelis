@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-22-02",
-  "ultimaActualizacion": "2026-12-08T21:22:02.880Z",
+  "version": "v2026-12-08T21-26-52",
+  "ultimaActualizacion": "2026-12-08T21:26:52.051Z",
   "tiendas": [
     {
       "id": 1,
@@ -1631,6 +1631,19 @@
           "imagen_url": "",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1005,
+          "nombre": "",
+          "descripcion": "",
+          "precio": 0,
+          "imagen_url": "",
+          "badge": "",
+          "categoria": "Otras",
           "cantidadTipo": "UND",
           "activo": true,
           "tiendaId": "23",
@@ -4198,8 +4211,8 @@
       "categoria": "Otras",
       "cantidadTipo": "UND",
       "activo": true,
-      "tiendaId": "",
-      "tiendaNombre": "Sin tienda"
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
     },
     {
       "id": 1006,
