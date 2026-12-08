@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-11-38",
-  "ultimaActualizacion": "2026-12-08T21:11:38.239Z",
+  "version": "v2026-12-08T21-20-51",
+  "ultimaActualizacion": "2026-12-08T21:20:51.902Z",
   "tiendas": [
     {
       "id": 1,
@@ -1576,11 +1576,11 @@
     {
       "id": 23,
       "nombre": "Gusto Pan",
-      "descripcion": "Desayunos Almuerzos Caceros",
+      "descripcion": "Desayunos y Almuerzos Caceros",
       "direccion": "Sector Hospital",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Gusto_pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_200kb.webp",
+      "imagen": "Panadería Gusto Pan_ desayunos caseros_201kb.webp (1353×984)",
       "promovida": 1,
       "activo": true,
       "productos": [
