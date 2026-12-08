@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T22-09-29",
-  "ultimaActualizacion": "2026-12-08T22:09:29.461Z",
+  "version": "v2026-12-08T22-18-47",
+  "ultimaActualizacion": "2026-12-08T22:18:47.164Z",
   "tiendas": [
     {
       "id": 1,
@@ -1598,32 +1598,6 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1002,
-          "nombre": "Menú del día – Pollo",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "",
-          "badge": "NUEVO",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1003,
-          "nombre": "Menú del día – Chuleta",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "",
-          "badge": "NUEVO",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
           "id": 1004,
           "nombre": "Menú del día – Cerdo",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
@@ -1655,6 +1629,32 @@
           "descripcion": "",
           "precio": 20000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20comida%20casera%20variada_comprimido.webp",
+          "badge": "NUEVO",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1002,
+          "nombre": "Menú del día – Pollo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "",
+          "badge": "NUEVO",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1003,
+          "nombre": "Menú del día – Chuleta",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
           "cantidadTipo": "UND",
@@ -4176,32 +4176,6 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1002,
-      "nombre": "Menú del día – Pollo",
-      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-      "precio": 20000,
-      "imagen_url": "",
-      "badge": "NUEVO",
-      "categoria": "Almuerzo",
-      "cantidadTipo": "UND",
-      "activo": true,
-      "tiendaId": "23",
-      "tiendaNombre": "Gusto Pan"
-    },
-    {
-      "id": 1003,
-      "nombre": "Menú del día – Chuleta",
-      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-      "precio": 20000,
-      "imagen_url": "",
-      "badge": "NUEVO",
-      "categoria": "Almuerzo",
-      "cantidadTipo": "UND",
-      "activo": true,
-      "tiendaId": "23",
-      "tiendaNombre": "Gusto Pan"
-    },
-    {
       "id": 1004,
       "nombre": "Menú del día – Cerdo",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
@@ -4233,6 +4207,32 @@
       "descripcion": "",
       "precio": 20000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20comida%20casera%20variada_comprimido.webp",
+      "badge": "NUEVO",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
+    },
+    {
+      "id": 1002,
+      "nombre": "Menú del día – Pollo",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
+      "imagen_url": "",
+      "badge": "NUEVO",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
+    },
+    {
+      "id": 1003,
+      "nombre": "Menú del día – Chuleta",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
+      "imagen_url": "",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
