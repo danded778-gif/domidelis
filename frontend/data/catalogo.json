@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-34-50",
-  "ultimaActualizacion": "2026-12-08T21:34:50.447Z",
+  "version": "v2026-12-08T21-47-24",
+  "ultimaActualizacion": "2026-12-08T21:47:24.092Z",
   "tiendas": [
     {
       "id": 1,
@@ -1638,7 +1638,7 @@
         },
         {
           "id": 1005,
-          "nombre": "Menú del día – Pollo",
+          "nombre": "Menú del día – Res",
           "descripcion": "",
           "precio": 0,
           "imagen_url": "",
@@ -4203,7 +4203,7 @@
     },
     {
       "id": 1005,
-      "nombre": "Menú del día – Pollo",
+      "nombre": "Menú del día – Res",
       "descripcion": "",
       "precio": 0,
       "imagen_url": "",
@@ -4216,7 +4216,7 @@
     },
     {
       "id": 1006,
-      "nombre": "",
+      "nombre": "Menú del día – Res",
       "descripcion": "",
       "precio": 0,
       "imagen_url": "",
