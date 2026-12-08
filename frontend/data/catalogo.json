@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T21-11-01",
-  "ultimaActualizacion": "2026-12-08T21:11:01.815Z",
+  "version": "v2026-12-08T21-11-38",
+  "ultimaActualizacion": "2026-12-08T21:11:38.239Z",
   "tiendas": [
     {
       "id": 1,
@@ -1576,7 +1576,7 @@
     {
       "id": 23,
       "nombre": "Gusto Pan",
-      "descripcion": "",
+      "descripcion": "Desayunos Almuerzos Caceros",
       "direccion": "Sector Hospital",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
