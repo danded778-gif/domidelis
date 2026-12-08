@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T22-08-11",
-  "ultimaActualizacion": "2026-12-08T22:08:11.374Z",
+  "version": "v2026-12-08T22-08-51",
+  "ultimaActualizacion": "2026-12-08T22:08:51.131Z",
   "tiendas": [
     {
       "id": 1,
@@ -1654,7 +1654,7 @@
           "nombre": "Menú del día – chicharron",
           "descripcion": "",
           "precio": 20000,
-          "imagen_url": "",
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20comida%20casera%20variada_comprimido.webp",
           "badge": "NUEVO",
           "categoria": "Almuerzo",
           "cantidadTipo": "UND",
@@ -4232,7 +4232,7 @@
       "nombre": "Menú del día – chicharron",
       "descripcion": "",
       "precio": 20000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20comida%20casera%20variada_comprimido.webp",
       "badge": "NUEVO",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
