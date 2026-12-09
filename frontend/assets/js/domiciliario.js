@@ -12,17 +12,6 @@ let miDomiciliarioId = null;
 // ★ VARIABLE GLOBAL PARA EL SONIDO REAL ★
 let audioAlerta = null;
 
-// ─── Helper: Extraer texto de tiendas de un pedido ───
-function obtenerTiendasTextoDomi(pedido) {
-    let productos = [];
-    try { productos = JSON.parse(pedido.productosJson || '[]'); } catch (e) { productos = []; }
-    const tiendas = new Set();
-    productos.forEach(p => {
-        if (p.tiendaNombre) tiendas.add(p.tiendaNombre);
-    });
-    return tiendas.size > 0 ? Array.from(tiendas).join(', ') : '';
-}
-
 // ─── NUEVA FUNCIÓN: FETCH SEGURO CON JWT ───
 async function fetchConToken(url, opciones = {}) {
     const token = localStorage.getItem('token');
@@ -331,12 +320,10 @@ function verDetallePedidoDomiciliario(id) {
     const p = pedidosActivosCache.find(x => x.id === id);
     if (!p) return;
     let productos = []; try { productos = JSON.parse(p.productosJson); } catch (e) { }
-    const tiendasTexto = obtenerTiendasTextoDomi(p);
     const m = document.createElement('div');
     m.className = 'modal active modal-domiciliario';
     m.innerHTML = `<div class="modal-content" style="max-width:500px"><div class="modal-header"><h3><i class="fas fa-clipboard-list"></i> Pedido #${p.id}</h3><button class="close-modal" onclick="this.closest('.modal').remove()"><i class="fas fa-times"></i></button></div>
     <div class="detalle-pedido">
-        ${tiendasTexto ? `<p><strong><i class="fas fa-store" style="color:var(--secondary);margin-right:4px"></i>Tienda:</strong> <span class="tienda-tag-detalle">${tiendasTexto}</span></p>` : ''}
         <p><strong>Cliente:</strong> ${p.clienteNombre}</p>
         <p><strong>Teléfono:</strong> <a href="tel:${p.clienteTelefono}">${p.clienteTelefono}</a></p>
         <p><strong>Dirección:</strong> ${p.clienteDireccion}</p>
@@ -344,27 +331,17 @@ function verDetallePedidoDomiciliario(id) {
         <p><strong>Fecha y hora:</strong> ${window.FechaPedido ? window.FechaPedido.formatear(p.fecha) : '-'}</p>
         <p><strong>Propina:</strong> ${parseFloat(p.propina) > 0 ? `<span style="color:#2A9D8F;font-weight:700;"><i class="fas fa-hand-holding-heart"></i> Sí — ${formatearPrecio(p.propina)}</span>` : 'No'}</p>
         <p><strong>Ref:</strong> ${p.referencias || 'Ninguna'}</p>
-    <h4 style="margin-top:1rem">Productos:</h4>
+    <h4 style="margin-top:1rem">Productos por tienda:</h4>
         <div class="productos-lista">
-        ${(() => {
-            const tiendas = {};
-            productos.forEach(x => {
-                const key = x.tiendaNombre || 'Sin tienda';
-                if (!tiendas[key]) tiendas[key] = [];
-                tiendas[key].push(x);
-            });
-            return Object.entries(tiendas).map(([tienda, prods]) => `
-                <div style="margin-bottom:0.8rem;">
-                    <div style="font-size:0.8rem;font-weight:600;color:var(--secondary);padding:0.3rem 0.6rem;background:var(--light);border-radius:6px;margin-bottom:0.4rem;display:flex;align-items:center;gap:0.4rem;">
-                        <i class="fas fa-store"></i> ${tienda}
-                    </div>
-                    ${prods.map(x => `
+        ${window.agruparProductosPorTiendaPedido(productos).map(grupo => `
+                <section class="detalle-pedido-tienda">
+                    <h4><i class="fas fa-store"></i> ${esc(grupo.nombre)}</h4>
+                    ${grupo.productos.map(x => `
                         <div class="producto-item">
                             <span>${x.cantidad}x ${esc(x.nombre)}</span>
                             <span>${formatearPrecio(x.subtotal)}</span>
                         </div>`).join('')}
-                </div>`).join('');
-        })()}
+                </section>`).join('')}
     </div>
     <div class="total-pedido"><strong>Total: ${formatearPrecio(p.total)}</strong></div>
     <div style="margin-top:1rem;display:flex;gap:.5rem"><button class="btn btn-success" style="flex:1" onclick="marcarEntregado(${p.id});this.closest('.modal').remove()"><i class="fas fa-check"></i> Entregado</button><button class="btn btn-info" style="flex:1" onclick="verMapa('${escapeQuotes(p.clienteDireccion)}')"><i class="fas fa-map"></i> Mapa</button></div></div></div>`;

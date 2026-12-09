@@ -52,22 +52,26 @@
       .replace(/"/g, '&quot;');
   }
 
-  function _obtenerTiendasTexto(pedido) {
-    let productos = [];
-    try { productos = JSON.parse(pedido.productosJson || '[]'); } catch (e) { productos = []; }
-    const tiendas = new Set();
-    productos.forEach(p => {
-      if (p.tiendaNombre) tiendas.add(p.tiendaNombre);
-    });
-    return tiendas.size > 0 ? Array.from(tiendas).join(', ') : '';
-  }
-
   function _formatearFechaPedido(fecha) {
     return global.FechaPedido ? global.FechaPedido.formatear(fecha) : '-';
   }
 
   function _parseProductos(pedido) {
     try { return JSON.parse(pedido.productosJson || '[]'); } catch (e) { return []; }
+  }
+
+  function _agruparProductosPorTienda(productos) {
+    const grupos = new Map();
+    productos.forEach(producto => {
+      const tiendaId = producto.tiendaId === undefined || producto.tiendaId === null
+        ? ''
+        : String(producto.tiendaId).trim();
+      const nombre = String(producto.tiendaNombre || '').trim() || 'Tienda sin identificar';
+      const key = tiendaId ? `id:${tiendaId}` : `nombre:${nombre.toLowerCase()}`;
+      if (!grupos.has(key)) grupos.set(key, { nombre, productos: [] });
+      grupos.get(key).productos.push(producto);
+    });
+    return Array.from(grupos.values());
   }
 
   // ============================================
@@ -139,7 +143,6 @@
     const esListo = estado === 'listo';
     const esEnCamino = estado === 'en-camino';
     const esHistorial = modo === 'historial';
-    const tiendasTexto = _obtenerTiendasTexto(pedido);
     const propina = parseFloat(pedido.propina) || 0;
     const fechaPedido = _formatearFechaPedido(pedido.fecha);
     const tienda = productos.find(producto => producto.tiendaId || producto.tiendaNombre);
@@ -228,9 +231,6 @@
     } else {
       let info = '';
 
-      if (tiendasTexto) {
-        info += `<p><strong><i class="fas fa-store" style="color:var(--secondary);margin-right:4px"></i>Tienda:</strong> ${_esc(tiendasTexto)}</p>`;
-      }
       if (!esHistorial) {
         info += `<p><strong><i class="fas fa-clock" style="color:var(--secondary);margin-right:4px"></i>Pedido:</strong> ${fechaPedido}</p>`;
       }
@@ -253,17 +253,42 @@
         info += `<p><strong>Pago:</strong> ${_esc(pedido.metodoPago || 'Efectivo')}</p>`;
       }
 
-      const max = esHistorial ? 99 : 3;
-      const lista = productos.slice(0, max)
-        .map(x => `<li>${x.cantidad}x ${_esc(x.nombre)}</li>`)
-        .join('');
-      const mas = productos.length > max ? `<li>... y ${productos.length - max} más</li>` : '';
+      if (modo === 'domiciliario' || esHistorial) {
+        const grupos = _agruparProductosPorTienda(productos);
+        const gruposHtml = grupos.length
+          ? grupos.map(grupo => `
+                <section class="pedido-recogida-tienda">
+                    <h4><i class="fas fa-store"></i> ${_esc(grupo.nombre)}</h4>
+                    ${grupo.productos.map(producto => {
+              const cantidad = parseInt(producto.cantidad) || 1;
+              const tipo = typeof producto.cantidadTipo === 'string' && producto.cantidadTipo.trim()
+                ? ` <small>(${_esc(producto.cantidadTipo.trim())})</small>`
+                : '';
+              return `
+                    <div class="pedido-recogida-producto">
+                        <div>${cantidad}x ${_esc(producto.nombre || 'Producto')}${tipo}</div>
+                        ${_complementosHtml(producto.complementos)}
+                    </div>`;
+            }).join('')}
+                </section>`).join('')
+          : '<p style="color:var(--gray); margin:0;">Sin detalles</p>';
 
-      info += `
+        info += `
+                <div class="productos-resumen productos-resumen-tiendas">
+                    <strong>${esHistorial ? 'Entregados:' : 'Productos por recoger:'}</strong>
+                    ${gruposHtml}
+                </div>`;
+      } else {
+        const lista = productos.slice(0, 3)
+          .map(x => `<li>${x.cantidad}x ${_esc(x.nombre)}</li>`)
+          .join('');
+        const mas = productos.length > 3 ? `<li>... y ${productos.length - 3} más</li>` : '';
+        info += `
                 <div class="productos-resumen">
-                    <strong>${esHistorial ? 'Entregados' : 'Productos'}:</strong>
+                    <strong>Productos:</strong>
                     <ul>${lista}${mas}</ul>
                 </div>`;
+      }
 
       bodyHtml = `<div class="pedido-info">${info}</div>`;
     }
@@ -330,5 +355,6 @@
   }
 
   global.crearTarjetaPedido = crearTarjetaPedido;
+  global.agruparProductosPorTiendaPedido = _agruparProductosPorTienda;
 
 })(typeof window !== 'undefined' ? window : this);
