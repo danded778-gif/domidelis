@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-08T23-34-26",
-  "ultimaActualizacion": "2026-12-08T23:34:26.202Z",
+  "version": "v2026-12-09T04-24-51",
+  "ultimaActualizacion": "2026-12-09T04:24:51.612Z",
   "tiendas": [
     {
       "id": 1,
@@ -2252,7 +2252,7 @@
     {
       "id": 24,
       "nombre": "El Arte de la Carne",
-      "descripcion": "",
+      "descripcion": "Calidad y Sabor en cada corte",
       "direccion": "el santuario",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
