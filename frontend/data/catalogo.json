@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T21-09-55",
-  "ultimaActualizacion": "2026-12-09T21:09:55.308Z",
+  "version": "v2026-12-09T21-59-18",
+  "ultimaActualizacion": "2026-12-09T21:59:18.330Z",
   "tiendas": [
     {
       "id": 1,
@@ -2288,7 +2288,7 @@
         },
         {
           "id": 1102,
-          "nombre": "Chorizo Santuariano",
+          "nombre": "Chorizo Santarosano",
           "descripcion": "5 unidades 450 g aproximadamente producto crudo",
           "precio": 20000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Arte%20carnes/Paquete%20de%20chorizos%20artesanales%20al%20vac%C3%ADo_200kb.webp",
@@ -4372,7 +4372,7 @@
     },
     {
       "id": 1102,
-      "nombre": "Chorizo Santuariano",
+      "nombre": "Chorizo Santarosano",
       "descripcion": "5 unidades 450 g aproximadamente producto crudo",
       "precio": 20000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Arte%20carnes/Paquete%20de%20chorizos%20artesanales%20al%20vac%C3%ADo_200kb.webp",
