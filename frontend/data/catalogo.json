@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T20-45-53",
-  "ultimaActualizacion": "2026-12-09T20:45:53.217Z",
+  "version": "v2026-12-09T20-46-19",
+  "ultimaActualizacion": "2026-12-09T20:46:19.284Z",
   "tiendas": [
     {
       "id": 1,
@@ -4321,8 +4321,8 @@
     {
       "id": 1101,
       "nombre": "Costilla Ahumada",
-      "descripcion": "",
-      "precio": 0,
+      "descripcion": "Salsa barbecue artesanal 5 a 7 porciones 400 G aproximadamente producto precocido",
+      "precio": 24000,
       "imagen_url": "",
       "badge": "",
       "categoria": "Otras",
