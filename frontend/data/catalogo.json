@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T20-46-19",
-  "ultimaActualizacion": "2026-12-09T20:46:19.284Z",
+  "version": "v2026-12-09T20-47-16",
+  "ultimaActualizacion": "2026-12-09T20:47:16.086Z",
   "tiendas": [
     {
       "id": 1,
@@ -4323,6 +4323,32 @@
       "nombre": "Costilla Ahumada",
       "descripcion": "Salsa barbecue artesanal 5 a 7 porciones 400 G aproximadamente producto precocido",
       "precio": 24000,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1102,
+      "nombre": "Chorizo Santuariano",
+      "descripcion": "",
+      "precio": 0,
+      "imagen_url": "",
+      "badge": "",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "",
+      "tiendaNombre": "Sin tienda"
+    },
+    {
+      "id": 1103,
+      "nombre": "",
+      "descripcion": "",
+      "precio": 0,
       "imagen_url": "",
       "badge": "",
       "categoria": "Otras",
