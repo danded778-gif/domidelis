@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T19-56-40",
-  "ultimaActualizacion": "2026-12-09T19:56:40.317Z",
+  "version": "v2026-12-09T19-57-06",
+  "ultimaActualizacion": "2026-12-09T19:57:06.211Z",
   "tiendas": [
     {
       "id": 1,
@@ -2262,9 +2262,9 @@
       "productos": [
         {
           "id": 1100,
-          "nombre": "",
-          "descripcion": "Lomo ahumado con salsa de frutos Rojos vinagre balsámico 5 porciones 250 G Producto precocido",
-          "precio": 0,
+          "nombre": "Lomo ahumado",
+          "descripcion": "salsa de frutos Rojos vinagre balsámico 5 porciones 250 G Producto precocido",
+          "precio": 16000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Arte%20carnes/Paquete%20de%20jam%C3%B3n%20ahumado%20artesanal_200kb.webp",
           "badge": "NUEVO",
           "categoria": "Frios",
@@ -4307,9 +4307,9 @@
     },
     {
       "id": 1100,
-      "nombre": "",
-      "descripcion": "Lomo ahumado con salsa de frutos Rojos vinagre balsámico 5 porciones 250 G Producto precocido",
-      "precio": 0,
+      "nombre": "Lomo ahumado",
+      "descripcion": "salsa de frutos Rojos vinagre balsámico 5 porciones 250 G Producto precocido",
+      "precio": 16000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Arte%20carnes/Paquete%20de%20jam%C3%B3n%20ahumado%20artesanal_200kb.webp",
       "badge": "NUEVO",
       "categoria": "Frios",
