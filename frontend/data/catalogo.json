@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T20-47-16",
-  "ultimaActualizacion": "2026-12-09T20:47:16.086Z",
+  "version": "v2026-12-09T20-47-39",
+  "ultimaActualizacion": "2026-12-09T20:47:39.419Z",
   "tiendas": [
     {
       "id": 1,
@@ -4334,8 +4334,8 @@
     {
       "id": 1102,
       "nombre": "Chorizo Santuariano",
-      "descripcion": "",
-      "precio": 0,
+      "descripcion": "5 unidades 450 g aproximadamente producto crudo",
+      "precio": 20000,
       "imagen_url": "",
       "badge": "",
       "categoria": "Otras",
