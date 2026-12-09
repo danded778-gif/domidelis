@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T20-51-06",
-  "ultimaActualizacion": "2026-12-09T20:51:06.854Z",
+  "version": "v2026-12-09T21-09-55",
+  "ultimaActualizacion": "2026-12-09T21:09:55.308Z",
   "tiendas": [
     {
       "id": 1,
@@ -1953,7 +1953,7 @@
           "nombre": "Hamburguesa chicharrón",
           "descripcion": "Chicharrón ahumado  guacamole y pico de gallo",
           "precio": 22000,
-          "imagen_url": "",
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/pikapeke/Hamburguesa%20gourmet%20con%20papas%20gajo_200kb.webp",
           "badge": "NUEVO",
           "categoria": "Menu",
           "cantidadTipo": "UND",
@@ -4193,7 +4193,7 @@
       "nombre": "Hamburguesa chicharrón",
       "descripcion": "Chicharrón ahumado  guacamole y pico de gallo",
       "precio": 22000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/pikapeke/Hamburguesa%20gourmet%20con%20papas%20gajo_200kb.webp",
       "badge": "NUEVO",
       "categoria": "Menu",
       "cantidadTipo": "UND",
