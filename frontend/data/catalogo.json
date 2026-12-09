@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T19-53-42",
-  "ultimaActualizacion": "2026-12-09T19:53:42.499Z",
+  "version": "v2026-12-09T19-54-19",
+  "ultimaActualizacion": "2026-12-09T19:54:19.388Z",
   "tiendas": [
     {
       "id": 1,
@@ -2259,7 +2259,21 @@
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Arte%20carnes/El%20arte%20de%20la%20carne_%20calidad%20y%20sabor_200kb.webp",
       "promovida": 1,
       "activo": true,
-      "productos": []
+      "productos": [
+        {
+          "id": 1100,
+          "nombre": "",
+          "descripcion": "",
+          "precio": 0,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Arte%20carnes/Paquete%20de%20jam%C3%B3n%20ahumado%20artesanal_200kb.webp",
+          "badge": "",
+          "categoria": "Frios",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "24",
+          "tiendaNombre": "El Arte de la Carne"
+        }
+      ]
     }
   ],
   "productosGlobal": [
@@ -4296,13 +4310,13 @@
       "nombre": "",
       "descripcion": "",
       "precio": 0,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Arte%20carnes/Paquete%20de%20jam%C3%B3n%20ahumado%20artesanal_200kb.webp",
       "badge": "",
-      "categoria": "Otras",
+      "categoria": "Frios",
       "cantidadTipo": "UND",
       "activo": true,
-      "tiendaId": "",
-      "tiendaNombre": "Sin tienda"
+      "tiendaId": "24",
+      "tiendaNombre": "El Arte de la Carne"
     }
   ],
   "complementosGlobal": [
