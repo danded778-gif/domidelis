@@ -48,6 +48,7 @@
     <link rel="stylesheet" href="assets/css/home.css">
     <link rel="stylesheet" href="assets/css/cart.css">
     <link rel="stylesheet" href="assets/css/modal-personalizacion.css">
+    <link rel="stylesheet" href="assets/css/fcm-soft-prompt.css">
     <link rel="stylesheet" href="assets/css/asistente-ia.css">   <!-- ★ NUEVO -->
     <!-- ★ CSS ANUNCIOS ★ -->
     <link rel="stylesheet" href="assets/css/anuncios.css">
@@ -648,6 +649,7 @@
     <script src="assets/js/paginator.js"></script>
     <script src="assets/js/cliente/categorias-dinamicas.js"></script>
     <script src="assets/js/categorias-horarios.js"></script>
+    <script src="assets/js/cliente/autocompletado-zonas.js"></script>
     <script src="assets/js/client.js"></script>
     <script src="assets/js/domidelis-guia-carrito.js"></script>
     <script src="assets/js/domidelis-recorrido-guia-ia.js"></script>
@@ -874,49 +876,24 @@
     <script type="module" src="assets/js/fcm-manager.js"></script>
 
     <!-- ★ Ventana Soft Prompt de Notificaciones para el Cliente ★ -->
-    <div id="fcm-soft-prompt"
-        style="display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: white; border: 2px solid #E63946; border-radius: 12px; padding: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); z-index: 10000; width: 90%; max-width: 400px; font-family: 'Poppins', sans-serif;">
-        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px;">
-            <i class="fas fa-bell" style="color: #E63946; font-size: 1.5rem;"></i>
+    <div id="fcm-soft-prompt" hidden role="region" aria-labelledby="fcm-soft-prompt-title">
+        <div class="fcm-soft-prompt__message">
+            <i class="fas fa-bell fcm-soft-prompt__icon" aria-hidden="true"></i>
             <div>
-                <strong style="color: #333; font-size: 0.95rem; display: block;">¿Quieres seguir el estado de tu pedido?
+                <strong class="fcm-soft-prompt__title" id="fcm-soft-prompt-title">¿Quieres seguir el estado de tu pedido?
                     🛵</strong>
-                <span style="color: #666; font-size: 0.8rem;">Activa las notificaciones para avisarte cuando tu pedido
+                <span class="fcm-soft-prompt__description">Activa las notificaciones para avisarte cuando tu pedido
                     esté en camino.</span>
             </div>
         </div>
-        <div style="display: flex; gap: 8px; justify-content: flex-end;">
-            <button onclick="cerrarSoftPrompt()"
-                style="background: none; border: none; color: #999; cursor: pointer; padding: 8px 12px; font-size: 0.85rem; font-weight: 500;">Ahora
-                no</button>
-            <button onclick="aceptarSoftPrompt()"
-                style="background: #E63946; color: white; border: none; border-radius: 8px; padding: 8px 16px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+        <div class="fcm-soft-prompt__actions">
+            <button type="button" class="fcm-soft-prompt__button fcm-soft-prompt__button--dismiss" onclick="cerrarSoftPrompt()">Ahora no</button>
+            <button type="button" class="fcm-soft-prompt__button fcm-soft-prompt__button--activate" onclick="aceptarSoftPrompt()">
                 <i class="fas fa-bell"></i> Activar
             </button>
         </div>
     </div>
-
-    <script>
-        function cerrarSoftPrompt() {
-            const prompt = document.getElementById('fcm-soft-prompt');
-            if (prompt) prompt.style.display = 'none';
-            localStorage.setItem('domidelis_fcm_prompt_shown', 'true');
-        }
-
-        async function aceptarSoftPrompt() {
-            cerrarSoftPrompt();
-            if (typeof window.solicitarPermisoFCM === 'function') {
-                console.log("⚙️ Solicitando token FCM para el cliente...");
-                const token = await window.solicitarPermisoFCM('cliente');
-                if (token) {
-                    console.log("✅ Token de cliente registrado con éxito en Firestore:", token);
-                }
-            }
-        }
-
-        window.cerrarSoftPrompt = cerrarSoftPrompt;
-        window.aceptarSoftPrompt = aceptarSoftPrompt;
-    </script>
+    <script src="assets/js/fcm-soft-prompt.js"></script>
 
    <!--  <script>
         HalloweenTheme.init();

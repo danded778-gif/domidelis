@@ -341,6 +341,7 @@ function verDetallePedidoDomiciliario(id) {
         <p><strong>Teléfono:</strong> <a href="tel:${p.clienteTelefono}">${p.clienteTelefono}</a></p>
         <p><strong>Dirección:</strong> ${p.clienteDireccion}</p>
         <p><strong>Pago:</strong> ${p.metodoPago || 'Efectivo'}</p>
+        <p><strong>Fecha y hora:</strong> ${window.FechaPedido ? window.FechaPedido.formatear(p.fecha) : '-'}</p>
         <p><strong>Propina:</strong> ${parseFloat(p.propina) > 0 ? `<span style="color:#2A9D8F;font-weight:700;"><i class="fas fa-hand-holding-heart"></i> Sí — ${formatearPrecio(p.propina)}</span>` : 'No'}</p>
         <p><strong>Ref:</strong> ${p.referencias || 'Ninguna'}</p>
     <h4 style="margin-top:1rem">Productos:</h4>

@@ -5,7 +5,7 @@ import { messaging } from "./firebase-config.js";
 import { getToken, onMessage } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js";
 
 const FCM_TOKEN_KEY = 'domidelis_fcm_token';
-const FCM_PROMPT_SHOWN = 'domidelis_fcm_prompt_shown';
+const FCM_PROMPT_DISMISSED_SESSION = 'domidelis_fcm_prompt_dismissed_session';
 const API_BASE_URL = window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1' ||
     window.location.hostname.includes('.ngrok-free.dev') ||
@@ -20,7 +20,13 @@ window.obtenerTokenFCMGuardado = function() {
 };
 
 window.debeMostrarPromptFCM = function() {
-    return !localStorage.getItem(FCM_PROMPT_SHOWN) && Notification.permission === 'default';
+    return typeof Notification !== 'undefined' &&
+        Notification.permission === 'default' &&
+        !sessionStorage.getItem(FCM_PROMPT_DISMISSED_SESSION);
+};
+
+window.descartarPromptFCMSesion = function() {
+    sessionStorage.setItem(FCM_PROMPT_DISMISSED_SESSION, 'true');
 };
 
 // ★ Acepta rol dinámico ('cliente', 'admin', 'tienda', 'domiciliario'), tiendaId opcional y usuarioId opcional
@@ -30,8 +36,6 @@ window.solicitarPermisoFCM = async function(rol = 'cliente', tiendaId = null, us
         return null;
     }
 
-    localStorage.setItem(FCM_PROMPT_SHOWN, 'true'); 
-    
     try {
         const permission = await Notification.requestPermission();
         if (permission !== 'granted') return null;

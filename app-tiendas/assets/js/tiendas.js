@@ -226,7 +226,9 @@ async function cargarDatosComision(origen = 'pestaña Comisión') {
             totalComision += comisionPedido;
             totalNeto += netoPedido;
 
-            const fechaFormateada = new Date(pedido.fecha).toLocaleDateString('es-CO', { timeZone: 'America/Bogota' });
+            const fechaFormateada = window.FechaPedido
+                ? window.FechaPedido.formatear(pedido.fecha)
+                : new Date(pedido.fecha).toLocaleString('es-CO', { timeZone: 'America/Bogota' });
             filasHTML += `
                 <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
                     <td style="padding: 10px; text-align: center;">${pedido.id}</td>

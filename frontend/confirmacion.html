@@ -24,15 +24,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K3VYX3H0RD"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-K3VYX3H0RD');
-    </script>
     <style>
         :root {
             --primary: #E63946;
@@ -151,6 +142,28 @@
 
         .info-box strong {
             color: var(--dark);
+        }
+
+        .fcm-permission-help {
+            margin: -0.5rem 0 1.25rem;
+            color: #555;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .fcm-permission-help summary {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .fcm-permission-help p {
+            margin: 0.6rem 0 0;
+            font-size: 0.82rem;
+        }
+
+        .fcm-permission-help[hidden] {
+            display: none;
         }
 
         .btn {
@@ -275,6 +288,11 @@
             <p><strong><i class="fas fa-receipt"></i> Pago:</strong> Envía comprobante por WhatsApp para procesar.</p>
         </div>
 
+        <details id="fcm-permission-help" class="fcm-permission-help" hidden>
+            <summary>¿Rechazaste las notificaciones? Cómo habilitarlas</summary>
+            <p>En la configuración del navegador o del dispositivo, busca los permisos de este sitio y permite las notificaciones de DOMIDELIS. Luego vuelve a abrir la aplicación. No volveremos a solicitar el permiso automáticamente.</p>
+        </details>
+
         <a href="index.html" class="btn btn-primary">
             <i class="fas fa-utensils"></i> Hacer otro pedido
         </a>
@@ -284,6 +302,11 @@
         </a>
     </div>
 
+    <script>
+        if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+            document.getElementById('fcm-permission-help').hidden = false;
+        }
+    </script>
 </body>
 
 </html>

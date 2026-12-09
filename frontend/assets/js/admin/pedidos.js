@@ -174,29 +174,35 @@ async function verDetallePedido(pedidoId) {
         if (!pedido) return;
         let productos = [];
         try { productos = JSON.parse(pedido.productosJson); } catch (e) { }
-        const tiendasTexto = obtenerTextoTiendas(pedido);
+        const productosPorTienda = agruparProductosPorTienda(productos);
         const contenido = document.getElementById("detallePedidoContenido");
         contenido.innerHTML = `
             <div class="detalle-pedido">
+                <p><strong>Pedido:</strong> #${esc(pedido.id)}</p>
                 <p><strong>Cliente:</strong> ${pedido.clienteNombre}</p>
                 <p><strong>Dirección:</strong> ${pedido.clienteDireccion}</p>
                 <p><strong>Teléfono:</strong> ${pedido.clienteTelefono}</p>
-                <p><strong>Tienda:</strong> <span class="tienda-tag-detalle"><i class="fas fa-store"></i> ${tiendasTexto}</span></p>
                 <p><strong>Pago:</strong> ${esc(pedido.metodoPago || '—')}</p>
                 ${pedido.referencias ? `<p><strong>Referencias:</strong> ${esc(pedido.referencias)}</p>` : ''}
                 <p><strong>Propina:</strong> ${renderPropinaBadge(pedido)}</p>
-                <p><strong>Fecha:</strong> ${formatearFecha(pedido.fecha)}</p>
+                <p><strong>Fecha y hora:</strong> ${formatearFecha(pedido.fecha)}</p>
                 <p><strong>Estado:</strong> <span class="badge badge-${pedido.estado.replace(/\s/g, '-')}">${pedido.estado}</span></p>
                 <h4>Productos:</h4>
                 <div class="productos-lista">
-                    ${productos.map(prod => `
-                        <div class="producto-item" style="flex-direction:column; align-items:stretch; gap:4px;">
-                            <div style="display:flex; justify-content:space-between;">
-                                <span>${prod.cantidad}x ${esc(prod.nombre)} (${prod.cantidadTipo || 'UND'})</span>
-                                <span>${formatearPrecio(prod.subtotal)}</span>
-                            </div>
-                            ${formatearComplementosDetalle(prod.complementos)}
-                        </div>
+                    ${productosPorTienda.map(grupo => `
+                        <section class="detalle-pedido-tienda">
+                            <h4><i class="fas fa-store"></i> ${esc(grupo.nombre)}</h4>
+                            ${grupo.productos.map(prod => `
+                                <div class="producto-item" style="flex-direction:column; align-items:stretch; gap:4px;">
+                                    <div style="display:flex; justify-content:space-between;">
+                                        <span>${parseInt(prod.cantidad) || 1}x ${esc(prod.nombre)} (${esc(prod.cantidadTipo || 'UND')})</span>
+                                        <span>${formatearPrecio(calcularSubtotalProductoPedido(prod))}</span>
+                                    </div>
+                                    ${formatearComplementosDetalle(prod.complementos)}
+                                </div>
+                            `).join('')}
+                            <p class="detalle-pedido-subtotal"><strong>Subtotal de la tienda:</strong> ${formatearPrecio(grupo.subtotal)}</p>
+                        </section>
                     `).join('')}
                 </div>
                 <div class="total-pedido"><strong>Total: ${formatearPrecio(pedido.total)}</strong></div>
@@ -224,14 +230,14 @@ function obtenerTiendasPedido(pedido) {
     productos.forEach(p => {
         if (p.tiendaId) {
             const id = String(p.tiendaId);
-            const nombre = p.tiendaNombre || tiendasCache.find(t => t.id == p.tiendaId)?.nombre || `Tienda #${p.tiendaId}`;
+            const nombre = p.tiendaNombre || tiendasCache.find(t => t.id == p.tiendaId)?.nombre || 'Tienda sin identificar';
             tiendasMap.set(id, nombre);
         }
     });
 
     if (pedido.tiendaId) {
         const id = String(pedido.tiendaId);
-        const nombre = pedido.tiendaNombre || tiendasCache.find(t => t.id == pedido.tiendaId)?.nombre || `Tienda #${pedido.tiendaId}`;
+        const nombre = pedido.tiendaNombre || tiendasCache.find(t => t.id == pedido.tiendaId)?.nombre || 'Tienda sin identificar';
         tiendasMap.set(id, nombre);
     }
 
@@ -242,6 +248,32 @@ function obtenerTextoTiendas(pedido) {
     const tiendas = obtenerTiendasPedido(pedido);
     if (tiendas.size === 0) return '—';
     return Array.from(tiendas.values()).join(', ');
+}
+
+function agruparProductosPorTienda(productos) {
+    const grupos = new Map();
+    productos.forEach(producto => {
+        const id = producto.tiendaId ? String(producto.tiendaId) : '';
+        const tienda = id ? tiendasCache.find(t => String(t.id) === id) : null;
+        const nombre = producto.tiendaNombre || (tienda && tienda.nombre) || 'Tienda sin identificar';
+        const key = id || `nombre:${nombre}`;
+        if (!grupos.has(key)) {
+            grupos.set(key, { id, nombre, productos: [], subtotal: 0 });
+        }
+        const grupo = grupos.get(key);
+        const subtotal = calcularSubtotalProductoPedido(producto);
+        grupo.productos.push(producto);
+        grupo.subtotal += subtotal;
+    });
+    return Array.from(grupos.values());
+}
+
+function calcularSubtotalProductoPedido(producto) {
+    if (producto.subtotal !== undefined && producto.subtotal !== null) {
+        return parseFloat(producto.subtotal) || 0;
+    }
+    const cantidad = parseInt(producto.cantidad) || 1;
+    return (parseFloat(producto.precioUnitario || producto.precio) || 0) * cantidad;
 }
 
 // ============================================

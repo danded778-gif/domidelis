@@ -62,6 +62,10 @@
     return tiendas.size > 0 ? Array.from(tiendas).join(', ') : '';
   }
 
+  function _formatearFechaPedido(fecha) {
+    return global.FechaPedido ? global.FechaPedido.formatear(fecha) : '-';
+  }
+
   function _parseProductos(pedido) {
     try { return JSON.parse(pedido.productosJson || '[]'); } catch (e) { return []; }
   }
@@ -137,12 +141,14 @@
     const esHistorial = modo === 'historial';
     const tiendasTexto = _obtenerTiendasTexto(pedido);
     const propina = parseFloat(pedido.propina) || 0;
+    const fechaPedido = _formatearFechaPedido(pedido.fecha);
+    const tienda = productos.find(producto => producto.tiendaId || producto.tiendaNombre);
+    const tiendaNombre = (tienda && tienda.tiendaNombre) || pedido.tiendaNombre || 'Tienda';
 
     let headerHtml = '';
 
     if (esHistorial) {
-      const fe = new Date(pedido.fechaEntregaLocal || pedido.fecha);
-      const fechaTexto = fe.toLocaleDateString('es-CO', { timeZone: 'America/Bogota' });
+      const fechaTexto = _formatearFechaPedido(pedido.fechaEntregaLocal || pedido.fecha);
       headerHtml = `
                 <div class="pedido-header">
                     <h3>Pedido #${pedido.id}</h3>
@@ -152,7 +158,10 @@
       const badgeHtml = _renderBadgeSeguro(pedido.estado, estado, pedido.estado, true);
       headerHtml = `
                 <div class="pedido-header">
-                    <span class="pedido-id">#${pedido.id}</span>
+                    <div class="pedido-header-principal">
+                        <span class="pedido-id">Pedido #${pedido.id}</span>
+                        <span class="pedido-fecha-hora"><i class="fas fa-clock"></i> ${fechaPedido}</span>
+                    </div>
                     ${badgeHtml}
                 </div>`;
     } else {
@@ -161,6 +170,7 @@
                 <div class="pedido-header">
                     <h3>Pedido #${pedido.id}</h3>
                     ${badgeHtml}
+                    <span class="pedido-fecha-hora"><i class="fas fa-clock"></i> ${fechaPedido}</span>
                 </div>`;
     }
 
@@ -203,6 +213,7 @@
 
       bodyHtml = `
                 <div class="pedido-detalles">
+            <p><strong>Tienda:</strong> ${_esc(tiendaNombre)}</p>
             <p><strong>Cliente:</strong> ${_esc(pedido.clienteNombre)}</p>
             ${nombreDomi
           ? `<p><strong><i class="fas fa-motorcycle" style="color:var(--secondary);margin-right:4px"></i>Domiciliario:</strong> ${_esc(nombreDomi)}</p>`
@@ -219,6 +230,9 @@
 
       if (tiendasTexto) {
         info += `<p><strong><i class="fas fa-store" style="color:var(--secondary);margin-right:4px"></i>Tienda:</strong> ${_esc(tiendasTexto)}</p>`;
+      }
+      if (!esHistorial) {
+        info += `<p><strong><i class="fas fa-clock" style="color:var(--secondary);margin-right:4px"></i>Pedido:</strong> ${fechaPedido}</p>`;
       }
       info += `<p><strong>Cliente:</strong> ${_esc(pedido.clienteNombre)}</p>`;
 

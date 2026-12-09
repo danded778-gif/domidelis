@@ -135,7 +135,9 @@ function escapeQuotes(str) {
 
 function formatearFecha(fechaStr) {
     if (!fechaStr) return '-';
+    if (window.FechaPedido) return window.FechaPedido.formatear(fechaStr);
     return new Date(fechaStr).toLocaleString('es-CO', {
+        timeZone: 'America/Bogota',
         day: '2-digit', month: '2-digit', year: 'numeric',
         hour: '2-digit', minute: '2-digit'
     });

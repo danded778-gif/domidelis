@@ -1,5 +1,7 @@
 // ============================================
 // firebase-messaging-sw.js — PWA + FCM Unificado
+// ★ v2.3.8 — aviso FCM y estilos precacheados.
+// ★ v2.3.7 — módulo de autocompletado de zonas precacheado.
 // ★ v2.3.1 — horarios configurables de categorías:
 //   - Se precachea el módulo compartido de horarios.
 // ★ v2.1 — TEMA 1 + TEMA 2:
@@ -47,7 +49,7 @@ const isDev = false;
 //   todo caché que no sea este nombre ni el de imágenes: se lleva puesta
 //   la basura acumulada por el truco viejo del ?v= (una copia del catálogo
 //   por visita) y obliga a re-precachear la lista nueva de archivos.
-const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.6';
+const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.7';
 // ★ v2.1 — imágenes SIN tocar (v2.0): se conservan entre versiones.
 const IMAGES_CACHE_NAME = 'domidelis-img-cache-v2.1.2';
 
@@ -69,6 +71,7 @@ const ARCHIVOS_ESTATICOS = [
   '/assets/css/styles.css',
   '/assets/css/home.css',
   '/assets/css/cart.css',
+  '/assets/css/fcm-soft-prompt.css',
   '/assets/css/modal-personalizacion.css',
   '/assets/css/product-card.css',
   '/assets/css/buscador.css',
@@ -77,8 +80,10 @@ const ARCHIVOS_ESTATICOS = [
   '/assets/css/offline-game.css',
   // JS base del catálogo (index.html) — ★ v2.1: faltaban
   '/assets/js/config.js',
+  '/assets/js/cliente/autocompletado-zonas.js',
   '/assets/js/components/toast.js',
   '/assets/js/paginator.js',
+  '/assets/js/fcm-soft-prompt.js',
   '/assets/js/client.js',
   '/assets/js/categorias-horarios.js',
   '/assets/js/cliente/categorias-dinamicas.js',

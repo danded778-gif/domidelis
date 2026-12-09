@@ -164,9 +164,9 @@ function esProductoValido(p) {
     const precioNum = Number(p.precio);
     const precioOk = !isNaN(precioNum) && isFinite(precioNum) && precioNum >= 0;
 
-    const tiendaOk = p.tiendaNombre && 
-                     String(p.tiendaNombre).trim() !== '' && 
-                     p.tiendaNombre !== 'Sin tienda';
+    const tiendaOk = p.tiendaNombre &&
+        String(p.tiendaNombre).trim() !== '' &&
+        p.tiendaNombre !== 'Sin tienda';
 
     return nombreOk && precioOk && tiendaOk;
 }
@@ -186,7 +186,10 @@ let currentStoreProducts = [];
 let currentCategoriaPaginator = null;
 
 let autoScrollTiendasInterval;
-
+//------------------------------------------------------------------------------------------------------
+// ★ ANALYTICS 6.1: origen por defecto para agregar_carrito ★
+window.__origenActual = 'home';
+//------------------------------------------------------------------------------------------------------
 // Observer reutilizable para background-image diferido (tiendas + destacados)
 let lazyBgObserver = null;
 
@@ -398,7 +401,7 @@ async function cargarTiendas(reintentos = 3) {
             data = await res.json();
         }
         tiendas = data.tiendas || [];
-      //aca seguimos 
+        //aca seguimos 
         productosGlobal = data.productosGlobal || [];
         productosGlobal = (data.productosGlobal || []).filter(esProductoValido);
         complementosGlobal = data.complementosGlobal || [];
@@ -541,11 +544,11 @@ function filtrarPorCategoria(nombreCategoria, e) {
     categoriaActiva = nombreCategoria;
 
     //------------------------------------------------------------------------------------------------------
-            // ★ ANALYTICS v1: interés por categoría ★
+    // ★ ANALYTICS v1: interés por categoría ★
     if (typeof gtag === 'function' && nombreCategoria && nombreCategoria !== 'Todas') {
         gtag('event', 'ver_categoria', { categoria: nombreCategoria });
     }
-//------------------------------------------------------------------------------------------------------
+    //------------------------------------------------------------------------------------------------------
 
     document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
     if (elemento) elemento.classList.add('active');
@@ -558,6 +561,7 @@ function filtrarPorCategoria(nombreCategoria, e) {
 }
 
 function mostrarProductosPorCategoria() {
+    window.__origenActual = 'categoria'; // ★ ANALYTICS 6.2
     window.DomiBack?.navegar('categoria', { nombre: categoriaActiva }); // ★ v4.9
 
     const storesGrid = document.getElementById('stores-grid');
@@ -1001,15 +1005,11 @@ async function verProductoDestacado(productoId) {
         return;
     }
     //------------------------------------------------------------------------------------------------------
-           // ★ ANALYTICS v1: clic en producto destacado (vitrina estrella) ★
-    if (typeof gtag === 'function') {
-        gtag('event', 'clic_producto_destacado', {
-            producto_id: String(prod.id),
-            producto_nombre: prod.nombre || '',
-            categoria: prod.categoria || ''
-        });
-    }
-//------------------------------------------------------------------------------------------------------
+    // ★ ANALYTICS: cuenta clics en destacados sin identificar el producto ★
+    if (typeof gtag === 'function') gtag('event', 'clic_producto_destacado');
+    //------------------------------------------------------------------------------------------------------
+    // ★ ANALYTICS 6.3: origen para agregar_carrito ★
+    window.__origenActual = 'destacado';
 
     if (!prod.tiendaId) {
         const tiendaConProducto = tiendas.find(t => t.productos && t.productos.some(p => String(p.id) === String(productoId)));
@@ -1128,7 +1128,10 @@ async function verMenuTienda(tiendaId, productoIdDestacado = null) {
             'tienda_id': tienda.id
         });
     }
-
+    //------------------------------------------------------------------------------------------------------
+    // ★ ANALYTICS 6.3b: origen para agregar_carrito ★
+    window.__origenActual = productoIdDestacado ? 'destacado' : 'tienda';
+    //------------------------------------------------------------------------------------------------------
     const productos = tienda.productos || [];
     const productosValidos = productos.filter(p => p.id && p.id !== '' && p.nombre);
 
@@ -1335,18 +1338,19 @@ function agregarAlCarrito(producto, cantidadTipo, selecciones, extrasVacios) {
 
     const precioUnitario = precioBase + complementosTotal;
     //------------------------------------------------------------------------------------------------------
-   // ★ v4.8 — GA4: evento de agregar al carrito con valor monetario y moneda //
+    // ★ v4.8 — GA4: evento de agregar al carrito con valor monetario y moneda //
     if (typeof gtag === 'function') {
-    gtag('event', 'agregar_carrito', {
-        'producto_id': String(producto.id),
-        'producto_nombre': producto.nombre || 'producto_sin_nombre',
-        'precio': Number(precioUnitario),
-        'value': Number(precioUnitario),      // ← nombre que GA4 entiende como importe
-        'currency': 'COP',                     // ← necesario para informes de ingresos
-        'tienda': producto.tiendaNombre || 'sin_tienda'
-    });
-}
-//----------------------------------------------------------------------------------------------------------
+        gtag('event', 'agregar_carrito', {
+            'producto_id': String(producto.id),
+            'producto_nombre': producto.nombre || 'producto_sin_nombre',
+            'precio': Number(precioUnitario),
+            'value': Number(precioUnitario),      // ← nombre que GA4 entiende como importe
+            'currency': 'COP',                     // ← necesario para informes de ingresos
+            'tienda': producto.tiendaNombre || 'sin_tienda',
+            'origen': window.__origenActual || 'home'
+        });
+    }
+    //----------------------------------------------------------------------------------------------------------
 
     const item = {
         id: producto.id,
@@ -1408,12 +1412,7 @@ function agregarAlCarrito(producto, cantidadTipo, selecciones, extrasVacios) {
         setTimeout(() => headerCart.classList.remove("pulse"), 500);
     }
 
-    if (window.debeMostrarPromptFCM && window.debeMostrarPromptFCM()) {
-        const prompt = document.getElementById('fcm-soft-prompt');
-        if (prompt) {
-            setTimeout(() => { prompt.style.display = 'block'; }, 1500);
-        }
-    }
+    if (typeof window.programarPromptFCM === 'function') window.programarPromptFCM();
 
     return true;
 }
@@ -1521,6 +1520,7 @@ function irACheckout() {
         mostrarNotificacion("Tu carrito está vacío", "error");
         return;
     }
+    if (typeof window.cerrarSoftPrompt === 'function') window.cerrarSoftPrompt();
     // ★ v4.9.2 — Cierre visual SIN avisar a DomiBack:
     // estamos por SALIR de la página. Si avisáramos, el guardián
     // programaría su history.back() diferido, que ABORTARÍA esta
@@ -1758,273 +1758,4 @@ function checkStoreStatus(horario) {
 
     const nextOpening = isOpen ? "" : `Abre a las ${startStr.trim()}`;
     return { isOpen, nextOpening };
-}
-
-// ============================================
-// 8. ZONE AUTOCOMPLETE
-// ============================================
-let ZONAS = Object.entries(APP_CONFIG.zonas)
-    .filter(([, data]) => data.activo !== false)
-    .map(([id, data]) => ({ id, nombre: data.nombre, envio: data.envio }))
-    .sort((a, b) => a.nombre.localeCompare(b.nombre));
-
-function actualizarZonasAutocompletado() {
-    ZONAS = Object.entries(APP_CONFIG.zonas)
-        .filter(([, data]) => data.activo !== false)
-        .map(([id, data]) => ({ id, nombre: data.nombre, envio: data.envio }))
-        .sort((a, b) => a.nombre.localeCompare(b.nombre));
-
-    if (_zonaSeleccionada && !ZONAS.some(zona => zona.id === _zonaSeleccionada.id)) {
-        _zonaSeleccionada = null;
-    }
-    if (_checkoutZonaSeleccionada && !ZONAS.some(zona => zona.id === _checkoutZonaSeleccionada.id)) {
-        _checkoutZonaSeleccionada = null;
-    }
-}
-
-window.addEventListener('domidelis:zonas-actualizadas', actualizarZonasAutocompletado);
-
-let _zonaSeleccionada = null;
-let _highlightedIndex = -1;
-
-function _resaltarTexto(texto, termino) {
-    if (!termino) return texto;
-    var terminoEscapado = termino.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    var regex = new RegExp('(' + terminoEscapado + ')', 'gi');
-    return texto.replace(regex, '<mark>$1</mark>');
-}
-
-function initZoneAutocomplete() {
-    const input = document.getElementById('zone-input');
-    const hiddenInput = document.getElementById('zone-select');
-    const dropdown = document.getElementById('zone-dropdown');
-    const clearBtn = document.getElementById('zone-clear-btn');
-
-    if (!input || !hiddenInput || !dropdown) return;
-
-    const zonaGuardada = localStorage.getItem('zonaSeleccionada');
-    if (zonaGuardada) {
-        const zona = ZONAS.find(z => z.id === zonaGuardada);
-        if (zona) _seleccionarZona(zona, false);
-        if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = zonaGuardada;
-    }
-
-    input.addEventListener('focus', function () {
-        if (_zonaSeleccionada) input.value = '';
-        _mostrarDropdown(input.value);
-    });
-
-    input.addEventListener('input', function () { _mostrarDropdown(input.value); });
-
-    input.addEventListener('blur', function () {
-        setTimeout(() => {
-            _cerrarDropdown();
-            if (_zonaSeleccionada && !input.value.trim()) {
-                input.value = '📍 ' + _zonaSeleccionada.nombre + ' - Envío $' + _zonaSeleccionada.envio.toLocaleString('es-CO');
-            }
-            if (clearBtn) clearBtn.classList.toggle('visible', _zonaSeleccionada !== null);
-        }, 200);
-    });
-
-    input.addEventListener('keydown', function (e) {
-        const options = dropdown.querySelectorAll('.zone-option:not(.zone-no-results)');
-        if (e.key === 'ArrowDown') { e.preventDefault(); _highlightedIndex = Math.min(_highlightedIndex + 1, options.length - 1); _actualizarHighlight(options); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); _highlightedIndex = Math.max(_highlightedIndex - 1, 0); _actualizarHighlight(options); }
-        else if (e.key === 'Enter') { e.preventDefault(); if (_highlightedIndex >= 0 && options[_highlightedIndex]) options[_highlightedIndex].click(); }
-        else if (e.key === 'Escape') { _cerrarDropdown(); input.blur(); }
-    });
-
-    if (clearBtn) {
-        clearBtn.addEventListener('mousedown', function (e) {
-            e.preventDefault(); _zonaSeleccionada = null; input.value = ''; hiddenInput.value = '';
-            if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = '';
-            localStorage.removeItem('zonaSeleccionada'); clearBtn.classList.remove('visible');
-            if (typeof actualizarCarritoUI === 'function') actualizarCarritoUI(); input.focus();
-        });
-    }
-
-    document.addEventListener('click', function (e) {
-        const autocomplete = document.getElementById('zone-autocomplete');
-        if (autocomplete && !autocomplete.contains(e.target)) _cerrarDropdown();
-    });
-
-    hiddenInput.addEventListener('change', function (e) {
-        if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = e.target.value;
-        localStorage.setItem('zonaSeleccionada', e.target.value);
-        if (typeof actualizarCarritoUI === 'function') actualizarCarritoUI();
-    });
-}
-
-function _mostrarDropdown(termino) {
-    const dropdown = document.getElementById('zone-dropdown');
-    if (!dropdown) return;
-    const terminoLower = termino.toLowerCase().trim();
-    let zonasFiltradas = ZONAS;
-    if (terminoLower) {
-        zonasFiltradas = ZONAS.filter(z => z.nombre.toLowerCase().includes(terminoLower) || z.id.toLowerCase().includes(terminoLower));
-    }
-    _highlightedIndex = -1;
-    if (zonasFiltradas.length === 0) {
-        dropdown.innerHTML = '<div class="zone-no-results"><i class="fas fa-map-marker-alt"></i>No hay zonas que coincidan con "' + termino + '"</div>';
-    } else {
-        dropdown.innerHTML = zonasFiltradas.map(function (zona) {
-            return '<div class="zone-option" data-zone-id="' + zona.id + '" onclick="_seleccionarZona(ZONAS.find(function(z){return z.id===\'' + zona.id + '\'}), true)"><span class="zone-option-name">' + _resaltarTexto(zona.nombre, terminoLower) + '</span><span class="zone-option-price">Envío $' + zona.envio.toLocaleString('es-CO') + '</span></div>';
-        }).join('');
-    }
-    dropdown.classList.add('active');
-}
-
-function _cerrarDropdown() {
-    const dropdown = document.getElementById('zone-dropdown');
-    if (dropdown) { dropdown.classList.remove('active'); _highlightedIndex = -1; }
-}
-
-function _seleccionarZona(zona, actualizar) {
-    const input = document.getElementById('zone-input');
-    const hiddenInput = document.getElementById('zone-select');
-    const clearBtn = document.getElementById('zone-clear-btn');
-    _zonaSeleccionada = zona;
-    if (input) input.value = '📍 ' + zona.nombre + ' - Envío $' + zona.envio.toLocaleString('es-CO');
-    if (hiddenInput) hiddenInput.value = zona.id;
-    if (clearBtn) clearBtn.classList.add('visible');
-    if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = zona.id;
-    localStorage.setItem('zonaSeleccionada', zona.id);
-    _cerrarDropdown();
-    if (actualizar) {
-        if (hiddenInput) hiddenInput.dispatchEvent(new Event('change'));
-        if (typeof actualizarCarritoUI === 'function') actualizarCarritoUI();
-    }
-}
-
-function _actualizarHighlight(options) {
-    options.forEach(function (opt, idx) {
-        if (idx === _highlightedIndex) { opt.classList.add('highlighted'); opt.scrollIntoView({ block: 'nearest' }); }
-        else { opt.classList.remove('highlighted'); }
-    });
-}
-
-// ============================================
-// 9. AUTOCOMPLETE CHECKOUT
-// ============================================
-let _checkoutZonaSeleccionada = null;
-let _checkoutHighlightedIndex = -1;
-
-function initZoneAutocompleteCheckout(configuracionLista = false) {
-    if (!configuracionLista && window.APP_CONFIG_READY) {
-        return window.APP_CONFIG_READY.then(() => {
-            actualizarZonasAutocompletado();
-            return initZoneAutocompleteCheckout(true);
-        });
-    }
-
-    const input = document.getElementById('zona-checkout-input');
-    const hiddenInput = document.getElementById('zona-checkout');
-    const dropdown = document.getElementById('zone-dropdown-checkout');
-    const clearBtn = document.getElementById('zone-clear-btn-checkout');
-    const errorMsg = document.getElementById('zona-checkout-error');
-
-    if (!input || !hiddenInput || !dropdown) return;
-
-    const zonaGuardada = localStorage.getItem('zonaSeleccionada');
-    if (zonaGuardada) {
-        const zona = ZONAS.find(z => z.id === zonaGuardada);
-        if (zona) {
-            _checkoutZonaSeleccionada = zona;
-            input.value = '📍 ' + zona.nombre + ' - Envío $' + zona.envio.toLocaleString('es-CO');
-            hiddenInput.value = zona.id;
-            if (clearBtn) clearBtn.classList.add('visible');
-        }
-        if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = zonaGuardada;
-    }
-
-    input.addEventListener('focus', function () {
-        if (_checkoutZonaSeleccionada) input.value = '';
-        if (errorMsg) { errorMsg.style.display = 'none'; input.classList.remove('input-error'); }
-        _mostrarDropdownCheckout(input.value);
-    });
-
-    input.addEventListener('input', function () { _mostrarDropdownCheckout(input.value); });
-
-    input.addEventListener('blur', function () {
-        setTimeout(function () {
-            dropdown.classList.remove('active'); _checkoutHighlightedIndex = -1;
-            if (_checkoutZonaSeleccionada && !input.value.trim()) input.value = '📍 ' + _checkoutZonaSeleccionada.nombre + ' - Envío $' + _checkoutZonaSeleccionada.envio.toLocaleString('es-CO');
-            if (clearBtn) clearBtn.classList.toggle('visible', _checkoutZonaSeleccionada !== null);
-        }, 200);
-    });
-
-    input.addEventListener('keydown', function (e) {
-        const options = dropdown.querySelectorAll('.zone-option:not(.zone-no-results)');
-        if (e.key === 'ArrowDown') { e.preventDefault(); _checkoutHighlightedIndex = Math.min(_checkoutHighlightedIndex + 1, options.length - 1); _actualizarHighlightCheckout(options); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); _checkoutHighlightedIndex = Math.max(_checkoutHighlightedIndex - 1, 0); _actualizarHighlightCheckout(options); }
-        else if (e.key === 'Enter') { e.preventDefault(); if (_highlightedIndex >= 0 && options[_highlightedIndex]) options[_highlightedIndex].click(); }
-        else if (e.key === 'Escape') { dropdown.classList.remove('active'); input.blur(); }
-    });
-
-    if (clearBtn) {
-        clearBtn.addEventListener('mousedown', function (e) {
-            e.preventDefault(); _checkoutZonaSeleccionada = null; input.value = ''; hiddenInput.value = '';
-            if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = '';
-            localStorage.removeItem('zonaSeleccionada'); clearBtn.classList.remove('visible');
-            if (typeof actualizarCarritoUI === 'function') actualizarCarritoUI(); input.focus();
-        });
-    }
-
-    document.addEventListener('click', function (e) {
-        const container = document.getElementById('zone-autocomplete-checkout');
-        if (container && !container.contains(e.target)) dropdown.classList.remove('active');
-    });
-}
-
-function _mostrarDropdownCheckout(termino) {
-    const dropdown = document.getElementById('zone-dropdown-checkout');
-    if (!dropdown) return;
-    const terminoLower = termino.toLowerCase().trim();
-    let zonasFiltradas = ZONAS;
-    if (terminoLower) {
-        zonasFiltradas = ZONAS.filter(function (z) {
-            return z.nombre.toLowerCase().includes(terminoLower) || z.id.toLowerCase().includes(terminoLower);
-        });
-    }
-    _checkoutHighlightedIndex = -1;
-    if (zonasFiltradas.length === 0) {
-        dropdown.innerHTML = '<div class="zone-no-results"><i class="fas fa-map-marker-alt"></i>No hay zonas que coincidan con "' + termino + '"</div>';
-    } else {
-        dropdown.innerHTML = zonasFiltradas.map(function (zona) {
-            return '<div class="zone-option" data-zone-id="' + zona.id + '" onclick="_seleccionarZonaCheckout(\'' + zona.id + '\')"><span class="zone-option-name">' + _resaltarTexto(zona.nombre, terminoLower) + '</span><span class="zone-option-price">Envío $' + zona.envio.toLocaleString('es-CO') + '</span></div>';
-        }).join('');
-    }
-    dropdown.classList.add('active');
-}
-
-function _actualizarHighlightCheckout(options) {
-    options.forEach(function (opt, idx) {
-        if (idx === _checkoutHighlightedIndex) { opt.classList.add('highlighted'); opt.scrollIntoView({ block: 'nearest' }); }
-        else { opt.classList.remove('highlighted'); }
-    });
-}
-
-function _seleccionarZonaCheckout(zonaId) {
-    const input = document.getElementById('zona-checkout-input');
-    const hiddenInput = document.getElementById('zona-checkout');
-    const dropdown = document.getElementById('zone-dropdown-checkout');
-    const clearBtn = document.getElementById('zone-clear-btn-checkout');
-    const errorMsg = document.getElementById('zona-checkout-error');
-
-    const zona = ZONAS.find(function (z) { return z.id === zonaId; });
-    if (!zona) return;
-
-    _checkoutZonaSeleccionada = zona;
-    input.value = '📍 ' + zona.nombre + ' - Envío $' + zona.envio.toLocaleString('es-CO');
-    hiddenInput.value = zona.id;
-
-    if (clearBtn) clearBtn.classList.add('visible');
-    if (errorMsg) { errorMsg.style.display = 'none'; input.classList.remove('input-error'); }
-
-    if (typeof APP_CONFIG !== 'undefined') APP_CONFIG.zonaActual = zona.id;
-    localStorage.setItem('zonaSeleccionada', zona.id);
-
-    dropdown.classList.remove('active');
-    hiddenInput.dispatchEvent(new Event('change'));
-    if (typeof actualizarCarritoUI === 'function') actualizarCarritoUI();
 }

@@ -500,19 +500,6 @@
         } catch (error) {
             console.warn('[Checkout] No se pudo cerrar la conversación de DOMI IA:', error);
         }
-//-------------------------------------------------------------------------------------------------------
-        // ★ ANALYTICS v1: pedido REAL validado y enviado por WhatsApp ★
-        if (typeof gtag === 'function') {
-            const numTiendas = new Set(carrito.filter(i => i.tiendaId).map(i => String(i.tiendaId))).size;
-            gtag('event', 'checkout_whatsapp', {
-                currency: 'COP',
-                value: total,
-                metodo_pago: metodoPago,
-                zona: zonaValue,
-                num_tiendas: numTiendas
-            });
-        }
-//-------------------------------------------------------------------------------------------------------
         abrirWhatsAppiOS(mensaje);
 
         setTimeout(() => {
@@ -715,9 +702,7 @@
             complementos: getExtrasTexto(item.selecciones).trim().replace(/\n/g, ' | ')
         })));
 
-        const fechaColombia = new Date().toLocaleString('sv-SE', {
-            timeZone: 'America/Bogota'
-        });
+        const fechaPedido = new Date().toISOString();
 
         const params = new URLSearchParams({
             action: 'crearPedido',
@@ -730,7 +715,7 @@
             zona: data.zona,
             referencias: data.referencias || '',
             propina: (data.propina || 0).toString(),
-            fecha: fechaColombia,
+            fecha: fechaPedido,
             // ★★★ CORREGIDO: Enviamos el token blindado a la API ★★★
             fcmToken: data.fcmToken || ''
         });

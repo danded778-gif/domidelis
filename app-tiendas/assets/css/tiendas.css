@@ -307,7 +307,25 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 1rem;
+}
+
+.pedido-header-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.pedido-fecha-hora {
+    color: var(--gray);
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.pedido-fecha-hora i {
+    margin-right: 0.2rem;
 }
 
 .pedido-id {
