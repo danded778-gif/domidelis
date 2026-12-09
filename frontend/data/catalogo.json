@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T20-47-39",
-  "ultimaActualizacion": "2026-12-09T20:47:39.419Z",
+  "version": "v2026-12-09T20-48-16",
+  "ultimaActualizacion": "2026-12-09T20:48:16.020Z",
   "tiendas": [
     {
       "id": 1,
@@ -4346,8 +4346,8 @@
     },
     {
       "id": 1103,
-      "nombre": "",
-      "descripcion": "",
+      "nombre": "Pernil Ahumado",
+      "descripcion": "Salsa de maracuyá uchua y jengibre 5 porciones 300 G Aproximadamente un producto precocido",
       "precio": 0,
       "imagen_url": "",
       "badge": "",
