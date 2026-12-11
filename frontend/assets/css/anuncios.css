@@ -168,7 +168,7 @@
 /* Responsive para Tablets/Desktop */
 @media (min-width: 768px) {
     .promo-slide {
-        flex: 0 0 80%; /* En desktop muestra el actual y asoma un poco el siguiente */
+    flex: 0 0 100%; /* Ocupa todo el ancho */
         height: 260px;
         margin: 0 8px;
         border-radius: 20px;
