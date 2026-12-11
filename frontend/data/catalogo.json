@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-11T02-27-36",
-  "ultimaActualizacion": "2026-12-11T02:27:36.376Z",
+  "version": "v2026-12-11T18-48-24",
+  "ultimaActualizacion": "2026-12-11T18:48:24.768Z",
   "tiendas": [
     {
       "id": 1,
@@ -603,7 +603,7 @@
     {
       "id": 3,
       "nombre": "Calanchos Parrilla",
-      "descripcion": "El sabor de la parrilla en el santuario",
+      "descripcion": "El sabor de la parrilla en el santuario(oculto)",
       "direccion": "Carrera 44 #50a-19",
       "horario": "{\"mon\":\"11:00 - 22:00\",\"tue\":\"Cerrado\",\"wed\":\"11:00 - 22:00\",\"thu\":\"11:00 - 22:00\",\"fri\":\"11:00 - 22:00\",\"sat\":\"11:00 - 23:00\",\"sun\":\"11:00 - 22:00\"}",
       "rating": 5,
