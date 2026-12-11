@@ -4,6 +4,10 @@
    - Opciones únicas: Radio (Círculo)
    - Opciones múltiples (incluidas): Checkbox (Chulito)
    ★ v4.9 — capas DomiBack en abrir/cerrar
+   ★ v5.0 — encabezado con foto ampliable (visor-imagenes.js),
+            título a 2 líneas y descripción del producto en el cuerpo
+   ★ v5.1 — la descripción pasa al encabezado, debajo del nombre
+   ★ v5.2 — descripción larga: solo "Ver más"; el encabezado ya no tapa las opciones
    ============================================ */
 
 (function () {
@@ -351,9 +355,17 @@
             <div class="domi-modal" id="domi-modal" role="dialog" aria-modal="true">
                 <div class="domi-modal__handle" id="domi-modal-handle"></div>
                 <header class="domi-modal__header">
-                    <img id="domi-modal-img" class="domi-modal__img" alt="" src="" />
+                    <button type="button" class="domi-modal__img-btn" id="domi-modal-img-btn" data-action="ampliar-imagen" aria-label="Ver foto ampliada">
+                        <img id="domi-modal-img" class="domi-modal__img" alt="" decoding="async" />
+                        <span class="domi-modal__img-placeholder" aria-hidden="true"><i class="fas fa-utensils"></i></span>
+                        <span class="domi-modal__img-zoom" aria-hidden="true"><i class="fas fa-magnifying-glass-plus"></i></span>
+                    </button>
                     <div class="domi-modal__title-wrap">
                         <h3 class="domi-modal__title" id="domi-modal-title">Producto</h3>
+                        <div class="domi-modal__desc-wrap" id="domi-modal-desc-wrap" hidden>
+                            <p class="domi-modal__desc" id="domi-modal-desc"></p>
+                            <button type="button" class="domi-modal__desc-toggle" id="domi-modal-desc-toggle" data-action="toggle-desc" aria-expanded="false" aria-controls="domi-modal-desc" hidden>Ver más</button>
+                        </div>
                         <span class="domi-modal__price" id="domi-modal-price">$0</span>
                     </div>
                     <button class="domi-modal__close" id="domi-modal-close" aria-label="Cerrar" data-action="cerrar-modal"><i class="fas fa-times"></i></button>
@@ -393,37 +405,15 @@
             else state.selecciones[grupo.nombre] = [];
         });
 
-        // ★ ARREGLO: Restaurar la etiqueta img si fue destruida en una apertura anterior
-        let img = $('#domi-modal-img');
-        if (!img) {
-            const placeholder = $('.domi-modal__img.domi-no-img');
-            if (placeholder) {
-                const newImg = document.createElement('img');
-                newImg.id = 'domi-modal-img';
-                newImg.className = 'domi-modal__img';
-                placeholder.replaceWith(newImg);
-                img = newImg;
-            }
-        }
-
-        if (img) {
-            const imgSrc = (producto.imagen_url || producto.imagen || '').trim();
-            if (imgSrc && imgSrc !== 'null' && imgSrc !== 'undefined') {
-                img.src = imgSrc;
-                img.classList.remove('domi-no-img');
-                img.style.display = 'block';
-                img.onerror = () => {
-                    const p = document.createElement('div'); p.className = 'domi-modal__img domi-no-img'; p.innerHTML = '<i class="fas fa-utensils"></i>';
-                    img.replaceWith(p);
-                };
-            } else {
-                const p = document.createElement('div'); p.className = 'domi-modal__img domi-no-img'; p.innerHTML = '<i class="fas fa-utensils"></i>';
-                img.replaceWith(p);
-            }
-        }
+        // ★ v5.0: la foto vive dentro de un botón que la amplía con el visor.
+        // Ya no se reemplaza el <img> por un placeholder: el botón alterna la
+        // clase domi-no-img y el <img> siempre existe para la siguiente apertura.
+        pintarImagen(producto);
 
         $('#domi-modal-title').textContent = producto.nombre || 'Producto';
+        $('#domi-modal-title').title = producto.nombre || '';
         $('#domi-modal-price').textContent = precio(producto.precio);
+        pintarDescripcion(producto);
 
         const body = $('#domi-modal-body');
         let sectionsHtml = state.grupos.map(grupo => `
@@ -437,6 +427,7 @@
         `).join('');
 
         body.innerHTML = `<div class="domi-modal__instruction"><i class="fas fa-hand-pointer"></i> Selecciona tus opciones</div> ${sectionsHtml}`;
+        body.scrollTop = 0;
         state.grupos.forEach(grupo => renderGrupo(grupo));
         actualizarUI();
 
@@ -445,6 +436,107 @@
         overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         window.DomiBack?.capaAbierta('modal-producto'); // ★ v4.9
+        ajustarDescripcion();
+    }
+
+    /* ==================================================
+       ★ v5.0 — FOTO DEL ENCABEZADO
+       ================================================== */
+    function urlImagen(producto) {
+        const src = String(producto.imagen_url || producto.imagen || '').trim();
+        return (src && src !== 'null' && src !== 'undefined') ? src : '';
+    }
+
+    function pintarImagen(producto) {
+        const btn = $('#domi-modal-img-btn');
+        const img = $('#domi-modal-img');
+        if (!btn || !img) return;
+
+        const sinImagen = () => {
+            btn.classList.add('domi-no-img');
+            btn.disabled = true;
+            img.removeAttribute('src');
+        };
+
+        img.onload = null;
+        img.onerror = null;
+        img.removeAttribute('src');
+        img.alt = producto.nombre ? `Foto de ${producto.nombre}` : '';
+        btn.classList.remove('domi-no-img', 'domi-img-lista');
+
+        const src = urlImagen(producto);
+        if (!src) { sinImagen(); return; }
+
+        btn.disabled = false;
+        img.onload = () => btn.classList.add('domi-img-lista');
+        img.onerror = sinImagen;
+        img.src = src;
+    }
+
+    function ampliarImagen() {
+        const img = $('#domi-modal-img');
+        const btn = $('#domi-modal-img-btn');
+        if (!img || !btn || btn.classList.contains('domi-no-img')) return;
+        const url = img.currentSrc || img.src;
+        if (!url) return;
+        const nombre = state.producto ? (state.producto.nombre || '') : '';
+        if (window.DomiVisorImagenes && typeof window.DomiVisorImagenes.abrir === 'function') {
+            window.DomiVisorImagenes.abrir(url, nombre);
+        }
+    }
+
+    /* ==================================================
+       ★ v5.1 — DESCRIPCIÓN DEL PRODUCTO (encabezado, debajo del nombre)
+       ================================================== */
+    function pintarDescripcion(producto) {
+        const wrap = $('#domi-modal-desc-wrap');
+        const descEl = $('#domi-modal-desc');
+        const toggle = $('#domi-modal-desc-toggle');
+        const header = $('.domi-modal__header');
+        if (!wrap || !descEl || !toggle) return;
+
+        const desc = String(producto.descripcion || '').trim();
+        // Cada apertura arranca recogida (el encabezado se reutiliza entre productos)
+        wrap.classList.remove('domi-is-expanded', 'domi-desc-larga');
+        pintarToggle(toggle, false);
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.hidden = true;
+        descEl.scrollTop = 0;
+        descEl.textContent = desc;
+        wrap.hidden = !desc;
+        if (header) header.classList.toggle('domi-modal__header--con-desc', !!desc);
+    }
+
+    function pintarToggle(toggle, abierta) {
+        toggle.innerHTML = abierta
+            ? '<i class="fas fa-chevron-up" aria-hidden="true"></i>Ver menos'
+            : '<i class="fas fa-circle-info" aria-hidden="true"></i>Ver más';
+        toggle.setAttribute('aria-expanded', String(abierta));
+    }
+
+    function ajustarDescripcion() {
+        const wrap = $('#domi-modal-desc-wrap');
+        const desc = $('#domi-modal-desc');
+        const toggle = $('#domi-modal-desc-toggle');
+        if (!wrap || wrap.hidden || !desc || !toggle) return;
+        const medir = () => {
+            if (wrap.classList.contains('domi-is-expanded')) return;
+            wrap.classList.remove('domi-desc-larga');
+            const larga = desc.scrollHeight > desc.clientHeight + 1;
+            wrap.classList.toggle('domi-desc-larga', larga);
+            toggle.hidden = !larga;
+        };
+        requestAnimationFrame(medir);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    }
+
+    function toggleDescripcion() {
+        const wrap = $('#domi-modal-desc-wrap');
+        const toggle = $('#domi-modal-desc-toggle');
+        if (!wrap || !toggle) return;
+        const abierta = wrap.classList.toggle('domi-is-expanded');
+        pintarToggle(toggle, abierta);
+        if (!abierta) { const d = $('#domi-modal-desc'); if (d) d.scrollTop = 0; }
     }
 
         function cerrar() {
@@ -518,10 +610,13 @@
             } else if (action === 'cambiar-cantidad') {
                 cambiarCantidadOpcion(trigger.dataset.grupo, trigger.dataset.nombre, parseFloat(trigger.dataset.precio) || 0, parseInt(trigger.dataset.delta));
             } else if (action === 'confirmar-modal') confirmar();
+            else if (action === 'ampliar-imagen') ampliarImagen();
+            else if (action === 'toggle-desc') toggleDescripcion();
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && overlay.classList.contains('domi-is-open')) cerrar();
+            // ★ v5.0: si el visor de imágenes ya atendió el Escape (preventDefault), el modal sigue abierto
+            if (e.key === 'Escape' && !e.defaultPrevented && overlay.classList.contains('domi-is-open')) cerrar();
         });
         bindSwipeDown();
     }

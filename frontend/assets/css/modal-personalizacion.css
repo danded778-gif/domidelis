@@ -93,6 +93,42 @@
     flex-shrink: 0;
 }
 
+/* ★ v5.2: styles.css tiene una regla global `header { position: fixed; top: 0;
+   width: 100%; z-index: 1000; padding: 6px 0 !important; ... }` pensada para el
+   header del sitio, y también le caía a este <header>. Por eso el encabezado
+   flotaba encima del cuerpo y tapaba "Selecciona tus opciones" y el primer
+   grupo. Aquí se devuelve al flujo normal: ocupa su propio espacio y el cuerpo
+   empieza debajo. */
+.domi-modal .domi-modal__header {
+    position: relative;
+    top: auto;
+    width: auto;
+    z-index: 1;
+    padding: 14px 18px !important;
+    box-shadow: none;
+    transition: none;
+}
+
+/* ★ v5.3: la manija (.domi-modal__handle) también quedaba tapada por ese
+   header fijo, así que en el sitio nunca se veía. Al devolver el encabezado
+   al flujo apareció como una franja blanca con una barrita gris encima.
+   Se deja invisible y superpuesta al borde superior del encabezado: la parte
+   de arriba se ve como el original y el gesto de deslizar hacia abajo para
+   cerrar (bindSwipeDown) sigue funcionando en esa zona. */
+.domi-modal { position: relative; }
+.domi-modal .domi-modal__handle,
+.domi-modal .domi-modal__handle:active {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 12px;
+    margin: 0;
+    background: transparent;
+    z-index: 2;
+}
+
 .domi-modal__img {
     width: 50px;
     height: 50px;
@@ -112,6 +148,75 @@
     font-size: 1.5rem;
 }
 
+/* ★ v5.0: foto del encabezado dentro de un botón que la amplía (visor-imagenes.js).
+   Más grande y en cuadro redondeado (como .pc-img) para que el círculo no recorte el producto. */
+.domi-modal__img-btn {
+    --domi-img-size: 64px;
+    position: relative;
+    width: var(--domi-img-size);
+    height: var(--domi-img-size);
+    flex-shrink: 0;
+    padding: 0;
+    border: 2px solid var(--white);
+    border-radius: 14px;
+    background: #f5f5f5;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    overflow: hidden;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease;
+}
+.domi-modal__img-btn:active { transform: scale(0.95); }
+.domi-modal__img-btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.domi-modal__img-btn .domi-modal__img {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.domi-modal__img-btn.domi-img-lista .domi-modal__img { opacity: 1; }
+
+.domi-modal__img-placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary);
+    font-size: 1.5rem;
+}
+
+.domi-modal__img-zoom {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--white);
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.domi-modal__img-btn.domi-no-img { cursor: default; }
+.domi-modal__img-btn.domi-no-img:active { transform: none; }
+.domi-modal__img-btn.domi-no-img .domi-modal__img,
+.domi-modal__img-btn.domi-no-img .domi-modal__img-zoom { display: none; }
+.domi-modal__img-btn.domi-no-img .domi-modal__img-placeholder { display: flex; }
+
 .domi-modal__title-wrap {
     flex: 1;
     min-width: 0;
@@ -126,9 +231,12 @@
     font-weight: 700;
     color: var(--dark);
     line-height: 1.25;
-    white-space: nowrap;
+    /* ★ v5.0: hasta 2 líneas en vez de cortar el nombre en una sola */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
 }
 
 .domi-modal__price {
@@ -485,14 +593,64 @@
 
 /* ====== Responsive ====== */
 @media (max-width: 480px) {
-    .domi-modal__header { padding: 12px 14px; }
+    .domi-modal .domi-modal__header { padding: 12px 14px !important; }
     .domi-modal__body { padding: 6px 14px 14px; }
     .domi-modal__footer { padding: 12px 14px; }
     .domi-modal__title { font-size: 1rem; }
     .domi-modal__img { width: 44px; height: 44px; }
+    .domi-modal__img-btn { --domi-img-size: 56px; border-radius: 12px; }
+    .domi-modal__desc { font-size: 0.78rem; }
 }
 
 
+
+/* ====== ★ v5.1: Descripción del producto (encabezado, debajo del nombre) ====== */
+.domi-modal__header--con-desc { align-items: flex-start; }
+
+.domi-modal__desc-wrap {
+    margin: 2px 0 2px;
+}
+.domi-modal__desc-wrap[hidden] { display: none; }
+
+.domi-modal__desc {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--gray);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* ★ v5.2: descripción larga (más de 2 líneas): solo se muestra "Ver más";
+   el texto aparece al tocarlo. */
+.domi-modal__desc-wrap.domi-desc-larga:not(.domi-is-expanded) .domi-modal__desc {
+    display: none;
+}
+.domi-modal__desc-toggle i { margin-right: 4px; }
+
+.domi-modal__desc-wrap.domi-is-expanded .domi-modal__desc {
+    display: block;
+    -webkit-line-clamp: unset;
+    max-height: 30vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+}
+.domi-modal__desc-toggle {
+    margin-top: 2px;
+    padding: 2px 0;
+    border: none;
+    background: none;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.domi-modal__desc-toggle[hidden] { display: none; }
 
 /* ====== NUEVO: Texto Instructivo Superior ====== */
 .domi-modal__instruction {

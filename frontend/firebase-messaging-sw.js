@@ -1,5 +1,10 @@
 // ============================================
 // firebase-messaging-sw.js — PWA + FCM Unificado
+// ★ v2.3.12 — sin franja blanca encima del encabezado del modal.
+// ★ v2.3.11 — el encabezado del modal ya no tapa las opciones.
+// ★ v2.3.10 — descripción del producto en el encabezado del modal.
+// ★ v2.3.9 — modal de producto con descripción y foto ampliable:
+//   - Se precachea el visor de imágenes (domi-ia/visor-imagenes.js).
 // ★ v2.3.8 — aviso FCM y estilos precacheados.
 // ★ v2.3.7 — módulo de autocompletado de zonas precacheado.
 // ★ v2.3.1 — horarios configurables de categorías:
@@ -49,7 +54,7 @@ const isDev = false;
 //   todo caché que no sea este nombre ni el de imágenes: se lleva puesta
 //   la basura acumulada por el truco viejo del ?v= (una copia del catálogo
 //   por visita) y obliga a re-precachear la lista nueva de archivos.
-const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.8';
+const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.12';
 // ★ v2.1 — imágenes SIN tocar (v2.0): se conservan entre versiones.
 const IMAGES_CACHE_NAME = 'domidelis-img-cache-v2.1.3';
 
@@ -92,6 +97,7 @@ const ARCHIVOS_ESTATICOS = [
   '/assets/js/buscador.js',
   '/assets/js/anuncios.js',
   '/assets/js/modal-personalizacion.js',
+  '/assets/js/domi-ia/visor-imagenes.js',
   '/assets/js/offline-game.js',
   // ★ v2.1 — TEMA 1: botón atrás
   '/assets/js/cliente/domi-back.js',

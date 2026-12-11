@@ -1,7 +1,18 @@
 'use strict';
 
 /* =====================================================================
-   DOMIDELIS · visor-imagenes.js v1.1 — 2026-11-11
+   DOMIDELIS · visor-imagenes.js v1.2 — 2026-12-11
+   ---------------------------------------------------------------------
+   Qué agrega la v1.2 (foto del modal de producto):
+   - modal-personalizacion.js abre este visor al tocar la foto del
+     encabezado (window.DomiVisorImagenes.abrir).
+   - Al cerrar, devuelve el overflow del <body> que había antes de
+     abrir (si el modal de producto seguía abierto, la página de fondo
+     sigue bloqueada y no se desplaza).
+   - Escape cierra SOLO el visor: se atiende en captura y marca el
+     evento (preventDefault) para que el modal de abajo no se cierre.
+   - Se registra como capa en DomiBack (si existe): el botón atrás de
+     Android cierra primero el visor y no el modal ni la pantalla.
    ---------------------------------------------------------------------
    Visor de imágenes en pantalla completa (estilo CAPAS: un archivo
    nuevo, no toca ningún archivo existente).
@@ -64,6 +75,8 @@
   let imagen = null;
   let titulo = null;
   let abierta = false;
+  let overflowPrevio = '';
+  const NOMBRE_CAPA = 'visor-imagenes';
 
   function crearCapa() {
     if (capa) return;
@@ -128,7 +141,9 @@
     if (!abierta) {
       capa.classList.add('domi-visor--activa');
       abierta = true;
+      overflowPrevio = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
+      if (window.DomiBack) window.DomiBack.capaAbierta(NOMBRE_CAPA);
     }
   }
 
@@ -137,7 +152,9 @@
     abierta = false;
     capa.classList.remove('domi-visor--activa');
     imagen.removeAttribute('src');
-    document.body.style.overflow = '';
+    document.body.style.overflow = overflowPrevio;
+    overflowPrevio = '';
+    if (window.DomiBack) window.DomiBack.capaCerrada(NOMBRE_CAPA);
   }
 
   function nombreDelProducto(target) {
@@ -177,7 +194,18 @@
       evento.preventDefault();
       cerrar();
     }
-  });
+  }, true);
 
-  window.DomiVisorImagenes = { abrir: abrir, cerrar: cerrar };
+  if (window.DomiBack && typeof window.DomiBack.registrarCapa === 'function') {
+    window.DomiBack.registrarCapa(NOMBRE_CAPA, {
+      estaAbierta: function () { return abierta; },
+      cerrar: cerrar
+    });
+  }
+
+  window.DomiVisorImagenes = {
+    abrir: abrir,
+    cerrar: cerrar,
+    estaAbierto: function () { return abierta; }
+  };
 })();
