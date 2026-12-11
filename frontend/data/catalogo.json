@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-09T21-59-18",
-  "ultimaActualizacion": "2026-12-09T21:59:18.330Z",
+  "version": "v2026-12-11T00-25-57",
+  "ultimaActualizacion": "2026-12-11T00:25:57.524Z",
   "tiendas": [
     {
       "id": 1,
@@ -2313,6 +2313,18 @@
           "tiendaNombre": "El Arte de la Carne"
         }
       ]
+    },
+    {
+      "id": 25,
+      "nombre": "Pollos Mario",
+      "descripcion": "",
+      "direccion": "Calvario",
+      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
+      "rating": 5,
+      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
+      "promovida": 1,
+      "activo": true,
+      "productos": []
     }
   ],
   "productosGlobal": [
