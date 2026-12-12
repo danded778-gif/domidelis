@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-12T01-35-13",
-  "ultimaActualizacion": "2026-12-12T01:35:13.510Z",
+  "version": "v2026-12-12T01-36-23",
+  "ultimaActualizacion": "2026-12-12T01:36:23.715Z",
   "tiendas": [
     {
       "id": 1,
@@ -7905,6 +7905,16 @@
       "tipo": "extra",
       "max": null,
       "min": 0
+    },
+    {
+      "id": 719,
+      "id_producto": 1104,
+      "grupo": "salsa",
+      "nombre": "y señales positivas en el camino",
+      "precio": 1,
+      "tipo": "salsa",
+      "max": 3,
+      "min": 1
     }
   ]
 }
