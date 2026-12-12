@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-12T01-22-56",
-  "ultimaActualizacion": "2026-12-12T01:22:56.506Z",
+  "version": "v2026-12-12T01-35-13",
+  "ultimaActualizacion": "2026-12-12T01:35:13.510Z",
   "tiendas": [
     {
       "id": 1,
@@ -1138,6 +1138,19 @@
           "precio": 9000,
           "imagen_url": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@main/punto%20del%20sabor/haburgesadbole.png",
           "badge": "NUEVO",
+          "categoria": "Otras",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "10",
+          "tiendaNombre": "Mantenimiento"
+        },
+        {
+          "id": 1104,
+          "nombre": "trebol",
+          "descripcion": "buena suerte y prosperidad",
+          "precio": 777,
+          "imagen_url": "",
+          "badge": "777",
           "categoria": "Otras",
           "cantidadTipo": "UND",
           "activo": true,
@@ -4407,6 +4420,19 @@
       "activo": true,
       "tiendaId": "24",
       "tiendaNombre": "El Arte de la Carne"
+    },
+    {
+      "id": 1104,
+      "nombre": "trebol",
+      "descripcion": "buena suerte y prosperidad",
+      "precio": 777,
+      "imagen_url": "",
+      "badge": "777",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "10",
+      "tiendaNombre": "Mantenimiento"
     }
   ],
   "complementosGlobal": [
