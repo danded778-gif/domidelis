@@ -30,7 +30,7 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const router = express.Router();
 
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbyEa34NdiQZwlREf-7vOtSQpiJ6ELTGs5Ji_ys8iLEkTrnhU2vg5Pf0_mnI3viAAI34/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwrfd53cAPzSsLA0kWLMypAvCTh64NkzTo3fcKX8e6yIZr0LvCD_dIqsBdGAUDaJ8XA/exec';
 const JWT_SECRET = process.env.JWT_SECRET;
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
 const DOMICILIARIOS_CACHE_TTL_MS = 60 * 1000;
@@ -114,16 +114,21 @@ router.post('/login', async (req, res) => {
         const data = response.data;
 
         if (data.success && data.rol === 'tienda') {
+            const comisionConfigurada = data.comision !== undefined &&
+                data.comision !== null && String(data.comision).trim() !== '';
+            const porcentajeComision = comisionConfigurada && Number.isFinite(Number(data.comision))
+                ? Number(data.comision)
+                : 20;
             const tiendaData = {
                 id: data.id,
                 nombre: data.nombre,
-                comision: data.comision || 20,
+                comision: porcentajeComision,
                 direccion: data.direccion || '',
                 descripcion: data.descripcion || '',
                 horario: data.horario || '{"mon":"08:00-22:00","tue":"08:00-22:00","wed":"08:00-22:00","thu":"08:00-22:00","fri":"08:00-22:00","sat":"08:00-22:00","sun":"Cerrado"}'
             };
 
-            const token = jwt.sign({ id: data.id, nombre: data.nombre, rol: 'tienda', comision: data.comision }, JWT_SECRET, { expiresIn: '8h' });
+            const token = jwt.sign({ id: data.id, nombre: data.nombre, rol: 'tienda', comision: porcentajeComision }, JWT_SECRET, { expiresIn: '8h' });
             res.json({ token, tienda: tiendaData });
         } else {
             // ★ v2.4: si el GAS dijo "no autorizado", es un problema de configuración, no de credenciales
@@ -144,8 +149,13 @@ router.post('/login', async (req, res) => {
 router.get('/productos', verifyTienda, async (req, res) => {
     try {
         const response = await axios.get(gasUrl('getProductos', { tiendaId: req.tienda.id }));
+        if (!Array.isArray(response.data)) {
+            console.error('GAS/getProductos respondió un formato inválido para la tienda.');
+            return res.status(502).json({ error: 'No se pudieron cargar los productos de la tienda.' });
+        }
         res.json(response.data);
     } catch (err) {
+        console.error('Error obteniendo productos de la tienda:', err.message);
         res.status(500).json({ error: 'Error obteniendo productos.' });
     }
 });
@@ -208,15 +218,21 @@ router.get('/pedidos', verifyTienda, async (req, res) => {
                 const todosLosProductos = JSON.parse(pedido.productosJson || '[]');
                 productosDeTienda = todosLosProductos.filter(p => String(p.tiendaId) === String(req.tienda.id));
 
-                subtotalTienda = productosDeTienda.reduce((suma, p) => {
-                    if (p.subtotal !== undefined && p.subtotal !== null) {
-                        return suma + parseFloat(p.subtotal);
-                    } else {
-                        const precio = parseFloat(p.precioUnitario || p.precio || 0);
-                        const cantidad = parseInt(p.cantidad || 1);
-                        return suma + (precio * cantidad);
-                    }
-                }, 0);
+                if (productosDeTienda.some(p => p.solicitudId !== undefined && p.solicitudId !== null)) {
+                    // El pedido derivado de una solicitud registra la tarifa en pedido.total,
+                    // mientras su única partida tiene subtotal 0 para fines de liquidación.
+                    subtotalTienda = Number(pedido.total) || 0;
+                } else {
+                    subtotalTienda = productosDeTienda.reduce((suma, p) => {
+                        if (p.subtotal !== undefined && p.subtotal !== null) {
+                            return suma + parseFloat(p.subtotal);
+                        } else {
+                            const precio = parseFloat(p.precioUnitario || p.precio || 0);
+                            const cantidad = parseInt(p.cantidad || 1);
+                            return suma + (precio * cantidad);
+                        }
+                    }, 0);
+                }
             } catch (e) {
                 productosDeTienda = [];
                 subtotalTienda = 0;
@@ -230,7 +246,7 @@ router.get('/pedidos', verifyTienda, async (req, res) => {
 
             const pedidoSinContactoCliente = Object.fromEntries(
                 Object.entries(pedido).filter(([campo]) =>
-                    campo !== 'clienteDireccion' && campo !== 'clienteTelefono'
+                    !['clienteDireccion', 'clienteTelefono', 'propina', 'fcmToken'].includes(campo)
                 )
             );
 

@@ -129,8 +129,11 @@ C:.
     |   |   |   client.js
     |   |   |   config.js
     |   |   |   domiciliario.js
-    |   |   |   info-domi.js
-    |   |   |   informe-financiero.js
+    |   |   |   +---admin
+    |   |   |   |   \---informes
+    |   |   |   |       chartjs-status.js
+    |   |   |   |       informe-domiciliarios.js
+    |   |   |   |       informe-tiendas.js
     |   |   |   notificaciones.js
     |   |   |   offline-game.js
     |   |   |   push-manager.js

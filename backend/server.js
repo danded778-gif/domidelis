@@ -79,7 +79,7 @@ if (!JWT_SECRET) {
 // ★ v2.4: CONFIGURACIÓN DEL GAS + CLAVE SECRETA
 // ============================================
 // GAS_URL ahora es opcional por .env (si no está, usa la URL actual).
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbyEa34NdiQZwlREf-7vOtSQpiJ6ELTGs5Ji_ys8iLEkTrnhU2vg5Pf0_mnI3viAAI34/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwrfd53cAPzSsLA0kWLMypAvCTh64NkzTo3fcKX8e6yIZr0LvCD_dIqsBdGAUDaJ8XA/exec';
 
 // Clave compartida con el Apps Script. OBLIGATORIA: sin ella el GAS rechaza todo.
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
@@ -102,7 +102,8 @@ const allowedOrigins = [
     'http://localhost:5500',
     'http://127.0.0.1:5500',
     'http://localhost:3000',
-    'https://net-sensation-carol.ngrok-free.dev' // ★ v2.4: sin "/" final (los navegadores envían el origen sin slash)
+    'https://net-sensation-carol.ngrok-free.dev', // ★ v2.4: túnel anterior
+    'https://cornball-daffodil-placidly.ngrok-free.dev' // túnel activo
 ];
 
 const io = socketIo(server, {
@@ -744,9 +745,10 @@ async function enviarPushAUsuario(usuarioId, rol, payloadObj) {
 // FUNCIÓN INTERNA: Enviar push a UN domiciliario
 // ============================================
 async function enviarPushADomiciliario(domiciliarioId, pedidoId, pedidoDetalle) {
+    const numeroPedido = String((pedidoDetalle && pedidoDetalle.numeroPedido) || pedidoId);
     const cuerpo = pedidoDetalle
-        ? `Pedido #${pedidoId} - ${pedidoDetalle.clienteNombre || ''} - $${parseInt(pedidoDetalle.total || 0).toLocaleString('es-CO')}`
-        : `Pedido #${pedidoId} asignado`;
+        ? `Pedido #${numeroPedido} - ${pedidoDetalle.clienteNombre || ''} - $${parseInt(pedidoDetalle.total || 0).toLocaleString('es-CO')}`
+        : `Pedido #${numeroPedido} asignado`;
 
     await enviarPushAUsuario(domiciliarioId, 'domiciliario', {
         title: '🛵 Nuevo pedido asignado',
@@ -759,7 +761,7 @@ async function enviarPushADomiciliario(domiciliarioId, pedidoId, pedidoDetalle) 
         tag: `asignacion-${pedidoId}-${Date.now()}`,
         requireInteraction: true,
         vibrate: [200, 100, 200, 100, 200],
-        data: { url: '/domiciliario.html', pedidoId: String(pedidoId), tipo: 'asignacion' }
+        data: { url: '/domiciliario.html', pedidoId: String(pedidoId), numeroPedido, tipo: 'asignacion' }
     });
 
     if (!firestoreDb) return;
@@ -777,7 +779,7 @@ async function enviarPushADomiciliario(domiciliarioId, pedidoId, pedidoDetalle) 
                     domiToken,
                     '🛵 ¡Nuevo pedido asignado!',
                     cuerpo,
-                    { url: '/domiciliario.html', pedidoId: String(pedidoId) }
+                    { url: '/domiciliario.html', pedidoId: String(pedidoId), numeroPedido }
                 )
             ));
         } else {
@@ -792,9 +794,10 @@ async function enviarPushADomiciliario(domiciliarioId, pedidoId, pedidoDetalle) 
 // FUNCIÓN: Enviar push a UNA tienda (Web Push Legacy)
 // ============================================
 async function enviarPushATienda(tiendaId, pedidoId, pedidoDetalle) {
+    const numeroPedido = String((pedidoDetalle && pedidoDetalle.numeroPedido) || pedidoId);
     const cuerpo = pedidoDetalle
-        ? `Pedido #${pedidoId} - ${pedidoDetalle.clienteNombre || ''} - $${parseInt(pedidoDetalle.total || 0).toLocaleString('es-CO')}`
-        : `Nuevo pedido #${pedidoId}`;
+        ? `Pedido #${numeroPedido} - ${pedidoDetalle.clienteNombre || ''} - $${parseInt(pedidoDetalle.total || 0).toLocaleString('es-CO')}`
+        : `Nuevo pedido #${numeroPedido}`;
 
     await enviarPushAUsuario(tiendaId, 'tienda', {
         title: '🛍️ Nuevo pedido recibido',
@@ -807,7 +810,7 @@ async function enviarPushATienda(tiendaId, pedidoId, pedidoDetalle) {
         tag: `pedido-tienda-${pedidoId}-${tiendaId}-${Date.now()}`,
         requireInteraction: true,
         vibrate: [200, 100, 200, 100, 200],
-        data: { url: '/app-tiendas/index-tienda.html', pedidoId: String(pedidoId), tipo: 'nuevo-pedido-tienda' }
+        data: { url: '/app-tiendas/index-tienda.html', pedidoId: String(pedidoId), numeroPedido, tipo: 'nuevo-pedido-tienda' }
     });
 }
 
@@ -880,6 +883,112 @@ async function enviarNotificacionAdminsFCM(titulo, cuerpo, datosExtra = {}) {
 }
 
 // ============================================
+// ★ v3.0 SOLICITUDES DE DOMICILIARIO — helpers
+// ============================================
+// FCM a TODOS los domiciliarios (creación / reenvío de una solicitud)
+async function enviarNotificacionDomiciliariosFCM(titulo, cuerpo, datosExtra = {}) {
+    if (!firestoreDb) return;
+    try {
+        const tokensDomi = await obtenerTokensFCM('domiciliario');
+
+        if (tokensDomi.size === 0) {
+            console.log('ℹ️ No hay domiciliarios con tokens FCM registrados en Firestore.');
+            return;
+        }
+
+        const entries = [...tokensDomi.values()];
+        for (let inicio = 0; inicio < entries.length; inicio += 500) {
+            const lote = entries.slice(inicio, inicio + 500);
+            const response = await getMessaging().sendEachForMulticast({
+                notification: { title: titulo, body: cuerpo },
+                data: datosExtra,
+                android: { priority: 'high' },
+                webpush: { headers: { Urgency: 'high' } },
+                tokens: lote.map(entrada => entrada.token)
+            });
+
+            const tokensInvalidos = [];
+            response.responses.forEach((resultado, indice) => {
+                if (!resultado.success && esTokenFCMInvalido(resultado.error)) {
+                    tokensInvalidos.push(lote[indice].token);
+                }
+            });
+            await Promise.all(tokensInvalidos.map(eliminarTokenFCMInvalido));
+            console.log(`✅ Notificación FCM Domiciliarios enviada: ${response.successCount} exitosas, ${response.failureCount} fallidas.`);
+        }
+
+    } catch (error) {
+        console.error('❌ Error al enviar FCM masivo a domiciliarios:', error.message);
+    }
+}
+
+// Lee una solicitud desde el GAS (para validar propiedad de la tienda)
+async function obtenerSolicitudPorId(solicitudId) {
+    const response = await axios.get(`${GAS_URL}?action=getSolicitudes&key=${encodeURIComponent(GAS_SECRET_KEY)}`);
+    const solicitudes = response.data;
+    if (!Array.isArray(solicitudes)) {
+        throw new Error('La respuesta de GAS no contiene una lista de solicitudes.');
+    }
+    return solicitudes.find(s => String(s.id) === String(solicitudId)) || null;
+}
+
+// Datos autoritativos de la tienda (nombre + dirección de recogida), cache 60s
+const TIENDAS_CACHE_TTL_MS = 60 * 1000;
+let tiendasCache = null;
+let tiendasCacheExpira = 0;
+let tiendasCacheRequest = null;
+
+async function obtenerTiendaPorId(tiendaId) {
+    if (!(tiendasCache && Date.now() < tiendasCacheExpira)) {
+        if (!tiendasCacheRequest) {
+            tiendasCacheRequest = axios.get(`${GAS_URL}?action=getTiendas&key=${encodeURIComponent(GAS_SECRET_KEY)}`)
+                .then(response => {
+                    if (!Array.isArray(response.data)) {
+                        throw new Error('La respuesta de tiendas no contiene una lista.');
+                    }
+                    tiendasCache = response.data;
+                    tiendasCacheExpira = Date.now() + TIENDAS_CACHE_TTL_MS;
+                    return tiendasCache;
+                })
+                .finally(() => { tiendasCacheRequest = null; });
+        }
+        await tiendasCacheRequest;
+    }
+    return (tiendasCache || []).find(t => String(t.id) === String(tiendaId)) || null;
+}
+
+// Resumen seguro de una solicitud para Socket/FCM
+function resumenSolicitudDomi(solicitud) {
+    if (!solicitud) return null;
+    return {
+        id: solicitud.id,
+        numeroPedido: solicitud.numeroPedido || ('SD-' + solicitud.id),
+        tiendaId: solicitud.tiendaId,
+        tiendaNombre: solicitud.tiendaNombre || '',
+        tiendaDireccion: solicitud.tiendaDireccion || '',
+        clienteNombre: solicitud.clienteNombre || '',
+        clienteDireccion: solicitud.clienteDireccion || '',
+        clienteTelefono: solicitud.clienteTelefono || '',
+        zona: solicitud.zona || '',
+        zonaNombre: solicitud.zonaNombre || '',
+        detalle: solicitud.detalle || '',
+        valorDomicilio: solicitud.valorDomicilio || 0,
+        metodoPago: solicitud.metodoPago || '',
+        estado: solicitud.estado || 'pendiente',
+        fecha: solicitud.fecha || '',
+        reenvios: solicitud.reenvios || 0
+    };
+}
+
+function textoSolicitudDomi(solicitud, prefijo) {
+    const valor = parseInt((solicitud && solicitud.valorDomicilio) || 0, 10).toLocaleString('es-CO');
+    // ★ v3.4: la dirección de entrega puede venir vacía (formulario
+    // minimalista) — el mensaje queda "Tienda ($5.000)".
+    const destino = solicitud && solicitud.clienteDireccion ? ` → ${solicitud.clienteDireccion}` : '';
+    return `${prefijo} ${solicitud.tiendaNombre || ''}${destino} ($${valor})`;
+}
+
+// ============================================
 // FUNCIÓN: Obtener pedido completo desde GAS
 // ★ v2.4: adjunta la clave secreta
 // ============================================
@@ -929,23 +1038,33 @@ const ACCIONES_SOLO_ADMIN = new Set([
     'eliminarPedido', 'eliminarPedidos', 'asignarDomiciliario',
     'getDomiciliarios', 'getUsuariosTienda', 'crearUsuarioTienda', 'actualizarUsuarioTienda', 'eliminarUsuarioTienda',
     'guardarAnuncio', 'cambiarEstadoAnuncio', 'getAnunciosAdmin',
-    'crearComplemento', 'eliminarComplemento', 'eliminarComplementos'
+    'crearComplemento', 'eliminarComplemento', 'eliminarComplementos',
+    'getLiquidaciones', 'registrarMovimientoLiquidacion', 'asignarDestinoLiquidacion',
+    'getMensualidades', 'crearMensualidad', 'registrarPagoMensualidad',
+    'reenviarSolicitud', 'asignarSolicitudAdmin'
+]);
+
+const ACCIONES_FINANZAS_ADMIN = new Set([
+    'registrarMovimientoLiquidacion', 'asignarDestinoLiquidacion',
+    'crearMensualidad', 'registrarPagoMensualidad'
 ]);
 
 const ACCIONES_DOMI_O_ADMIN = new Set([
     'getPedidos',
-    'getPerfilDomiciliario', 'actualizarPerfilDomiciliario'
+    'getPerfilDomiciliario', 'actualizarPerfilDomiciliario',
+    'aceptarSolicitud'
 ]);
 
 const ACCIONES_TIENDA_O_ADMIN = new Set([
-    'getPedidosTienda', 'actualizarPasswordTienda'
+    'getPedidosTienda', 'actualizarPasswordTienda',
+    'crearSolicitud', 'cancelarSolicitud'
 ]);
 
 // ★ NUEVO: acciones permitidas para domiciliario, tienda Y admin.
 // Antes 'actualizarEstado' solo lo podía usar domi+admin; la tienda
 // necesitaba cambiar el estado de SUS pedidos y el proxy la bloqueaba.
 const ACCIONES_DOMI_TIENDA_O_ADMIN = new Set([
-    'actualizarEstado'
+    'actualizarEstado', 'getSolicitudes'
 ]);
 
 // ★ v2.4: límite simple anti-spam de pedidos (por IP, 5 pedidos cada 10 min)
@@ -961,6 +1080,26 @@ function limitePedidosAlcanzado(ip) {
     marcas.push(ahora);
     registroPedidosPorIP.set(ip, marcas);
     return false;
+}
+
+// ★ v3.0: límite anti-spam compartido (por IP). Las solicitudes de
+// domiciliario usan la misma ventana de 10 minutos.
+function excedeLimitePorIP(registro, ip, maximo) {
+    const ahora = Date.now();
+    const ventana = 10 * 60 * 1000;
+    const marcas = (registro.get(ip) || []).filter(t => ahora - t < ventana);
+    if (marcas.length >= maximo) {
+        registro.set(ip, marcas);
+        return true;
+    }
+    marcas.push(ahora);
+    registro.set(ip, marcas);
+    return false;
+}
+
+const registroSolicitudesPorIP = new Map();
+function limiteSolicitudesAlcanzado(ip) {
+    return excedeLimitePorIP(registroSolicitudesPorIP, ip, 5);
 }
 
 // ============================================
@@ -1009,6 +1148,14 @@ app.all('/api', verificarToken, async (req, res) => {
             }
         }
 
+        // ★ v3.0: anti-spam para solicitudes de domiciliario (5 cada 10 min por IP)
+        if (action === 'crearSolicitud') {
+            const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress || 'desconocida';
+            if (limiteSolicitudesAlcanzado(ip)) {
+                return res.status(429).json({ success: false, error: 'Demasiadas solicitudes desde esta conexión. Intenta más tarde.' });
+            }
+        }
+
         // ─────────────────────────────────────────────
         // ★ v2.4: CADA QUIEN SOLO SUS PROPIOS DATOS
         // (si el rol es tienda/domiciliario, se fuerza el id del token,
@@ -1025,6 +1172,45 @@ app.all('/api', verificarToken, async (req, res) => {
                 if (action === 'actualizarPasswordTienda') {
                     if (req.body) req.body.id = uid;
                     req.query.id = uid;
+                }
+
+                // ★ v3.0 SOLICITUDES: la tienda solo actúa sobre lo suyo
+                if (action === 'crearSolicitud') {
+                    req.body = req.body && typeof req.body === 'object' ? req.body : {};
+                    req.body.tiendaId = uid;
+                    try {
+                        const tiendaSolicitante = await obtenerTiendaPorId(uid);
+                        if (!tiendaSolicitante) {
+                            return res.status(403).json({ success: false, error: 'No se encontró la tienda solicitante.' });
+                        }
+                        req.body.tiendaNombre = tiendaSolicitante.nombre || req.user.nombre || '';
+                        req.body.tiendaDireccion = tiendaSolicitante.direccion || '';
+                    } catch (errorTienda) {
+                        return res.status(502).json({ success: false, error: 'No se pudieron validar los datos de la tienda.' });
+                    }
+                }
+                if (action === 'cancelarSolicitud') {
+                    const solicitudIdCancel = (req.body && req.body.solicitudId) || req.query.solicitudId;
+                    try {
+                        const solicitudCancel = await obtenerSolicitudPorId(solicitudIdCancel);
+                        if (!solicitudCancel) {
+                            return res.status(404).json({ success: false, error: 'No se encontró la solicitud.' });
+                        }
+                        if (String(solicitudCancel.tiendaId) !== String(uid)) {
+                            return res.status(403).json({ success: false, error: 'La solicitud no pertenece a esta tienda.' });
+                        }
+                    } catch (errorCancel) {
+                        return res.status(502).json({ success: false, error: 'No se pudo validar la solicitud.' });
+                    }
+                }
+            }
+
+            // ★ v3.0 SOLICITUDES: un domiciliario solo puede aceptar como sí mismo
+            if (req.user.rol === 'domiciliario') {
+                if (action === 'aceptarSolicitud') {
+                    req.body = req.body && typeof req.body === 'object' ? req.body : {};
+                    req.body.domiciliarioId = uid;
+                    req.query.domiciliarioId = uid;
                 }
             }
 
@@ -1123,14 +1309,38 @@ app.all('/api', verificarToken, async (req, res) => {
         if (req.method === 'GET') {
             response = await axios.get(gasUrl);
         } else {
-            const params = new URLSearchParams(req.body).toString();
-            response = await axios.post(gasUrl, params, {
+            const params = new URLSearchParams(req.body);
+            if (ACCIONES_FINANZAS_ADMIN.has(action)) {
+                const registradoPor = `${req.user.id || ''} - ${req.user.nombre || 'admin'}`.trim();
+                params.set('registradoPor', registradoPor);
+            }
+            response = await axios.post(gasUrl, params.toString(), {
                 headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
             });
         }
 
         let data = response.data;
         console.log(`📤 GAS: success=${data.success ?? (Array.isArray(data) ? `array[${data.length}]` : '?')}`);
+
+        // ★ v3.0: la tienda solo ve SUS solicitudes (el GAS devuelve todas)
+        if (action === 'getSolicitudes' && req.user && req.user.rol === 'tienda' && Array.isArray(data)) {
+            data = data.filter(sol => String(sol.tiendaId) === String(req.user.id));
+        }
+
+        if (
+            action === 'crearPedido' &&
+            data.success === true &&
+            req.body &&
+            req.body.numeroPedido &&
+            String(data.numeroPedido || '') !== String(req.body.numeroPedido)
+        ) {
+            console.error('Apps Script no confirmó el número público del pedido; despliega la versión actualizada antes de aceptar nuevos pedidos.');
+            return res.status(502).json({
+                success: false,
+                code: 'NUMERO_PEDIDO_NO_CONFIRMADO',
+                error: 'Apps Script no confirmó el número del pedido. Verifica si quedó registrado antes de volver a enviarlo.'
+            });
+        }
 
         // ★ v2.4: si la llamada es anónima, se oculta la comisión de cada tienda
         // (dato comercial sensible). Usuarios con sesión sí la reciben.
@@ -1153,14 +1363,18 @@ app.all('/api', verificarToken, async (req, res) => {
             switch (action) {
                 case 'crearPedido': {
                     const pedido = await obtenerPedidoPorId(data.id);
+                    const numeroPedido = String(
+                        (pedido && pedido.numeroPedido) || data.numeroPedido || req.body.numeroPedido || data.id
+                    );
                     const resumenPedido = {
                         id: data.id,
+                        numeroPedido,
                         clienteNombre: pedido?.clienteNombre || '',
                         total: pedido?.total || 0
                     };
                     io.to('admin_room').emit('nuevoPedido', {
                         pedido: resumenPedido,
-                        mensaje: `Nuevo pedido #${data.id}`
+                        mensaje: `Nuevo pedido #${numeroPedido}`
                     });
                     console.log(`📦 Emitido nuevoPedido #${data.id}`);
 
@@ -1169,15 +1383,15 @@ app.all('/api', verificarToken, async (req, res) => {
                         await enviarNotificacionFCM(
                             fcmTokenCliente,
                             '✅ Pedido Recibido',
-                            `Tu pedido #${data.id} ha sido confirmado por Domidelis.`,
-                            { url: '/confirmacion.html', pedidoId: String(data.id) }
+                            `Tu pedido #${numeroPedido} ha sido confirmado por Domidelis.`,
+                            { url: '/confirmacion.html', pedidoId: String(data.id), numeroPedido }
                         );
                     }
 
                     await enviarNotificacionAdminsFCM(
                         '🛒 ¡NUEVO PEDIDO!',
                         `Cliente: ${pedido?.clienteNombre || 'Desconocido'} - Total: $${parseInt(pedido?.total || 0).toLocaleString('es-CO')}`,
-                        { url: '/admin.html', pedidoId: String(data.id) }
+                        { url: '/admin.html', pedidoId: String(data.id), numeroPedido }
                     );
 
                     try {
@@ -1188,7 +1402,7 @@ app.all('/api', verificarToken, async (req, res) => {
                         for (const tId of tiendaIds) {
                             io.to(`tienda_${tId}`).emit('nuevoPedidoTienda', {
                                 pedido: resumenPedido,
-                                mensaje: `Nuevo pedido #${data.id}`
+                                mensaje: `Nuevo pedido #${numeroPedido}`
                             });
                             console.log(`📦 Emitido nuevoPedidoTienda → tienda_${tId}`);
 
@@ -1204,8 +1418,8 @@ app.all('/api', verificarToken, async (req, res) => {
                                     enviarNotificacionFCM(
                                         tiendaToken,
                                         '🛍️ ¡Nuevo pedido para tu tienda!',
-                                        `Has recibido el pedido #${data.id}. Revisa los detalles en tu panel.`,
-                                        { url: '/app-tiendas/index-tienda.html', pedidoId: String(data.id) }
+                                        `Has recibido el pedido #${numeroPedido}. Revisa los detalles en tu panel.`,
+                                        { url: '/app-tiendas/index-tienda.html', pedidoId: String(data.id), numeroPedido }
                                     )
                                 ));
                             } else {
@@ -1222,20 +1436,22 @@ app.all('/api', verificarToken, async (req, res) => {
                 case 'actualizarEstado': {
                     const pedidoId = (req.body && req.body.pedidoId) || req.query.pedidoId;
                     const nuevoEstado = estadoActualizacion || (req.body && req.body.estado) || req.query.estado;
+                    const pedidoActualizado = await obtenerPedidoPorId(pedidoId);
+                    const numeroPedido = String((pedidoActualizado && pedidoActualizado.numeroPedido) || pedidoId);
 
-                    io.emit('estadoActualizado', { pedidoId, nuevoEstado });
+                    io.emit('estadoActualizado', { pedidoId, numeroPedido, nuevoEstado });
                     console.log(`🔄 Emitido estadoActualizado #${pedidoId} → ${nuevoEstado}`);
 
                     if (nuevoEstado === 'entregado') {
                         const payload = JSON.stringify({
                             title: '✅ Pedido entregado',
-                            body: `Pedido #${pedidoId} fue entregado`,
+                            body: `Pedido #${numeroPedido} fue entregado`,
                             url: '/admin.html',
                             icon: '/assets/img/icon-192x192.png',
                             badge: '/assets/img/icon-192x192.png',
                             tag: `entregado-${pedidoId}-${Date.now()}`,
                             requireInteraction: false,
-                            data: { url: '/admin.html', pedidoId, tipo: 'entregado' }
+                            data: { url: '/admin.html', pedidoId, numeroPedido, tipo: 'entregado' }
                         });
 
                         for (const [endpoint, subData] of suscripciones) {
@@ -1251,7 +1467,7 @@ app.all('/api', verificarToken, async (req, res) => {
                     }
 
                     try {
-                        const pedido = await obtenerPedidoPorId(pedidoId);
+                        const pedido = pedidoActualizado;
                         
                         if (pedido && pedido.fcmToken) {
                             let tituloNotif = '';
@@ -1259,13 +1475,13 @@ app.all('/api', verificarToken, async (req, res) => {
 
                             if (nuevoEstado === 'en camino') {
                                 tituloNotif = '🛵 ¡Tu pedido va en camino!';
-                                cuerpoNotif = `El domiciliario ya lleva tu pedido #${pedidoId}. ¡Prepárate para recibirlo!`;
+                                cuerpoNotif = `El domiciliario ya lleva tu pedido #${numeroPedido}. ¡Prepárate para recibirlo!`;
                             } else if (nuevoEstado === 'entregado') {
                                 tituloNotif = '🎉 ¡Pedido Entregado!';
-                                cuerpoNotif = `Tu pedido #${pedidoId} ha sido entregado con éxito. ¡Que lo disfrutes!`;
+                                cuerpoNotif = `Tu pedido #${numeroPedido} ha sido entregado con éxito. ¡Que lo disfrutes!`;
                             } else if (nuevoEstado === 'cancelado') {
                                 tituloNotif = '❌ Pedido Cancelado';
-                                cuerpoNotif = `Tu pedido #${pedidoId} ha sido cancelado por el sistema.`;
+                                cuerpoNotif = `Tu pedido #${numeroPedido} ha sido cancelado por el sistema.`;
                             }
 
                             if (tituloNotif && cuerpoNotif) {
@@ -1274,7 +1490,7 @@ app.all('/api', verificarToken, async (req, res) => {
                                     pedido.fcmToken,
                                     tituloNotif,
                                     cuerpoNotif,
-                                    { url: '/confirmacion.html', pedidoId: String(pedidoId), estado: nuevoEstado }
+                                    { url: '/confirmacion.html', pedidoId: String(pedidoId), numeroPedido, estado: nuevoEstado }
                                 );
                             }
                         } else {
@@ -1299,9 +1515,10 @@ app.all('/api', verificarToken, async (req, res) => {
                     console.log(`🎯 ASIGNAR: pedido #${pedidoId} → domiciliario ${domiciliarioId}`);
 
                     const pedidoDetalle = await obtenerPedidoPorId(pedidoId);
+                    const numeroPedido = String((pedidoDetalle && pedidoDetalle.numeroPedido) || pedidoId);
                     const mensaje = pedidoDetalle
-                        ? `Pedido #${pedidoId} asignado - ${pedidoDetalle.clienteNombre || ''}`
-                        : `Pedido #${pedidoId} asignado`;
+                        ? `Pedido #${numeroPedido} asignado - ${pedidoDetalle.clienteNombre || ''}`
+                        : `Pedido #${numeroPedido} asignado`;
 
                     const roomName = `domiciliario_${domiciliarioId}`;
                     const roomSockets = io.sockets.adapter.rooms.get(roomName);
@@ -1309,6 +1526,7 @@ app.all('/api', verificarToken, async (req, res) => {
 
                     io.to(roomName).emit('nuevoPedidoAsignado', {
                         pedidoId: String(pedidoId),
+                        numeroPedido,
                         pedido: pedidoDetalle,
                         mensaje: mensaje
                     });
@@ -1318,9 +1536,156 @@ app.all('/api', verificarToken, async (req, res) => {
 
                     io.emit('pedidoAsignado', {
                         pedidoId: String(pedidoId),
+                        numeroPedido,
                         domiciliarioId: String(domiciliarioId)
                     });
 
+                    break;
+                }
+
+                // ─────────────────────────────────────────
+                // ★ v3.0 SOLICITUDES DE DOMICILIARIO
+                // ─────────────────────────────────────────
+                case 'crearSolicitud':
+                case 'reenviarSolicitud': {
+                    const solicitud = resumenSolicitudDomi(data.solicitud || {});
+                    if (!solicitud || !solicitud.id) break;
+                    const esReenvio = action === 'reenviarSolicitud';
+                    const tituloDomi = esReenvio ? '🔁 Solicitud reenviada' : '🛵 ¡Nueva solicitud de domicilio!';
+                    const mensajeDomi = textoSolicitudDomi(solicitud, 'Recoges en:');
+                    const dataPush = {
+                        url: '/domiciliario.html',
+                        solicitudId: String(solicitud.id),
+                        numeroPedido: String(solicitud.numeroPedido || ''),
+                        tipo: 'solicitud-domi'
+                    };
+
+                    // Tiempo real: todos los domiciliarios + admin room + la tienda dueña
+                    io.emit(esReenvio ? 'solicitudReenviada' : 'nuevaSolicitudDomiciliario', {
+                        solicitud,
+                        mensaje: mensajeDomi
+                    });
+                    io.to('admin_room').emit('nuevaSolicitudAdmin', {
+                        solicitud,
+                        mensaje: mensajeDomi,
+                        reenvio: esReenvio
+                    });
+                    if (solicitud.tiendaId) {
+                        io.to(`tienda_${solicitud.tiendaId}`).emit('solicitudTiendaActualizada', { solicitud });
+                    }
+
+                    // Push FCM: TODOS los domiciliarios (creación y reenvío) + admins
+                    await enviarNotificacionDomiciliariosFCM(tituloDomi, mensajeDomi, dataPush);
+                    await enviarNotificacionAdminsFCM(
+                        esReenvio ? '🔁 Solicitud reenviada a domiciliarios' : '📋 Nueva solicitud de domiciliario',
+                        mensajeDomi,
+                        { url: '/admin.html', solicitudId: String(solicitud.id), tipo: 'solicitud-domi-admin' }
+                    );
+                    break;
+                }
+
+                case 'aceptarSolicitud':
+                case 'asignarSolicitudAdmin': {
+                    const solicitud = data.solicitud || {};
+                    const pedidoId = (data.pedido && data.pedido.id) || solicitud.pedidoId;
+                    const numeroPedido = String((data.pedido && data.pedido.numeroPedido) || solicitud.numeroPedido || pedidoId || '');
+                    const domiciliarioId = (req.body && req.body.domiciliarioId) || req.query.domiciliarioId;
+                    const esAsignacionAdmin = action === 'asignarSolicitudAdmin';
+
+                    // Todos los paneles actualizan sus listas de solicitudes y pedidos
+                    io.emit('solicitudAsignada', {
+                        solicitudId: String(solicitud.id || ''),
+                        pedidoId: String(pedidoId || ''),
+                        numeroPedido,
+                        domiciliarioId: String(domiciliarioId || ''),
+                        tiendaId: solicitud.tiendaId,
+                        tiendaNombre: solicitud.tiendaNombre || '',
+                        valorDomicilio: solicitud.valorDomicilio || 0
+                    });
+
+                    // La tienda dueña se entera al instante (socket + FCM)
+                    if (solicitud.tiendaId) {
+                        io.to(`tienda_${solicitud.tiendaId}`).emit('solicitudTiendaActualizada', { solicitud });
+                        try {
+                            if (firestoreDb) {
+                                const tokensTiendaSol = await obtenerTokensFCM('tienda', [
+                                    ['tiendaId', 'in', [solicitud.tiendaId, String(solicitud.tiendaId), Number(solicitud.tiendaId)]]
+                                ]);
+                                await Promise.all([...tokensTiendaSol.keys()].map(tokenTienda =>
+                                    enviarNotificacionFCM(
+                                        tokenTienda,
+                                        '✅ ¡Tu solicitud fue tomada!',
+                                        `Un domiciliario aceptó la solicitud ${numeroPedido}. Revisa tu panel.`,
+                                        { url: '/app-tiendas/index-tienda.html', pedidoId: String(pedidoId || ''), numeroPedido, tipo: 'solicitud-asignada' }
+                                    )
+                                ));
+                            }
+                        } catch (errorTiendaSol) {
+                            console.error('❌ Error FCM tienda (solicitud asignada):', errorTiendaSol.message);
+                        }
+                    }
+
+                    await enviarNotificacionAdminsFCM(
+                        esAsignacionAdmin ? '🫱 Solicitud asignada por el admin' : '🛵 Solicitud tomada por un domiciliario',
+                        `Solicitud ${numeroPedido} — ${solicitud.tiendaNombre || ''} ($${parseInt(solicitud.valorDomicilio || 0, 10).toLocaleString('es-CO')})`,
+                        { url: '/admin.html', pedidoId: String(pedidoId || ''), numeroPedido, tipo: 'solicitud-asignada-admin' }
+                    );
+
+                    // Asignación manual del admin: el domiciliario elegido recibe
+                    // el pedido por su room + push (mismo comportamiento que asignarDomiciliario)
+                    if (esAsignacionAdmin && pedidoId && domiciliarioId) {
+                        try {
+                            const pedidoDetalle = await obtenerPedidoPorId(pedidoId);
+                            io.to(`domiciliario_${domiciliarioId}`).emit('nuevoPedidoAsignado', {
+                                pedidoId: String(pedidoId),
+                                numeroPedido,
+                                pedido: pedidoDetalle,
+                                mensaje: `Solicitud ${numeroPedido} asignada por el admin`
+                            });
+                            await enviarPushADomiciliario(domiciliarioId, pedidoId, pedidoDetalle);
+                        } catch (errorDomiSol) {
+                            console.error('❌ Error notificando al domiciliario asignado:', errorDomiSol.message);
+                        }
+                    }
+                    break;
+                }
+
+                case 'cancelarSolicitud': {
+                    const solicitudIdCancelada = (req.body && req.body.solicitudId) || req.query.solicitudId;
+                    io.emit('solicitudCancelada', { solicitudId: String(solicitudIdCancelada || '') });
+                    io.to('admin_room').emit('solicitudCanceladaAdmin', { solicitudId: String(solicitudIdCancelada || '') });
+
+                    // ★ v3.5: si la solicitud cancelada estaba TOMADA, el GAS también
+                    // canceló el pedido derivado → avisar al domiciliario asignado
+                    // (socket + push) para que no salga a recogerlo y su panel lo
+                    // quite de la lista activa (los cancelados se filtran).
+                    const pedidoCanceladoDomi = (data && data.pedido) ? data.pedido : null;
+                    if (pedidoCanceladoDomi && pedidoCanceladoDomi.id) {
+                        const numeroPedidoCancelado = String(pedidoCanceladoDomi.numeroPedido || pedidoCanceladoDomi.id);
+                        io.emit('estadoActualizado', {
+                            pedidoId: String(pedidoCanceladoDomi.id),
+                            numeroPedido: numeroPedidoCancelado,
+                            nuevoEstado: 'cancelado'
+                        });
+                        const idDomiCancelado = pedidoCanceladoDomi.domiciliarioId;
+                        if (idDomiCancelado) {
+                            try {
+                                await enviarPushAUsuario(idDomiCancelado, 'domiciliario', {
+                                    title: 'Domicilio cancelado por la tienda',
+                                    body: `El pedido #${numeroPedidoCancelado} fue cancelado. No lo recojas.`,
+                                    url: '/domiciliario.html',
+                                    tipo: 'pedido-cancelado',
+                                    pedidoId: String(pedidoCanceladoDomi.id),
+                                    icon: '/assets/img/icon-192x192.png',
+                                    badge: '/assets/img/icon-192x192.png',
+                                    tag: `cancelado-domi-${pedidoCanceladoDomi.id}-${Date.now()}`,
+                                    data: { url: '/domiciliario.html', pedidoId: String(pedidoCanceladoDomi.id), numeroPedido: numeroPedidoCancelado, tipo: 'pedido-cancelado' }
+                                });
+                            } catch (errorPushCancel) {
+                                console.error('Error push domiciliario (domicilio cancelado):', errorPushCancel.message);
+                            }
+                        }
+                    }
                     break;
                 }
             }

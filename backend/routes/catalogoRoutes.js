@@ -18,12 +18,20 @@ const express = require('express');
 const axios = require('axios');
 const router = express.Router();
 
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbyEa34NdiQZwlREf-7vOtSQpiJ6ELTGs5Ji_ys8iLEkTrnhU2vg5Pf0_mnI3viAAI34/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwrfd53cAPzSsLA0kWLMypAvCTh64NkzTo3fcKX8e6yIZr0LvCD_dIqsBdGAUDaJ8XA/exec';
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
 
 function gasUrl(action, extra = {}) {
     const params = new URLSearchParams({ action, key: GAS_SECRET_KEY, ...extra });
     return `${GAS_URL}?${params.toString()}`;
+}
+
+function consultarGAS(action) {
+    return axios.get(gasUrl(action)).catch(error => {
+        const status = error.response && error.response.status;
+        const detalle = status ? `HTTP ${status}` : (error.code || error.message);
+        throw new Error(`GAS/${action}: ${detalle}`);
+    });
 }
 
 // ─── Caché en memoria ─────────────────────
@@ -36,12 +44,18 @@ router.get('/', async (req, res) => {
             return res.json(cache.data);
         }
 
+        if (!GAS_SECRET_KEY) {
+            const error = new Error('Falta GAS_SECRET_KEY en la configuración del backend.');
+            error.code = 'GAS_CONFIG_MISSING';
+            throw error;
+        }
+
         // ★ Sin tiendaId → TODOS los productos.
         // ★ Sin productoId → TODOS los complementos.
         const [tiendasRes, productosRes, complementosRes] = await Promise.all([
-            axios.get(gasUrl('getTiendas')),
-            axios.get(gasUrl('getProductos')),
-            axios.get(gasUrl('getComplementos')).catch(() => null)
+            consultarGAS('getTiendas'),
+            consultarGAS('getProductos'),
+            consultarGAS('getComplementos').catch(() => null)
         ]);
 
         // ★ Blindaje: el GAS SIEMPRE responde 200, incluso rechazando la clave.
@@ -100,7 +114,12 @@ router.get('/', async (req, res) => {
     } catch (err) {
         console.error('❌ /api/catalogo:', err.message);
         if (cache.data) return res.json(cache.data); // datos de hace 1 min > error
-        return res.status(502).json({ success: false, error: 'No se pudo obtener el catálogo' });
+        const status = err.code === 'GAS_CONFIG_MISSING' ? 503 : 502;
+        return res.status(status).json({
+            success: false,
+            code: err.code || 'GAS_CATALOG_UNAVAILABLE',
+            error: 'No se pudo obtener el catálogo'
+        });
     }
 });
 
