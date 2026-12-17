@@ -1,0 +1,138 @@
+<!-- ============================================================
+     Menú off-canvas de DOMI DELIS (fragmento)
+     Ruta: frontend/cliente/menu/menu-principal.html
+     ------------------------------------------------------------
+     Lo carga cliente/menu/menu-cliente.js vía fetch y lo inyecta
+     en el punto de montaje #montaje-menu-principal de index.html.
+     Aquí vive TODO el marcado del menú del índice: panel
+     deslizante, CTA de DOMI IA, accesos visuales, ayuda, redes,
+     aviso «Próximamente» y diálogo de seguimiento por factura.
+     ============================================================ -->
+<div class="menu-principal" id="menu-principal" role="dialog" aria-modal="true" aria-labelledby="saludo-menu-temporada" hidden>
+    <div class="menu-principal-panel">
+        <header class="menu-principal-cabecera">
+            <span class="menu-temporada-destello" aria-hidden="true"></span>
+            <img class="menu-principal-imagen" id="menu-imagen-temporada" alt="" aria-hidden="true">
+            <div class="menu-principal-cabecera-superior">
+                <div class="menu-principal-marca"><i class="fas fa-utensils" aria-hidden="true"></i><span>DOMI <span>DELIS</span></span></div>
+                <button class="menu-principal-cerrar" id="btn-cerrar-menu" type="button" aria-label="Cerrar menú"><i class="fas fa-times" aria-hidden="true"></i></button>
+            </div>
+            <div class="menu-principal-saludo">
+                <h1 id="saludo-menu-temporada">¡Hola, domidelis!</h1>
+                <p id="descripcion-menu-temporada">Tu antojo, a un clic.</p>
+            </div>
+        </header>
+
+        <div class="menu-principal-contenido" id="contenido-menu-principal">
+            <p class="menu-principal-intro">DOMI IA te recibe: explora tiendas, promociones y pide sin salir del menú.</p>
+
+            <!-- ★ DOMI IA como protagonista del menú ★ -->
+            <button class="menu-ia-cta" id="btn-ia-menu" type="button">
+                <span class="menu-ia-cta-avatar" aria-hidden="true">
+                    <img src="assets/img/ia/Mascota IA con audífonos rojos_80kb.jpg" alt="">
+                </span>
+                <span class="menu-ia-cta-texto">
+                    <strong>Pregúntale a <span>DOMI IA</span></strong>
+                    <small>Te ayuda a elegir, ordenar y resolver tus dudas.</small>
+                </span>
+                <span class="menu-ia-cta-flecha"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+            </button>
+
+            <!-- ★ Accesos visuales a la tienda ★ -->
+            <nav class="menu-accesos" aria-label="Explorar DOMI DELIS">
+                <button class="menu-acceso" data-destino="tiendas" type="button">
+                    <span class="menu-acceso-icono"><i class="fas fa-store" aria-hidden="true"></i></span>
+                    <span class="menu-acceso-nombre">Tiendas</span>
+                    <small>Pide en tu favorita</small>
+                </button>
+                <button class="menu-acceso" data-destino="categorias" type="button">
+                    <span class="menu-acceso-icono"><i class="fas fa-utensils" aria-hidden="true"></i></span>
+                    <span class="menu-acceso-nombre">Categorías</span>
+                    <small>Encuentra tu antojo</small>
+                </button>
+                <button class="menu-acceso" data-destino="promociones" type="button">
+                    <span class="menu-acceso-icono"><i class="fas fa-tags" aria-hidden="true"></i></span>
+                    <span class="menu-acceso-nombre">Promociones</span>
+                    <small>Ofertas de hoy</small>
+                </button>
+                <button class="menu-acceso" data-destino="pedido" type="button">
+                    <span class="menu-acceso-icono"><i class="fas fa-receipt" aria-hidden="true"></i></span>
+                    <span class="menu-acceso-nombre">Mi pedido</span>
+                    <small>Sigue tu factura</small>
+                </button>
+            </nav>
+
+            <!-- Ayuda: el video lo gestiona cliente/video/video-como-pedir.js -->
+            <section class="menu-ayuda" aria-labelledby="titulo-ayuda-menu">
+                <h2 class="menu-seccion-titulo" id="titulo-ayuda-menu">Ayuda</h2>
+                <div class="menu-principal-opciones" aria-label="Opciones de ayuda y pedidos">
+                    <button class="menu-principal-opcion menu-principal-opcion-principal" id="btn-video-como-pedir" type="button">
+                        <span class="menu-principal-icono"><i class="fas fa-bag-shopping" aria-hidden="true"></i></span>
+                        <span class="menu-principal-texto"><strong>¿Cómo pedir?</strong><small>Te lo explicamos paso a paso, fácil y rápido.</small></span>
+                        <span class="menu-principal-flecha"><i class="fas fa-play" aria-hidden="true"></i></span>
+                    </button>
+                    <button class="menu-principal-opcion menu-principal-opcion-proxima" id="btn-solicitar-domiciliario" type="button">
+                        <span class="menu-principal-icono"><i class="fas fa-motorcycle" aria-hidden="true"></i></span>
+                        <span class="menu-principal-texto"><strong>Solicitar un domiciliario</strong><small>Estamos preparando esta opción para ti.</small></span>
+                        <span class="menu-principal-etiqueta">Próximamente</span>
+                    </button>
+                    <!-- El icono de mapa fue reemplazado por el número de la
+                         factura generada (MXLZI60JKC3): el seguimiento real
+                         aún está en desarrollo. -->
+                    <button class="menu-principal-opcion menu-principal-opcion-proxima" id="btn-seguir-pedido" type="button">
+                        <span class="menu-principal-icono menu-principal-icono-factura" aria-hidden="true">MXLZI60<br>JKC3</span>
+                        <span class="menu-principal-texto"><strong>Hacer seguimiento a mi pedido</strong><small>Consulta cómo va con el número de tu factura.</small></span>
+                        <span class="menu-principal-etiqueta">Próximamente</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="menu-redes" aria-labelledby="titulo-redes-menu">
+                <h2 class="menu-redes-titulo" id="titulo-redes-menu">Síguenos</h2>
+                <div class="menu-redes-lista">
+                    <a href="https://www.instagram.com/domidelis2026" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en Instagram (abre en otra pestaña)">
+                        <i class="fab fa-instagram" aria-hidden="true"></i><span>Instagram</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61567224268766" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en Facebook (abre en otra pestaña)">
+                        <i class="fab fa-facebook" aria-hidden="true"></i><span>Facebook</span><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <footer class="menu-principal-pie"><strong>DOMI DELIS</strong><span>Tu antojo, a un clic ♡</span></footer>
+    </div>
+
+    <!-- Aviso «Próximamente» -->
+    <div class="menu-funcion-modal" id="modal-funcion-menu" role="dialog" aria-modal="true" aria-labelledby="titulo-funcion-menu" hidden>
+        <div class="menu-funcion-dialog">
+            <button class="menu-funcion-cerrar-x" id="btn-cerrar-funcion-menu" type="button" aria-label="Cerrar aviso"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <span class="menu-funcion-icono"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+            <h2 id="titulo-funcion-menu">Muy pronto</h2>
+            <p id="mensaje-funcion-menu">Estamos preparando esta opción para ti.</p>
+            <button class="menu-funcion-entendido" id="btn-entendido-funcion-menu" type="button">Entendido</button>
+        </div>
+    </div>
+
+    <!-- ★ Seguimiento del pedido por número de factura ★
+         La consulta real aún está en desarrollo: el diálogo ya
+         recibe el número, pero por ahora informa que la función
+         llega muy pronto. -->
+    <div class="menu-funcion-modal" id="modal-seguimiento-menu" role="dialog" aria-modal="true" aria-labelledby="titulo-seguimiento-menu" hidden>
+        <div class="menu-funcion-dialog">
+            <button class="menu-funcion-cerrar-x" id="btn-cerrar-seguimiento-menu" type="button" aria-label="Cerrar seguimiento"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <span class="menu-funcion-icono menu-seguimiento-factura" aria-hidden="true">MXLZI60<br>JKC3</span>
+            <h2 id="titulo-seguimiento-menu">Hacer seguimiento a mi pedido</h2>
+            <p id="mensaje-seguimiento-menu">Ingresa el número de tu factura para consultar cómo va tu pedido.</p>
+            <form class="menu-seguimiento-form" id="form-seguimiento-menu" novalidate>
+                <label class="menu-seguimiento-etiqueta" for="input-factura-seguimiento">Número de factura</label>
+                <input class="menu-seguimiento-input" id="input-factura-seguimiento" name="factura" type="text" autocomplete="off" spellcheck="false" placeholder="Ej. MXLZI60JKC3" maxlength="20">
+                <button class="menu-funcion-entendido menu-seguimiento-consultar" id="btn-consultar-seguimiento" type="submit">Consultar seguimiento</button>
+            </form>
+            <p class="menu-seguimiento-nota" id="nota-seguimiento-menu" hidden>
+                <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+                <span>Esta función está en desarrollo: muy pronto podrás seguir tu pedido desde aquí con el número de tu factura.</span>
+            </p>
+        </div>
+    </div>
+</div>
