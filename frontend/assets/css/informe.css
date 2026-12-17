@@ -112,97 +112,6 @@
 }
 
 /* ===== INFORMES ===== */
-.inf-filtros {
-    background: #fff;
-    border-radius: 16px;
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 1.5rem
-}
-
-.inf-filtros-row {
-    display: flex;
-    gap: .8rem;
-    align-items: end;
-    flex-wrap: wrap
-}
-
-.inf-filtros-grupo {
-    display: flex;
-    flex-direction: column;
-    gap: .3rem
-}
-
-.inf-filtros-grupo label {
-    font-size: .8rem;
-    font-weight: 500;
-    color: var(--gray)
-}
-
-.inf-filtros-grupo input,
-.inf-filtros-grupo select {
-    padding: .6rem .8rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: .85rem;
-    transition: all .2s
-}
-
-.inf-filtros-grupo input:focus,
-.inf-filtros-grupo select:focus {
-    outline: none;
-    border-color: var(--primary)
-}
-
-.inf-presets {
-    display: flex;
-    gap: .4rem;
-    flex-wrap: wrap;
-    margin-top: .8rem
-}
-
-.inf-preset-btn {
-    padding: .4rem .9rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 20px;
-    background: none;
-    font-family: inherit;
-    font-size: .8rem;
-    font-weight: 500;
-    color: var(--gray);
-    cursor: pointer;
-    transition: all .2s
-}
-
-.inf-preset-btn:hover,
-.inf-preset-btn.active {
-    border-color: var(--primary);
-    background: var(--primary);
-    color: #fff
-}
-
-.inf-btn-filtrar {
-    padding: .6rem 1.4rem;
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: .9rem;
-    cursor: pointer;
-    transition: all .2s;
-    display: flex;
-    align-items: center;
-    gap: .4rem
-}
-
-.inf-btn-filtrar:hover {
-    background: #d32f3f;
-    transform: translateY(-1px)
-}
-
 /* KPI Cards */
 .inf-kpi-grid {
     display: grid;
@@ -637,15 +546,6 @@
 
     .inf-flujo-flecha {
         transform: rotate(90deg)
-    }
-
-    .inf-filtros-grupo {
-        width: 100%
-    }
-
-    .inf-filtros-grupo input,
-    .inf-filtros-grupo select {
-        width: 100%
     }
 
     .inf-desglose-table {

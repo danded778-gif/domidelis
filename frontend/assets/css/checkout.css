@@ -70,6 +70,39 @@
     gap: 0.5rem;
 }
 
+.checkout-notifications {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    border: 1px solid rgba(42, 157, 143, 0.25);
+    background: #f1fbf9;
+}
+
+.checkout-notifications p {
+    margin: 0.25rem 0 0;
+    color: var(--gray);
+    font-size: 0.82rem;
+}
+
+.checkout-notifications__status {
+    min-height: 1.2em;
+}
+
+.checkout-notifications__button {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: white;
+}
+
+@media (max-width: 480px) {
+    .checkout-notifications {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
 /* ★ WIZARD: solo el paso activo se muestra */
 .checkout-step {
     display: none;

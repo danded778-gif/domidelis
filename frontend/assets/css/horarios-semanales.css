@@ -1,0 +1,48 @@
+/* Editor semanal reutilizable en el modal del admin y la configuración de tienda. */
+.horario-semanal-ayuda {
+    display: block;
+    margin: -0.35rem 0 0.65rem;
+    color: var(--gray, #6c757d);
+    font-size: 0.78rem;
+}
+
+.horario-semanal-editor-source { display: grid; gap: 0.45rem; }
+
+.horario-dia {
+    display: grid;
+    grid-template-columns: 76px 82px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.horario-dia-nombre { font-size: 0.82rem; }
+.horario-dia-toggle { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; cursor: pointer; }
+.horario-dia-toggle input { width: 18px !important; min-width: 18px; min-height: 18px !important; margin: 0; accent-color: var(--success, #28a745); }
+.horario-dia-horas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.horario-dia-horas label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.25rem; margin: 0; color: var(--gray, #6c757d); font-size: 0.72rem; }
+.horario-dia-horas input { width: 100%; min-width: 0; min-height: 38px; padding: 0.4rem; border: 1px solid #d8dce1; border-radius: 8px; font: inherit; color: var(--dark, #5D4037); background: #fff; }
+.horario-dia-horas input:disabled { opacity: 0.45; background: #f3f4f6; }
+.horario-dia-cerrado { background: #f7f7f7; }
+.horario-dia-cerrado .horario-dia-nombre { color: var(--gray, #6c757d); }
+.horario-dia-revisar { border-color: var(--warning, #ffc107); background: #fffaf0; }
+
+@media (max-width: 600px) {
+    .horario-semanal-ayuda { margin: -0.2rem 0 0.5rem; font-size: 0.72rem; }
+    .horario-semanal-editor-source { gap: 0.35rem; }
+    .horario-dia { grid-template-columns: 62px 70px minmax(0, 1fr); gap: 0.25rem; padding: 0.4rem; }
+    .horario-dia-nombre { font-size: 0.75rem; }
+    .horario-dia-toggle { gap: 0.25rem; font-size: 0.7rem; }
+    .horario-dia-horas { gap: 0.25rem; }
+    .horario-dia-horas label { grid-template-columns: 1fr; gap: 0.1rem; font-size: 0.65rem; }
+    .horario-dia-horas input { min-height: 38px; padding: 0.3rem; font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+    .horario-dia { grid-template-columns: 70px minmax(0, 1fr); }
+    .horario-dia-horas { grid-column: 1 / -1; }
+    .horario-dia-horas label { grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem; font-size: 0.72rem; }
+}

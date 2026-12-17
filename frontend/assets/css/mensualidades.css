@@ -1,0 +1,261 @@
+.mensualidad-nota {
+    margin: 0 0 1rem;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.mensualidad-status {
+    margin-bottom: 1rem;
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.mensualidad-status:empty {
+    display: none;
+}
+
+.mensualidad-status--error {
+    color: var(--danger);
+}
+
+.mensualidad-status--info {
+    color: var(--gray);
+}
+
+.mensualidad-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.mensualidad-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+    min-height: 100px;
+    padding: 1.1rem 1.25rem;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+.mensualidad-kpi span {
+    color: var(--gray);
+    font-size: .85rem;
+}
+
+.mensualidad-kpi strong {
+    color: var(--dark);
+    font-size: 1.35rem;
+}
+
+.mensualidad-kpi--alerta strong {
+    color: var(--danger);
+}
+
+.mensualidad-form-card,
+.mensualidad-registros-card {
+    margin-bottom: 1.5rem;
+}
+
+.mensualidad-form-card h3,
+.mensualidad-registros-header h3 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 1.05rem;
+}
+
+.mensualidad-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.mensualidad-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    margin: 0;
+}
+
+.mensualidad-form .form-group span,
+.mensualidad-filtros label span {
+    color: var(--gray);
+    font-size: .82rem;
+    font-weight: 500;
+}
+
+.mensualidad-form input,
+.mensualidad-form select,
+.mensualidad-filtros input,
+.mensualidad-filtros select,
+.mensualidad-modal-form input,
+.mensualidad-modal-form select {
+    width: 100%;
+    min-height: 42px;
+    padding: .55rem .7rem;
+    border: 1px solid #d6dbe1;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--dark);
+    font: inherit;
+}
+
+.mensualidad-form-submit {
+    min-height: 42px;
+}
+
+.mensualidad-registros-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.mensualidad-filtros {
+    display: flex;
+    align-items: end;
+    gap: .7rem;
+    flex-wrap: wrap;
+}
+
+.mensualidad-filtros label {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+
+.mensualidad-table-wrap {
+    overflow-x: auto;
+}
+
+.mensualidad-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+}
+
+.mensualidad-table th,
+.mensualidad-table td {
+    padding: .75rem;
+    border-bottom: 1px solid #e8ebef;
+    text-align: left;
+    vertical-align: top;
+}
+
+.mensualidad-table th {
+    color: var(--gray);
+    font-size: .78rem;
+    white-space: nowrap;
+}
+
+.mensualidad-table td {
+    color: var(--dark);
+    font-size: .86rem;
+}
+
+.mensualidad-table .mensualidad-money {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.mensualidad-table .mensualidad-balance {
+    color: var(--danger);
+}
+
+.mensualidad-table .mensualidad-empty {
+    padding: 2rem;
+    color: var(--gray);
+    text-align: center;
+}
+
+.mensualidad-status-badge {
+    display: inline-flex;
+    padding: .25rem .55rem;
+    border-radius: 999px;
+    background: #edf0f3;
+    color: #48515a;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mensualidad-status-badge--pagada {
+    background: #e2f5eb;
+    color: #187447;
+}
+
+.mensualidad-status-badge--parcial {
+    background: #e8f1ff;
+    color: #245caa;
+}
+
+.mensualidad-status-badge--vencida {
+    background: #fde8e8;
+    color: #a82323;
+}
+
+.mensualidad-pagos {
+    margin: 0;
+    padding-left: 1rem;
+}
+
+.mensualidad-pagos li {
+    margin: .25rem 0;
+    white-space: nowrap;
+}
+
+.mensualidad-modal-resumen {
+    margin: 0 0 1rem;
+    padding: .85rem;
+    border-radius: 10px;
+    background: #f5f7fa;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.mensualidad-modal-form {
+    display: grid;
+    gap: .9rem;
+}
+
+.mensualidad-modal-form label {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    color: var(--gray);
+    font-size: .85rem;
+}
+
+.mensualidad-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .6rem;
+    margin-top: .5rem;
+}
+
+@media (max-width: 800px) {
+    .mensualidad-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mensualidad-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .mensualidad-kpis,
+    .mensualidad-form {
+        grid-template-columns: 1fr;
+    }
+
+    .mensualidad-filtros,
+    .mensualidad-filtros label,
+    .mensualidad-filtros button {
+        width: 100%;
+    }
+}
