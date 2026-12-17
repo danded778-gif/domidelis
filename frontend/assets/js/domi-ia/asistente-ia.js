@@ -2085,6 +2085,17 @@
     consultarEstado();
   }
 
+  /* ★ API pública: el menú principal usa AsistenteIA.abrir()
+     para el acceso «Pregúntale a DOMI IA». ★ */
+  window.AsistenteIA = {
+    abrir: function () { if (elementos) abrirPanel(); },
+    cerrar: function () { if (elementos) cerrar(); },
+    alternar: function () { if (elementos) alternarPanel(); },
+    estaAbierta: function () {
+      return Boolean(elementos && elementos.panel.classList.contains('abierta'));
+    }
+  };
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       iniciar().catch(function (error) {

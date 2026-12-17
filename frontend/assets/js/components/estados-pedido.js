@@ -26,8 +26,8 @@
     cancelado:   { icon: 'fa-circle-xmark',  label: 'Cancelado'  }
   };
 
-  // El GAS escribe "en camino" (espacio); pedido-card.js lo normaliza
-  // a "en-camino" (guion). Aceptamos ambas formas.
+  // El GAS escribe "en camino" (espacio); las tarjetas (tarjetas/)
+  // lo normalizan a n-camino (guion). Aceptamos ambas formas.
   const ALIASES = { 'en camino': 'en-camino' };
 
   function _normalizarEstado(estado) {
@@ -40,6 +40,16 @@
   function _escHtml(s) {
     if (s === null || s === undefined) return '';
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function _escJsAttribute(s) {
+    return String(s || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
   }
 
   /**
@@ -72,21 +82,22 @@
    * Solo renderiza si existe la función global cambiarEstadoPedido()
    * (definida en tiendas.js). Si no existe, devuelve '' (no rompe).
    */
-  function renderAccionesTienda(estado, pedidoId) {
+  function renderAccionesTienda(estado, pedidoId, numeroPedido) {
     const e = _normalizarEstado(estado);
     if (typeof global.cambiarEstadoPedido !== 'function') return '';
     if (pedidoId === undefined || pedidoId === null) return '';
+    const numeroSeguro = _escJsAttribute(numeroPedido === undefined ? pedidoId : numeroPedido);
 
     if (e === 'pendiente') {
       return `<div class="estado-botones">
-        <button class="btn btn-success btn-sm" onclick="cambiarEstadoPedido(${pedidoId}, 'aceptado')">
+        <button class="btn btn-success btn-sm" onclick="cambiarEstadoPedido(${pedidoId}, 'aceptado', '${numeroSeguro}')">
           <i class="fas fa-check"></i> Aceptar
         </button>
       </div>`;
     }
     if (e === 'aceptado') {
       return `<div class="estado-botones">
-        <button class="btn btn-success btn-sm" onclick="cambiarEstadoPedido(${pedidoId}, 'listo')">
+        <button class="btn btn-success btn-sm" onclick="cambiarEstadoPedido(${pedidoId}, 'listo', '${numeroSeguro}')">
           <i class="fas fa-bag-shopping"></i> Listo
         </button>
       </div>`;
