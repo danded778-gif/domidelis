@@ -146,6 +146,14 @@ async function eliminarProducto(id) {
 // CALCULADORA DE COMISIONES PARA PRODUCTOS
 // ============================================
 
+function obtenerPorcentajeComisionTiendaProducto(tienda) {
+    if (!tienda || tienda.comision === undefined || tienda.comision === null || String(tienda.comision).trim() === '') {
+        return 20;
+    }
+    const comision = Number(tienda.comision);
+    return Number.isFinite(comision) ? comision : 20;
+}
+
 function calcularComisionProducto() {
     const tiendaId = document.getElementById('productoTiendaId').value;
     const precioStr = document.getElementById('productoPrecio').value;
@@ -163,7 +171,7 @@ function calcularComisionProducto() {
     }
 
     const tienda = tiendasCache.find(t => String(t.id) === String(tiendaId));
-    const comisionPct = tienda ? parseFloat(tienda.comision || 20) : 20;
+    const comisionPct = obtenerPorcentajeComisionTiendaProducto(tienda);
 
     const gananciaTienda = precio - (precio * (comisionPct / 100));
 
@@ -183,7 +191,7 @@ function calcularPrecioDesdeGanancia() {
 
     const gananciaDeseada = parseFloat(gananciaStr);
     const tienda = tiendasCache.find(t => String(t.id) === String(tiendaId));
-    const comisionPct = tienda ? parseFloat(tienda.comision || 20) : 20;
+    const comisionPct = obtenerPorcentajeComisionTiendaProducto(tienda);
 
     if (comisionPct >= 100) {
         mostrarNotificacion("La comisión no puede ser 100% o más", "error");

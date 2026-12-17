@@ -63,6 +63,7 @@ function mostrarModalTienda() {
         document.getElementById('formTienda').appendChild(hidden);
     }
     hidden.value = '0';
+    if (typeof sincronizarEditorHorariosTienda === 'function') sincronizarEditorHorariosTienda();
     document.getElementById("modalTienda").classList.add("active");
 }
 
@@ -74,6 +75,14 @@ function cerrarModalTienda() {
 
 async function guardarTienda() {
     const btn = document.querySelector("#formTienda button[type='submit']");
+
+    if (typeof actualizarValoresHorariosTienda === 'function') {
+        const validacionHorario = actualizarValoresHorariosTienda();
+        if (!validacionHorario.ok) {
+            mostrarNotificacion(validacionHorario.error, "error");
+            return;
+        }
+    }
 
     const horarioJSON = JSON.stringify({
         mon: document.getElementById("horario-mon").value.trim(),
@@ -214,10 +223,14 @@ async function editarTienda(id) {
     document.getElementById("horario-fri").value = horarioObj.fri || '08:00-22:00';
     document.getElementById("horario-sat").value = horarioObj.sat || '08:00-22:00';
     document.getElementById("horario-sun").value = horarioObj.sun || 'Cerrado';
+    if (typeof sincronizarEditorHorariosTienda === 'function') sincronizarEditorHorariosTienda();
 
     document.getElementById("tiendaImagen").value = tienda.imagen || '';
     document.getElementById("tiendaRating").value = tienda.rating || 5;
-    document.getElementById("tiendaComision").value = tienda.comision || 20;
+    const comision = tienda.comision !== undefined && tienda.comision !== null && String(tienda.comision).trim() !== ''
+        ? tienda.comision
+        : 20;
+    document.getElementById("tiendaComision").value = comision;
     document.getElementById("modalTienda").classList.add("active");
 }
 

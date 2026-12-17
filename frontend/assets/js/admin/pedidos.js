@@ -20,8 +20,8 @@ async function cargarPedidosAdmin() {
     try {
         const res = await fetchConToken(`${API_URL}?action=getPedidos`);
         const pedidos = await res.json();
-        const tbody = document.querySelector("#tablaPedidos tbody");
-        if (!tbody) return;
+        const contenedor = document.getElementById("pedidos-admin");
+        if (!contenedor) return;
         const activos = pedidos.filter(p => p.estado !== 'entregado' && p.estado !== 'cancelado');
 
         const badge = document.getElementById('badge-pedidos-activos');
@@ -31,29 +31,16 @@ async function cargarPedidosAdmin() {
         }
 
         if (activos.length === 0) {
-            tbody.innerHTML = "<tr><td colspan='9' class='text-center'>No hay pedidos activos</td></tr>";
+            contenedor.innerHTML = "<div class='panel-card empty-state'>No hay pedidos activos</div>";
             return;
         }
-        tbody.innerHTML = activos.map(p => {
+        contenedor.innerHTML = activos.map(p => {
             const domi = domiciliariosCache.find(d => d.id == p.domiciliarioId);
-            const tiendasTexto = obtenerTextoTiendas(p);
-            return `
-                <tr>
-                    <td>#${p.id}</td>
-                    <td><strong>${p.clienteNombre}</strong><br><small><i class="fas fa-phone"></i> ${p.clienteTelefono}</small></td>
-                    <td><span class="tienda-tag-historial"><i class="fas fa-store"></i> ${escapeQuotes(tiendasTexto)}</span></td>
-                    <td>${formatearPrecio(p.total)}</td>
-                    <td>${renderPropinaBadge(p)}</td>
-                    <td><span class="badge badge-${p.estado.toLowerCase().trim().replace(/\s+/g, '-')}">${p.estado}</span></td>
-                    <td>${domi ? `<i class="fas fa-user"></i> ${esc(domi.nombre)} ${badgePresencia('domiciliario', domi.id)}` : "— Sin asignar —"}</td>
-                    <td>${formatearFecha(p.fecha)}</td>
-                    <td>
-                        <button class="btn btn-info btn-sm" onclick="verDetallePedido(${p.id})"><i class="fas fa-eye"></i></button>
-                        <button class="btn btn-primary btn-sm" onclick="asignarDomiciliario(${p.id})"><i class="fas fa-user-plus"></i></button>
-                        <button class="btn btn-warning btn-sm" onclick="cambiarEstadoPedidoAdmin(${p.id})"><i class="fas fa-exchange-alt"></i></button>
-                    </td>
-                </tr>
-            `;
+            return crearTarjetaPedidoAdmin({
+                ...p,
+                domiciliarioNombre: domi ? domi.nombre : '',
+                domiciliarioIndicador: domi ? badgePresencia('domiciliario', domi.id) : ''
+            });
         }).join('');
     } catch (error) {
         console.error(error);
@@ -64,13 +51,14 @@ async function cargarPedidosAdmin() {
 // ============================================
 // ASIGNACIÓN DE DOMICILIARIOS
 // ============================================
-function asignarDomiciliario(pedidoId) {
+function asignarDomiciliario(pedidoId, numeroPedido) {
     if (domiciliariosCache.length === 0) {
         mostrarNotificacion("No hay domiciliarios", "error");
         return;
     }
     pedidoIdAsignar = pedidoId;
-    document.getElementById("asignarPedidoId").textContent = pedidoId;
+    pedidoNumeroAsignar = numeroPedido || pedidoId;
+    document.getElementById("asignarPedidoId").textContent = pedidoNumeroAsignar;
     document.getElementById("buscarDomiciliario").value = "";
     renderizarDomiciliarios(domiciliariosCache);
     document.getElementById("modalAsignarDomiciliario").classList.add("active");
@@ -79,6 +67,8 @@ function asignarDomiciliario(pedidoId) {
 function cerrarModalAsignarDomiciliario() {
     document.getElementById("modalAsignarDomiciliario").classList.remove("active");
     pedidoIdAsignar = null;
+    pedidoNumeroAsignar = null;
+    window.__asignarDesdeSolicitud = null;
 }
 
 function renderizarDomiciliarios(domiciliarios) {
@@ -126,13 +116,19 @@ function filtrarDomiciliarios() {
 }
 
 async function confirmarAsignacion(domiciliarioId, domiciliarioNombre) {
+    // ★ v3.0: si el modal se abrió desde una SOLICITUD de domiciliario,
+    // la asignación va por asignarSolicitudAdmin (solicitudes.js)
+    // y no por asignarDomiciliario.
+    if (window.__asignarDesdeSolicitud && typeof confirmarAsignacionSolicitud === 'function') {
+        return confirmarAsignacionSolicitud(domiciliarioId, domiciliarioNombre);
+    }
     if (!pedidoIdAsignar) return;
-    if (!confirm(`¿Asignar pedido #${pedidoIdAsignar} a ${domiciliarioNombre}?`)) return;
+    if (!confirm(`¿Asignar pedido #${pedidoNumeroAsignar} a ${domiciliarioNombre}?`)) return;
     try {
         const response = await fetchConToken(`${API_URL}?action=asignarDomiciliario&pedidoId=${pedidoIdAsignar}&domiciliarioId=${domiciliarioId}`);
         const data = await response.json();
         if (data.success) {
-            mostrarNotificacion(`✅ Pedido #${pedidoIdAsignar} asignado a ${domiciliarioNombre}`);
+            mostrarNotificacion(`✅ Pedido #${pedidoNumeroAsignar} asignado a ${domiciliarioNombre}`);
             cerrarModalAsignarDomiciliario();
             await cargarPedidosAdmin();
         } else {
@@ -143,9 +139,10 @@ async function confirmarAsignacion(domiciliarioId, domiciliarioNombre) {
     }
 }
 
-async function cambiarEstadoPedidoAdmin(pedidoId) {
+async function cambiarEstadoPedidoAdmin(pedidoId, numeroPedido) {
+    const numeroVisible = numeroPedido || pedidoId;
     const estados = ["pendiente", "en camino", "entregado", "cancelado"];
-    const nuevoEstado = prompt(`Nuevo estado (${estados.join(', ')}):`);
+    const nuevoEstado = prompt(`Nuevo estado para el pedido #${numeroVisible} (${estados.join(', ')}):`);
     if (!nuevoEstado || !estados.includes(nuevoEstado)) {
         mostrarNotificacion("Estado no válido", "error");
         return;
@@ -154,7 +151,7 @@ async function cambiarEstadoPedidoAdmin(pedidoId) {
         const response = await fetchConToken(`${API_URL}?action=actualizarEstado&pedidoId=${pedidoId}&estado=${encodeURIComponent(nuevoEstado)}`);
         const data = await response.json();
         if (data.success) {
-            mostrarNotificacion("Estado actualizado");
+            mostrarNotificacion(`Estado actualizado para el pedido #${numeroVisible}`);
             if (nuevoEstado === 'entregado') await cargarHistorialPedidos();
             invalidarCacheGetPedidos();
             await cargarPedidosAdmin();
@@ -178,7 +175,7 @@ async function verDetallePedido(pedidoId) {
         const contenido = document.getElementById("detallePedidoContenido");
         contenido.innerHTML = `
             <div class="detalle-pedido">
-                <p><strong>Pedido:</strong> #${esc(pedido.id)}</p>
+                <p><strong>Pedido:</strong> #${esc(pedido.numeroPedido || pedido.id)}</p>
                 <p><strong>Cliente:</strong> ${pedido.clienteNombre}</p>
                 <p><strong>Dirección:</strong> ${pedido.clienteDireccion}</p>
                 <p><strong>Teléfono:</strong> ${pedido.clienteTelefono}</p>
