@@ -234,6 +234,17 @@
                     </div>
                 </div>
 
+                <section class="checkout-card checkout-notifications" aria-labelledby="checkout-notifications-title">
+                    <div>
+                        <strong id="checkout-notifications-title"><i class="fas fa-bell"></i> Recibe avisos de tu pedido</strong>
+                        <p>Activa las notificaciones para saber cuándo tu pedido va en camino. Es opcional y no bloquea la compra.</p>
+                        <p id="checkout-notifications-status" class="checkout-notifications__status" role="status" aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="btn checkout-notifications__button" onclick="activarNotificacionesCheckout(this)">
+                        <i class="fas fa-bell"></i> Activar notificaciones
+                    </button>
+                </section>
+
                 <!-- ★ ACCIONES: ATRÁS + CONFIRMAR ★ -->
                 <div class="checkout-acciones" style="margin-top: 1rem;">
                     <button type="button" class="btn btn-secondary btn-atras" data-target="step-2">Atrás</button>
@@ -265,6 +276,39 @@
 
     <!-- ★ FCM (notificaciones push) como módulo ★ -->
     <script type="module" src="assets/js/fcm-manager.js"></script>
+    <script>
+        window.activarNotificacionesCheckout = async function(boton) {
+            const estado = document.getElementById('checkout-notifications-status');
+            if (!('Notification' in window)) {
+                estado.textContent = 'Este navegador no permite notificaciones push.';
+                return;
+            }
+            if (typeof window.solicitarPermisoFCM !== 'function') {
+                estado.textContent = 'El servicio de notificaciones aún está cargando. Inténtalo nuevamente.';
+                return;
+            }
+
+            boton.disabled = true;
+            estado.textContent = 'Activando notificaciones...';
+            try {
+                const token = await window.solicitarPermisoFCM('cliente');
+                if (token) {
+                    estado.textContent = 'Notificaciones activadas para este dispositivo.';
+                    boton.innerHTML = '<i class="fas fa-check"></i> Activadas';
+                } else if (Notification.permission === 'denied') {
+                    estado.textContent = 'El permiso está bloqueado. Actívalo desde la configuración del navegador.';
+                    boton.disabled = false;
+                } else {
+                    estado.textContent = 'No se pudieron activar. Puedes continuar con tu pedido e intentarlo después.';
+                    boton.disabled = false;
+                }
+            } catch (error) {
+                console.error('No se pudieron activar las notificaciones del cliente:', error);
+                estado.textContent = 'No se pudieron activar. Puedes continuar con tu pedido e intentarlo después.';
+                boton.disabled = false;
+            }
+        };
+    </script>
 
     <!-- ★ Inicializar autocompletado de zona en checkout ★ -->
     <script>

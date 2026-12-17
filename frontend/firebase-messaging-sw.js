@@ -54,7 +54,7 @@ const isDev = false;
 //   todo caché que no sea este nombre ni el de imágenes: se lleva puesta
 //   la basura acumulada por el truco viejo del ?v= (una copia del catálogo
 //   por visita) y obliga a re-precachear la lista nueva de archivos.
-const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.12';
+const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.13';
 // ★ v2.1 — imágenes SIN tocar (v2.0): se conservan entre versiones.
 const IMAGES_CACHE_NAME = 'domidelis-img-cache-v2.1.3';
 
@@ -69,6 +69,7 @@ const ARCHIVOS_ESTATICOS = [
   '/login.html',
   '/checkout.html',
   '/confirmacion.html',
+  '/assets/css/horarios-semanales.css',
   '/admin.html',
   '/domiciliario.html',
   '/manifest.json',
@@ -103,6 +104,9 @@ const ARCHIVOS_ESTATICOS = [
   '/assets/js/cliente/domi-back.js',
   // ★ v2.1 — TEMA 2: catálogo fresco + refresco al reabrir
   '/assets/js/cliente/catalogo-fresco.js',
+  '/assets/js/admin/informes/chartjs-status.js',
+  '/assets/js/admin/informes/informe-tiendas.js',
+  '/assets/js/admin/informes/informe-domiciliarios.js',
   // ★ v2.1 — TEMA 2: salvavidas offline total.
   '/data/catalogo.json',
   // Otras páginas (como ya estaba)

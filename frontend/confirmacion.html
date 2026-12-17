@@ -283,6 +283,7 @@
 
         <div class="info-box">
             <p><strong><i class="fas fa-check-circle"></i> Pedido enviado</strong></p>
+            <p id="numero-pedido-confirmado" hidden><strong><i class="fas fa-receipt"></i> Número de pedido:</strong> #<span id="numero-pedido-valor"></span></p>
             <p><i class="fab fa-whatsapp"></i> Te confirmamos en <strong>10-15 min</strong> por WhatsApp. <em>No
                     llamadas.</em></p>
             <p><strong><i class="fas fa-receipt"></i> Pago:</strong> Envía comprobante por WhatsApp para procesar.</p>
@@ -303,6 +304,17 @@
     </div>
 
     <script>
+        try {
+            const pedido = JSON.parse(sessionStorage.getItem('ultimoPedido') || '{}');
+            const numeroPedido = new URLSearchParams(window.location.search).get('numeroPedido') ||
+                pedido.numeroPedido || pedido.pedidoId;
+            if (numeroPedido) {
+                document.getElementById('numero-pedido-valor').textContent = numeroPedido;
+                document.getElementById('numero-pedido-confirmado').hidden = false;
+            }
+        } catch (error) {
+            console.error('No se pudo leer el número del pedido confirmado:', error);
+        }
         if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
             document.getElementById('fcm-permission-help').hidden = false;
         }

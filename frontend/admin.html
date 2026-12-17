@@ -19,8 +19,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/panel.css">
+    <link rel="stylesheet" href="assets/css/historial-compartido.css">
+    <link rel="stylesheet" href="assets/css/horarios-semanales.css">
     <link rel="stylesheet" href="assets/css/presencia.css">
     <link rel="stylesheet" href="assets/css/informe.css">
+    <link rel="stylesheet" href="assets/css/mensualidades.css">
     <!-- ★ NUEVO CSS DE ANUNCIOS ★ -->
     <link rel="stylesheet" href="assets/css/anuncios.css">
 </head>
@@ -67,6 +70,9 @@
                 <button class="admin-nav-btn" onclick="cambiarSeccion('pedidos')"><i class="fas fa-clipboard-list"></i>
                     Pedidos Activos <span class="nav-badge" id="badge-pedidos-activos"
                         style="display:none;">0</span></button>
+                <button class="admin-nav-btn" onclick="cambiarSeccion('solicitudes')"><i
+                        class="fas fa-bullhorn"></i> Solicitudes Domi <span class="nav-badge" id="badge-solicitudes"
+                        style="display:none;background:var(--accent);">0</span></button>
                 <button class="admin-nav-btn" onclick="cambiarSeccion('domiciliarios')"><i
                         class="fas fa-motorcycle"></i> Domiciliarios <span class="nav-badge" id="badge-domiciliarios"
                         style="display:none;background:var(--accent);">0</span></button>
@@ -78,6 +84,8 @@
                     Informes</button>
                 <button class="admin-nav-btn" onclick="cambiarSeccion('infodomi')"><i class="fas fa-motorcycle"></i>
                     Pagos Domis</button>
+                <button class="admin-nav-btn" onclick="cambiarSeccion('mensualidades')"><i class="fas fa-calendar-check"></i>
+                    Mensualidades</button>
                 <button class="admin-nav-btn" onclick="cambiarSeccion('horarios-categorias')"><i
                         class="fas fa-clock"></i> Horarios categorías</button>
                 <!-- ★ NUEVO BOTÓN: ANUNCIOS ★ -->
@@ -152,30 +160,25 @@
                 <div class="section-header">
                     <h2><i class="fas fa-clipboard-list"></i> Pedidos Activos</h2>
                 </div>
-                <div class="admin-card">
-                    <div style="overflow-x:auto;">
-                        <table id="tablaPedidos">
-                            <thead>
-                                <tr>
-                                    <th>ID</th>
-                                    <th>Cliente</th>
-                                    <th>Tienda</th>
-                                    <th>Total</th>
-                                    <th>Propina</th>
-                                    <th>Estado</th>
-                                    <th>Domiciliario</th>
-                                    <th>Fecha y hora</th>
-                                    <th>Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td colspan="9" class="text-center">Cargando pedidos...</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <div class="pedidos-grid" id="pedidos-admin">
+                    <div class="panel-card empty-state">Cargando pedidos...</div>
+                </div>
+            </div>
+
+            <!-- ══════════ SOLICITUDES DOMI (★ v3.0) ══════════ -->
+            <div class="admin-section" id="sec-solicitudes">
+                <div class="section-header">
+                    <h2><i class="fas fa-bullhorn"></i> Solicitudes de domiciliario</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="cargarSolicitudesAdmin()"><i
+                                class="fas fa-sync-alt"></i> Actualizar</button>
                     </div>
                 </div>
+                <p class="solicitudes-domi-descripcion">Solicitudes creadas por las tiendas con el botón
+                    <strong>"Solicitar domiciliario"</strong>. Si nadie las ha tomado, puedes
+                    <strong>Reenviar</strong> la notificación a todos los domiciliarios o
+                    <strong>Asignar</strong> la solicitud a uno concreto.</p>
+                <div class="pedidos-grid" id="solicitudes-domi-lista"></div>
             </div>
 
             <!-- ══════════ DOMICILIARIOS ══════════ -->
@@ -242,20 +245,48 @@
 
             <!-- ══════════ HISTORIAL ══════════ -->
             <div class="admin-section" id="sec-historial">
-                <div class="historial-header">
+                <div class="historial-header historial-header--filtros">
                     <h3 class="historial-titulo"><i class="fas fa-history"></i> Historial de Entregados</h3>
-                    <div class="historial-controles">
-                        <div class="filtro-grupo"><label><i class="fas fa-store"></i></label><select
-                                id="filtroTiendaHistorial" onchange="aplicarFiltrosHistorial()">
+                    <div class="historial-controles historial-controles-compacto">
+                        <div class="filtro-grupo">
+                            <label for="filtroTiendaHistorial">Tienda</label>
+                            <select id="filtroTiendaHistorial" onchange="aplicarFiltrosHistorial()">
                                 <option value="">Todas las tiendas</option>
-                            </select></div>
-                        <div class="filtro-grupo"><label><i class="fas fa-motorcycle"></i></label><select
-                                id="filtroDomiciliarioHistorial" onchange="aplicarFiltrosHistorial()">
+                            </select>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="filtroDomiciliarioHistorial">Domiciliario</label>
+                            <select id="filtroDomiciliarioHistorial" onchange="aplicarFiltrosHistorial()">
                                 <option value="">Todos los domiciliarios</option>
                                 <option value="sin-asignar">Sin asignar</option>
-                            </select></div>
-                        <div class="filtro-grupo"><label><i class="fas fa-search"></i></label><input type="text"
-                                id="buscarHistorial" placeholder="Buscar..." onkeyup="aplicarFiltrosHistorial()"></div>
+                            </select>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="buscarHistorial">Buscar</label>
+                            <input type="search" id="buscarHistorial" placeholder="Pedido, cliente o tienda"
+                                oninput="aplicarFiltrosHistorial()">
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="historial-admin-periodo">Período</label>
+                            <select id="historial-admin-periodo" onchange="establecerPeriodoHistorialAdmin(this.value)">
+                                <option value="todos">Todo el historial</option>
+                                <option value="hoy">Hoy</option>
+                                <option value="ayer">Ayer</option>
+                                <option value="semana">Esta semana</option>
+                                <option value="mes">Este mes</option>
+                                <option value="personalizado">Personalizado</option>
+                            </select>
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="historial-admin-desde">Desde</label>
+                            <input id="historial-admin-desde" type="date" onchange="marcarPeriodoHistorialPersonalizado()">
+                        </div>
+                        <div class="filtro-grupo">
+                            <label for="historial-admin-hasta">Hasta</label>
+                            <input id="historial-admin-hasta" type="date" onchange="marcarPeriodoHistorialPersonalizado()">
+                        </div>
+                        <button class="btn-limpiar-filtros" type="button" onclick="restablecerFiltrosHistorialAdmin()"
+                            aria-label="Limpiar filtros del historial" title="Limpiar filtros"><i class="fas fa-rotate-left"></i></button>
                     </div>
                 </div>
                 <div class="acciones-masivas" id="accionesMasivas">
@@ -300,54 +331,75 @@
                     <p style="color:var(--gray);">Calculando informes...</p>
                 </div>
                 <div id="inf-contenido" style="display:none;">
-                    <div class="inf-filtros">
-                        <div class="inf-filtros-row">
-                            <div class="inf-filtros-grupo"><label>Desde</label><input type="date" id="inf-fecha-desde">
+                    <div class="historial-header historial-header--filtros">
+                        <h2 class="historial-titulo"><i class="fas fa-chart-line"></i> Informes de tiendas</h2>
+                        <div class="historial-controles historial-controles-compacto">
+                            <div class="filtro-grupo">
+                                <label for="inf-periodo">Período</label>
+                                <select id="inf-periodo" onchange="establecerPeriodo(this.value)">
+                                    <option value="todos">Todo el historial</option>
+                                    <option value="hoy">Hoy</option>
+                                    <option value="ayer">Ayer</option>
+                                    <option value="semana">Esta semana</option>
+                                    <option value="mes">Este mes</option>
+                                    <option value="personalizado">Personalizado</option>
+                                </select>
                             </div>
-                            <div class="inf-filtros-grupo"><label>Hasta</label><input type="date" id="inf-fecha-hasta">
+                            <div class="filtro-grupo">
+                                <label for="inf-fecha-desde">Desde</label>
+                                <input type="date" id="inf-fecha-desde" onchange="marcarPeriodoInformePersonalizado()">
                             </div>
-                            <div class="inf-filtros-grupo"><label>Tienda</label><select id="inf-tienda">
+                            <div class="filtro-grupo">
+                                <label for="inf-fecha-hasta">Hasta</label>
+                                <input type="date" id="inf-fecha-hasta" onchange="marcarPeriodoInformePersonalizado()">
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="inf-tienda">Tienda</label>
+                                <select id="inf-tienda" onchange="aplicarFiltrosInforme()">
                                     <option value="">Todas</option>
-                                </select></div>
-                            <div class="inf-filtros-grupo"><label>Método de pago</label><select id="inf-metodo">
+                                </select>
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="inf-metodo">Método de pago</label>
+                                <select id="inf-metodo" onchange="aplicarFiltrosInforme()">
                                     <option value="">Todos</option>
                                     <option value="Efectivo">Efectivo</option>
                                     <option value="Nequi">Nequi</option>
                                     <option value="Daviplata">Daviplata</option>
                                     <option value="Transferencia">Transferencia</option>
-                                </select></div>
-                            <button class="inf-btn-filtrar" onclick="aplicarFiltrosInforme()"><i
-                                    class="fas fa-filter"></i> Filtrar</button>
-                        </div>
-                        <div class="inf-presets">
-                            <button class="inf-preset-btn active"
-                                onclick="establecerPeriodo('todos',this)">Todos</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodo('hoy',this)">Hoy</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodo('ayer',this)">Ayer</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodo('semana',this)">Esta
-                                semana</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodo('mes',this)">Este mes</button>
+                                </select>
+                            </div>
+                            <button class="btn-limpiar-filtros" type="button" onclick="restablecerFiltrosInforme()"
+                                aria-label="Limpiar filtros de informes" title="Limpiar filtros">
+                                <i class="fas fa-rotate-left"></i>
+                            </button>
                         </div>
                     </div>
+                    <p id="inf-alcance-comision" role="status" style="margin:0 0 1rem;color:var(--gray);font-size:.9rem;">
+                        La comisión es un cálculo referencial con el porcentaje vigente; no confirma que se haya cobrado ni descontado. Los pedidos históricos no guardan el porcentaje aplicado cuando se crearon. Las mensualidades se registran por separado.
+                    </p>
+                    <p id="inf-alcance-filtro" role="status" style="margin:0 0 1rem;color:var(--gray);font-size:.9rem;">
+                        Al filtrar por tienda, ventas, comisión calculada, neto estimado y tabla por método se limitan a sus productos. El total del pedido, el domicilio y el gráfico de métodos corresponden a los pedidos completos que incluyen esa tienda.
+                    </p>
                     <div class="inf-kpi-grid">
                         <div class="inf-kpi ingreso"><i class="fas fa-arrow-down inf-kpi-icon"></i>
-                            <div class="inf-kpi-label"><i class="fas fa-check-circle" style="color:var(--success);"></i>
-                                Ingresos App</div>
+                            <div class="inf-kpi-label"><i class="fas fa-calculator" style="color:var(--success);"></i>
+                                Comisión calculada (referencial)</div>
                             <div class="inf-kpi-valor" id="inf-kpi-ingresos">$0</div>
-                            <div class="inf-kpi-sub">Domicilios + Comisiones</div>
+                            <div class="inf-kpi-sub">No confirma un cobro real</div>
                         </div>
                         <div class="inf-kpi egreso"><i class="fas fa-arrow-up inf-kpi-icon"></i>
                             <div class="inf-kpi-label"><i class="fas fa-exclamation-circle"
-                                    style="color:var(--danger);"></i> Egresos</div>
+                                    style="color:var(--danger);"></i> Pago estimado a tiendas</div>
                             <div class="inf-kpi-valor" id="inf-kpi-egresos">$0</div>
-                            <div class="inf-kpi-sub">A pagar a tiendas</div>
+                            <div class="inf-kpi-sub">Venta menos comisión calculada; no es una liquidación</div>
                         </div>
                         <div class="inf-kpi balance" id="inf-kpi-balance-card"><i
                                 class="fas fa-scale-balanced inf-kpi-icon"></i>
                             <div class="inf-kpi-label"><i class="fas fa-info-circle" style="color:var(--info);"></i>
-                                Balance</div>
+                                Ventas de productos</div>
                             <div class="inf-kpi-valor" id="inf-kpi-balance">$0</div>
-                            <div class="inf-kpi-sub" id="inf-kpi-balance-sub">Ganancia por comisiones</div>
+                            <div class="inf-kpi-sub" id="inf-kpi-balance-sub">No son ingresos propios de la app</div>
                         </div>
                         <div class="inf-kpi pedidos"><i class="fas fa-box inf-kpi-icon"></i>
                             <div class="inf-kpi-label"><i class="fas fa-truck" style="color:var(--secondary);"></i>
@@ -360,29 +412,29 @@
                         <div class="inf-flujo-titulo"><i class="fas fa-money-bill-transfer"></i> Flujo de Dinero</div>
                         <div class="inf-flujo-diagrama">
                             <div class="inf-flujo-box cliente">
-                                <div class="inf-flujo-box-label"><i class="fas fa-user"></i> CLIENTE PAGA</div>
+                                <div class="inf-flujo-box-label"><i class="fas fa-user"></i> TOTAL DE PEDIDOS</div>
                                 <div class="inf-flujo-box-valor" id="inf-flujo-cliente">$0</div>
-                                <div class="inf-flujo-box-sub">Productos + Domicilio</div>
+                                <div class="inf-flujo-box-sub">Pedidos completos entregados</div>
                             </div>
                             <div class="inf-flujo-flecha"><i class="fas fa-arrow-right"></i><span>llega a</span></div>
                             <div class="inf-flujo-box negocio">
-                                <div class="inf-flujo-box-label"><i class="fas fa-building"></i> TU NEGOCIO</div>
-                                <div class="inf-flujo-box-valor" style="font-size:1rem;">Recibe y distribuye</div>
+                                <div class="inf-flujo-box-label"><i class="fas fa-building"></i> RESUMEN DEL PEDIDO</div>
+                                <div class="inf-flujo-box-valor" style="font-size:1rem;">Importes calculados</div>
                             </div>
                             <div class="inf-flujo-flecha"><i class="fas fa-arrow-right"></i><span>divide</span></div>
                             <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
                                 <div class="inf-flujo-box retencion">
-                                    <div class="inf-flujo-box-label"><i class="fas fa-hand-holding-dollar"></i> RETIENES
+                                    <div class="inf-flujo-box-label"><i class="fas fa-calculator"></i> COMISIÓN CALCULADA
                                     </div>
                                     <div class="inf-flujo-box-valor" id="inf-flujo-retienes"
                                         style="color:var(--success);">$0</div>
-                                    <div class="inf-flujo-box-sub">Domicilios (ganancia)</div>
+                                    <div class="inf-flujo-box-sub">Referencial; no acredita cobro</div>
                                 </div>
                                 <div class="inf-flujo-box devolucion">
-                                    <div class="inf-flujo-box-label"><i class="fas fa-store"></i> DEVUELVES</div>
+                                    <div class="inf-flujo-box-label"><i class="fas fa-store"></i> NETO ESTIMADO TIENDAS</div>
                                     <div class="inf-flujo-box-valor" id="inf-flujo-devuelves"
                                         style="color:var(--danger);">$0</div>
-                                    <div class="inf-flujo-box-sub">Productos a tiendas</div>
+                                    <div class="inf-flujo-box-sub">No confirma un pago realizado</div>
                                 </div>
                             </div>
                         </div>
@@ -397,27 +449,27 @@
                     </div>
                     <div class="inf-charts-grid">
                         <div class="inf-chart-card">
-                            <h4><i class="fas fa-chart-bar"></i> Ingresos vs Egresos por Tienda</h4>
+                            <h4><i class="fas fa-chart-bar"></i> Comisión calculada vs neto estimado por tienda</h4>
                             <div class="inf-chart-wrap"><canvas id="chartBarras"></canvas></div>
                         </div>
                         <div class="inf-chart-card">
-                            <h4><i class="fas fa-chart-pie"></i> Distribución de Ventas</h4>
+                            <h4><i class="fas fa-chart-pie"></i> Distribución de venta de productos</h4>
                             <div class="inf-chart-wrap"><canvas id="chartDonutTiendas"></canvas></div>
                         </div>
                     </div>
                     <div class="inf-metodos-grid">
                         <div class="inf-chart-card">
-                            <h4><i class="fas fa-wallet"></i> Métodos de Pago</h4>
+                            <h4 id="inf-metodos-titulo"><i class="fas fa-wallet"></i> Métodos de pago de pedidos completos</h4>
                             <div class="inf-chart-wrap" style="height:250px;"><canvas id="chartDonutMetodos"></canvas>
                             </div>
                         </div>
                         <div class="inf-chart-card">
-                            <h4><i class="fas fa-receipt"></i> Resumen de Pagos por Método</h4>
+                            <h4><i class="fas fa-receipt"></i> Resumen por método de pedidos completos</h4>
                             <div class="inf-metodo-resumen" id="inf-metodos-resumen"></div>
                         </div>
                     </div>
                     <div class="inf-desglose">
-                        <h4><i class="fas fa-table"></i> Desglose por Tienda — Cuánto pagar y por qué método</h4>
+                        <h4><i class="fas fa-table"></i> Desglose de ventas y cálculo estimado por tienda</h4>
                         <div style="overflow-x:auto;">
                             <table class="inf-desglose-table" id="inf-tabla-desglose">
                                 <thead>
@@ -425,12 +477,12 @@
                                         <th>Tienda</th>
                                         <th>Pedidos</th>
                                         <th>Venta Total</th>
-                                        <th>Tu Comisión</th>
-                                        <th>A Pagar Tienda</th>
-                                        <th>Efectivo</th>
-                                        <th>Nequi</th>
-                                        <th>Daviplata</th>
-                                        <th>Transferencia</th>
+                                        <th>Comisión calculada</th>
+                                        <th>Neto estimado</th>
+                                        <th>Efectivo (productos)</th>
+                                        <th>Nequi (productos)</th>
+                                        <th>Daviplata (productos)</th>
+                                        <th>Transferencia (productos)</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
@@ -447,26 +499,47 @@
                     <p style="color:var(--gray);">Calculando pagos de domiciliarios...</p>
                 </div>
                 <div id="infodomi-contenido" style="display:none;">
-                    <div class="inf-filtros">
-                        <div class="inf-filtros-row">
-                            <div class="inf-filtros-grupo"><label>Desde</label><input type="date"
-                                    id="infodomi-fecha-desde"></div>
-                            <div class="inf-filtros-grupo"><label>Hasta</label><input type="date"
-                                    id="infodomi-fecha-hasta"></div>
-                            <div class="inf-filtros-grupo"><label>Domiciliario</label><select id="infodomi-select">
+                    <div class="historial-header historial-header--filtros">
+                        <h2 class="historial-titulo"><i class="fas fa-motorcycle"></i> Pagos Domis</h2>
+                        <div class="historial-controles historial-controles-compacto">
+                            <div class="filtro-grupo">
+                                <label for="infodomi-periodo">Período</label>
+                                <select id="infodomi-periodo" onchange="establecerPeriodoDomi(this.value)">
+                                    <option value="todos">Todo el historial</option>
+                                    <option value="hoy">Hoy</option>
+                                    <option value="ayer">Ayer</option>
+                                    <option value="semana">Esta semana</option>
+                                    <option value="mes">Este mes</option>
+                                    <option value="personalizado">Personalizado</option>
+                                </select>
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="infodomi-fecha-desde">Desde</label>
+                                <input type="date" id="infodomi-fecha-desde" onchange="marcarPeriodoDomiPersonalizado()">
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="infodomi-fecha-hasta">Hasta</label>
+                                <input type="date" id="infodomi-fecha-hasta" onchange="marcarPeriodoDomiPersonalizado()">
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="infodomi-select">Domiciliario</label>
+                                <select id="infodomi-select" onchange="aplicarFiltrosDomi()">
                                     <option value="">Todos</option>
-                                </select></div>
-                            <button class="inf-btn-filtrar" onclick="aplicarFiltrosDomi()"><i class="fas fa-filter"></i>
-                                Filtrar</button>
-                        </div>
-                        <div class="inf-presets">
-                            <button class="inf-preset-btn active"
-                                onclick="establecerPeriodoDomi('todos',this)">Todos</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodoDomi('hoy',this)">Hoy</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodoDomi('ayer',this)">Ayer</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodoDomi('semana',this)">Esta
-                                semana</button>
-                            <button class="inf-preset-btn" onclick="establecerPeriodoDomi('mes',this)">Este mes</button>
+                                </select>
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="infodomi-metodo">Método de pago</label>
+                                <select id="infodomi-metodo" onchange="aplicarFiltrosDomi()">
+                                    <option value="">Todos</option>
+                                </select>
+                            </div>
+                            <div class="filtro-grupo">
+                                <label for="infodomi-busqueda">Buscar</label>
+                                <input type="search" id="infodomi-busqueda" placeholder="Pedido, cliente o domiciliario"
+                                    oninput="aplicarFiltrosDomi()">
+                            </div>
+                            <button class="btn-limpiar-filtros" type="button" onclick="restablecerFiltrosDomi()"
+                                aria-label="Limpiar filtros de pagos" title="Limpiar filtros"><i class="fas fa-rotate-left"></i></button>
                         </div>
                     </div>
                     <div class="inf-kpi-grid">
@@ -478,15 +551,15 @@
                         </div>
                         <div class="inf-kpi ingreso"><i class="fas fa-hand-holding-dollar inf-kpi-icon"></i>
                             <div class="inf-kpi-label"><i class="fas fa-building" style="color:var(--info);"></i>
-                                Retiene App</div>
+                                Retención prevista App</div>
                             <div class="inf-kpi-valor" id="infodomi-kpi-comision">$0</div>
-                            <div class="inf-kpi-sub">Tu comisión sobre los envíos</div>
+                            <div class="inf-kpi-sub">Meta de $1.000 por entrega</div>
                         </div>
                         <div class="inf-kpi egreso"><i class="fas fa-wallet inf-kpi-icon"></i>
                             <div class="inf-kpi-label"><i class="fas fa-user" style="color:var(--accent);"></i> Pagar
                                 Domiciliarios</div>
                             <div class="inf-kpi-valor" id="infodomi-kpi-pagar">$0</div>
-                            <div class="inf-kpi-sub">Lo que ganas tú por el envío</div>
+                            <div class="inf-kpi-sub">Envío menos retención prevista; propinas aparte</div>
                         </div>
                         <div class="inf-kpi pedidos"><i class="fas fa-box inf-kpi-icon"></i>
                             <div class="inf-kpi-label"><i class="fas fa-check" style="color:var(--secondary);"></i>
@@ -516,7 +589,7 @@
                                         APP</div>
                                     <div class="inf-flujo-box-valor" id="infodomi-flujo-retiene"
                                         style="color:var(--success);">$0</div>
-                                    <div class="inf-flujo-box-sub">Comisión por uso de app</div>
+                                    <div class="inf-flujo-box-sub">Meta: $1.000 por entrega</div>
                                 </div>
                                 <div class="inf-flujo-box devolucion">
                                     <div class="inf-flujo-box-label"><i class="fas fa-motorcycle"></i> PAGAS AL DOMI
@@ -527,6 +600,9 @@
                                 </div>
                             </div>
                         </div>
+                        <p id="infodomi-retencion-nota" role="status" style="margin:0 0 1rem;color:var(--gray);font-size:.9rem;">
+                            Simulación de retención objetivo; no aplica el porcentaje actualmente configurado ni modifica pagos reales.
+                        </p>
                     </div>
                     <div class="inf-destacada" id="infodomi-destacada"
                         style="display:none; background:linear-gradient(135deg, var(--accent), #c77c1a);">
@@ -539,7 +615,7 @@
                     </div>
                     <div class="inf-charts-grid">
                         <div class="inf-chart-card">
-                            <h4><i class="fas fa-chart-bar"></i> Ingresos App vs Pago a Domiciliarios</h4>
+                            <h4><i class="fas fa-chart-bar"></i> Retención prevista App vs pago estimado a domiciliarios</h4>
                             <div class="inf-chart-wrap"><canvas id="chartDomiBarras"></canvas></div>
                         </div>
                         <div class="inf-chart-card">
@@ -556,13 +632,167 @@
                                         <th>Domiciliario</th>
                                         <th>Domicilios</th>
                                         <th>Total Envíos</th>
-                                        <th>Retiene App</th>
-                                        <th>Pagar Domiciliario</th>
+                                        <th>Retención prevista</th>
+                                        <th>% equivalente</th>
+                                        <th>Pago estimado</th>
                                         <th>Propinas</th>
                                     </tr>
                                 </thead>
                                 <tbody></tbody>
                             </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ══════════ MENSUALIDADES DE TIENDAS ══════════ -->
+            <div class="admin-section" id="sec-mensualidades">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-check"></i> Mensualidades de tiendas</h2>
+                    <button class="btn btn-secondary btn-sm" type="button" onclick="cargarMensualidades()">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                </div>
+                <p class="mensualidad-nota">
+                    Registro independiente de las ventas, comisiones y domicilios. Cada período conserva el monto pactado,
+                    vencimiento y los pagos o abonos realizados.
+                </p>
+                <div id="mensualidades-status" class="mensualidad-status" role="status" aria-live="polite"></div>
+                <div class="mensualidad-kpis" aria-live="polite">
+                    <article class="mensualidad-kpi">
+                        <span>Total pactado</span>
+                        <strong id="mensualidad-kpi-pactado">$0</strong>
+                    </article>
+                    <article class="mensualidad-kpi">
+                        <span>Recibido</span>
+                        <strong id="mensualidad-kpi-pagado">$0</strong>
+                    </article>
+                    <article class="mensualidad-kpi">
+                        <span>Saldo pendiente</span>
+                        <strong id="mensualidad-kpi-saldo">$0</strong>
+                    </article>
+                    <article class="mensualidad-kpi mensualidad-kpi--alerta">
+                        <span>Vencido pendiente</span>
+                        <strong id="mensualidad-kpi-vencido">$0</strong>
+                    </article>
+                </div>
+                <div class="admin-card mensualidad-form-card">
+                    <h3><i class="fas fa-file-circle-plus"></i> Crear mensualidad</h3>
+                    <form id="form-mensualidad" class="mensualidad-form">
+                        <label class="form-group">
+                            <span>Tienda</span>
+                            <select id="mensualidad-tienda" name="tiendaId" required>
+                                <option value="">Cargando tiendas...</option>
+                            </select>
+                        </label>
+                        <label class="form-group">
+                            <span>Período desde</span>
+                            <input type="date" id="mensualidad-desde" name="periodoDesde" required>
+                        </label>
+                        <label class="form-group">
+                            <span>Período hasta</span>
+                            <input type="date" id="mensualidad-hasta" name="periodoHasta" required>
+                        </label>
+                        <label class="form-group">
+                            <span>Monto pactado (COP)</span>
+                            <input type="number" id="mensualidad-monto" name="monto" min="1" step="1" placeholder="25000" required>
+                        </label>
+                        <label class="form-group">
+                            <span>Fecha de vencimiento</span>
+                            <input type="date" id="mensualidad-vencimiento" name="fechaVencimiento" required>
+                        </label>
+                        <button class="btn btn-primary mensualidad-form-submit" type="submit">
+                            <i class="fas fa-save"></i> Guardar mensualidad
+                        </button>
+                    </form>
+                </div>
+                <div class="admin-card mensualidad-registros-card">
+                    <div class="mensualidad-registros-header">
+                        <h3><i class="fas fa-list"></i> Registro de mensualidades</h3>
+                        <div class="mensualidad-filtros">
+                            <label>
+                                <span>Tienda</span>
+                                <select id="mensualidad-filtro-tienda">
+                                    <option value="">Todas</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Estado</span>
+                                <select id="mensualidad-filtro-estado">
+                                    <option value="">Todos</option>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="parcial">Abono parcial</option>
+                                    <option value="vencida">Vencida</option>
+                                    <option value="pagada">Pagada</option>
+                                </select>
+                            </label>
+                            <label>
+                                <span>Período desde</span>
+                                <input type="date" id="mensualidad-filtro-desde">
+                            </label>
+                            <label>
+                                <span>Período hasta</span>
+                                <input type="date" id="mensualidad-filtro-hasta">
+                            </label>
+                            <button class="btn btn-secondary btn-sm" type="button" onclick="aplicarFiltrosMensualidad()">
+                                <i class="fas fa-filter"></i> Filtrar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mensualidad-table-wrap">
+                        <table class="mensualidad-table">
+                            <thead>
+                                <tr>
+                                    <th>Tienda</th>
+                                    <th>Período</th>
+                                    <th>Pactado</th>
+                                    <th>Pagado</th>
+                                    <th>Saldo</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Pagos registrados</th>
+                                    <th>Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mensualidades-tabla">
+                                <tr><td colspan="9" class="mensualidad-empty">Abre esta sección para cargar los registros.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div id="modal-pago-mensualidad" class="modal" aria-hidden="true">
+                    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-pago-mensualidad-titulo">
+                        <div class="modal-header">
+                            <h3 id="modal-pago-mensualidad-titulo"><i class="fas fa-hand-holding-dollar"></i> Registrar pago o abono</h3>
+                            <button class="close-modal" type="button" data-cerrar-pago-mensualidad aria-label="Cerrar">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <p id="mensualidad-pago-resumen" class="mensualidad-modal-resumen"></p>
+                            <div id="mensualidad-pago-status" class="mensualidad-status" role="status" aria-live="polite"></div>
+                            <form id="form-pago-mensualidad" class="mensualidad-modal-form">
+                                <label>
+                                    Monto recibido (COP)
+                                    <input type="number" name="monto" min="1" step="1" required>
+                                </label>
+                                <label>
+                                    Medio de pago
+                                    <select name="medioPago" required>
+                                        <option value="">Selecciona el medio</option>
+                                        <option value="Efectivo">Efectivo</option>
+                                        <option value="Nequi">Nequi</option>
+                                        <option value="Daviplata">Daviplata</option>
+                                        <option value="Transferencia">Transferencia</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Referencia (opcional)
+                                    <input type="text" name="referencia" maxlength="120">
+                                </label>
+                                <div class="mensualidad-modal-actions">
+                                    <button class="btn btn-secondary" type="button" data-cerrar-pago-mensualidad>Cancelar</button>
+                                    <button class="btn btn-primary" type="submit"><i class="fas fa-check"></i> Guardar abono</button>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -723,9 +953,8 @@
                         type="text" id="tiendaDireccion" required placeholder="Ej: Calle 123 #45-67"></div>
                 <div class="form-group">
                     <label><i class="fas fa-clock"></i> Horario Semanal</label>
-                    <small style="display:block; margin-bottom:10px; color:var(--gray); font-size:.8rem;">Formato 24h
-                        (Ej: 08:00-22:00). Escribe "Cerrado" si no abre.</small>
-                    <div style="display:grid; grid-template-columns: auto 1fr; gap:8px; align-items:center;">
+                    <small class="horario-semanal-ayuda">Activa los días que abre y selecciona las horas de apertura y cierre.</small>
+                    <div id="editor-horarios-tienda" class="horario-semanal-editor-source">
                         <label style="margin:0; font-weight:600; color:var(--dark); font-size:.85rem;">Lunes:</label>
                         <input type="text" id="horario-mon" value="08:00-22:00"
                             style="padding:.6rem; border:1px solid #ccc; border-radius:8px;">
@@ -1190,20 +1419,28 @@
     <!-- <script src="assets/js/admin.js"></script>// -->
 
     <script src="assets/js/fecha-pedido.js"></script>
+    <script src="assets/js/components/estados-pedido.js"></script>
+    <script src="assets/js/tarjetas/tarjeta-base.js?v=2.0.0"></script>
+    <script src="assets/js/tarjetas/tarjeta-admin.js?v=1.11.0"></script>
+    <script src="assets/js/components/filtros-pedidos.js"></script>
     <script src="assets/js/admin/core.js"></script>
     <script src="assets/js/categorias-horarios.js"></script>
     <script src="assets/js/admin/categorias-horarios.js"></script>
     <script src="assets/js/admin/audio-notificaciones.js"></script>
+    <script src="/app-tiendas/assets/js/horarios-tienda.js?v=1.0.0"></script>
     <script src="assets/js/admin/tiendas.js"></script>
     <script src="assets/js/admin/productos.js"></script>
     <script src="assets/js/admin/complementos.js"></script>
     <script src="assets/js/admin/pedidos.js"></script>
+    <script src="assets/js/admin/solicitudes.js?v=1.2.0"></script>
     <script src="assets/js/admin/domiciliarios.js"></script>
     <script src="assets/js/admin/historial.js"></script>    
     <script src="assets/js/admin/usuarios-tienda.js"></script>
 
-    <script src="assets/js/informe-financiero.js"></script>
-    <script src="assets/js/info-domi.js"></script>
+    <script src="assets/js/admin/informes/chartjs-status.js"></script>
+    <script src="assets/js/admin/informes/informe-tiendas.js"></script>
+    <script src="assets/js/admin/informes/informe-domiciliarios.js?v=3.8.0"></script>
+    <script src="assets/js/admin/mensualidades.js"></script>
     <!-- ★ NUEVO JS DE ANUNCIOS ★ -->
     <script src="assets/js/admin-anuncios.js"></script>
     <!-- ★★★ AGREGAR ESTA LÍNEA AQUÍ (Importante: type="module") ★★★ -->
@@ -1224,11 +1461,17 @@
             if (btn) btn.classList.add('active');
             if (sec) sec.classList.add('active');
 
+            if (nombre === 'solicitudes' && typeof cargarSolicitudesAdmin === 'function') {
+                cargarSolicitudesAdmin();
+            }
             if (nombre === 'informes' && typeof cargarInformes === 'function' && !informeCargado) {
                 cargarInformes();
             }
             if (nombre === 'infodomi' && typeof cargarInfoDomiciliarios === 'function' && !infodomiCargado) {
                 cargarInfoDomiciliarios();
+            }
+            if (nombre === 'mensualidades' && typeof cargarMensualidades === 'function') {
+                cargarMensualidades();
             }
             if (nombre === 'horarios-categorias' && typeof AdminCategorySchedule !== 'undefined') {
                 AdminCategorySchedule.cargar();

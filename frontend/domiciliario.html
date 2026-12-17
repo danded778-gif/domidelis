@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/panel.css">
+    <link rel="stylesheet" href="assets/css/historial-compartido.css">
     <link rel="stylesheet" href="assets/css/presencia.css">
     <link rel="stylesheet" href="assets/css/domiciliario.css">
 
@@ -79,6 +80,23 @@
 
             <div id="seccion-activos" class="tab-content active">
                 <h2 class="section-title"><i class="fas fa-motorcycle"></i> Pedidos por Entregar</h2>
+                <!-- ★ v3.0 SOLICITUDES DISPONIBLES: creadas por las tiendas -->
+                <div id="solicitudes-disponibles" class="solicitudes-disponibles" hidden></div>
+                <div class="filtros-pedidos" aria-label="Filtrar pedidos activos">
+                    <div class="filtro-pedido-campo filtro-pedido-busqueda">
+                        <label for="activos-busqueda">Buscar pedido, cliente o producto</label>
+                        <input id="activos-busqueda" type="search" placeholder="Número, cliente o producto" oninput="renderizarPedidosActivos()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="activos-desde">Desde</label>
+                        <input id="activos-desde" type="date" onchange="renderizarPedidosActivos()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="activos-hasta">Hasta</label>
+                        <input id="activos-hasta" type="date" onchange="renderizarPedidosActivos()">
+                    </div>
+                    <button class="btn-limpiar-filtros" type="button" onclick="restablecerFiltrosActivos()">Mes actual</button>
+                </div>
                 <div id="pedidos-activos" class="pedidos-grid">
                     <div class="panel-card empty-state" style="text-align: center; padding: 3rem;">
                         <div class="spinner" style="margin: 0 auto 1rem;"></div>
@@ -94,21 +112,46 @@
                         <div class="stat-box">
                             <i class="fas fa-check-circle"></i>
                             <span id="total-entregados">0</span>
-                            <small>Total entregados</small>
+                            <small>Domicilios hoy</small>
                         </div>
                         <div class="stat-box">
                             <i class="fas fa-money-bill-wave"></i>
                             <span id="total-ganado">$0</span>
-                            <small>Ganancias estimadas</small>
+                            <small>Valor domicilios hoy</small>
+                        </div>
+                        <div class="stat-box stat-box-descuento">
+                            <i class="fas fa-hand-holding-dollar"></i>
+                            <span id="descuento-domidelis-hoy">$0</span>
+                            <small>Descuento Domidelis hoy</small>
                         </div>
                     </div>
+                    <p class="nota-descuento-domi">
+                        <i class="fas fa-info-circle"></i> Descuento Domidelis: <strong>$1.000 por cada
+                        domicilio entregado</strong> (si el env&iacute;o vale menos, se descuenta solo el
+                        valor del env&iacute;o).
+                    </p>
                 </div>
 
+                <div class="filtros-pedidos" aria-label="Buscar y filtrar historial">
+                    <div class="filtro-pedido-campo filtro-pedido-busqueda">
+                        <label for="historial-busqueda">Buscar pedido, cliente o producto</label>
+                        <input id="historial-busqueda" type="search" placeholder="Número, cliente o producto" oninput="renderizarHistorial()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="historial-desde">Desde</label>
+                        <input id="historial-desde" type="date" onchange="filtrarHistorial('personalizado')">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="historial-hasta">Hasta</label>
+                        <input id="historial-hasta" type="date" onchange="filtrarHistorial('personalizado')">
+                    </div>
+                    <button class="btn-limpiar-filtros" type="button" onclick="filtrarHistorial('todos')">Todo el historial</button>
+                </div>
                 <div class="filtros-historial">
-                    <button class="filtro-btn active" onclick="filtrarHistorial('todos')">Todos</button>
                     <button class="filtro-btn" onclick="filtrarHistorial('hoy')">Hoy</button>
                     <button class="filtro-btn" onclick="filtrarHistorial('ayer')">Ayer</button>
                     <button class="filtro-btn" onclick="filtrarHistorial('semana')">Esta semana</button>
+                    <button class="filtro-btn" onclick="filtrarHistorial('mes')">Mes actual</button>
                 </div>
 
                 <div id="pedidos-historial" class="pedidos-grid">
@@ -235,9 +278,12 @@
     <script src="assets/js/auth-guard.js"></script>
     <!-- ★ NUEVO: componente de estados (badge con icono) -->
 <script src="assets/js/fecha-pedido.js"></script>
+<script src="assets/js/components/filtros-pedidos.js"></script>
 <script src="assets/js/components/estados-pedido.js"></script>
-    <script src="assets/js/pedido-card.js"></script>
-    <script src="assets/js/domiciliario.js"></script>
+    <script src="assets/js/tarjetas/tarjeta-base.js?v=2.0.0"></script>
+    <script src="assets/js/tarjetas/tarjeta-domiciliario.js?v=2.1.0"></script>
+    <script src="assets/js/domiciliario.js?v=3.8.0"></script>
+    <script src="assets/js/domiciliario-solicitudes.js?v=1.1.0"></script>
 
     <script>
         // Service Worker (Ruta relativa para evitar error 404 en producción)

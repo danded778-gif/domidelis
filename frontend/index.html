@@ -45,6 +45,7 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/menu-cliente.css">
     <link rel="stylesheet" href="assets/css/home.css">
     <link rel="stylesheet" href="assets/css/cart.css">
     <link rel="stylesheet" href="assets/css/modal-personalizacion.css">
@@ -328,9 +329,9 @@
             <nav class="main-nav">
                 <!-- ★ v4.9.2 — onclick inline ELIMINADO (código muerto: client.js
                      controla el menú y avisa a DomiBack) -->
-                <div class="mobile-menu" id="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
+                <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menú principal" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
 
                 <a href="index.html" class="logo">
                     <i class="fas fa-utensils"></i> DOMI<span>DELIS</span>
@@ -348,30 +349,9 @@
                 <ul class="nav-links" id="nav-links">
 
                     <li>
-                        <a href="#" id="btn-como-pedir">
-                            <i class="fas fa-circle-info"></i> Cómo pedir
+                        <a href="#" id="btn-como-pedir" aria-haspopup="dialog" aria-controls="menu-principal" aria-expanded="false">
+                            <i class="fas fa-circle-info" aria-hidden="true"></i> Ayuda y pedidos
                         </a>
-                    </li>
-
-                    <!-- Redes sociales del menú -->
-                    <li class="menu-social-item">
-                        <div class="social-links menu-social-links">
-
-                            <a href="https://www.instagram.com/domidelis2026"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               aria-label="Instagram DOMIDELIS">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-
-                            <a href="https://www.facebook.com/profile.php?id=61567224268766"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               aria-label="Facebook DOMIDELIS">
-                                <i class="fab fa-facebook"></i>
-                            </a>
-
-                        </div>
                     </li>
 
                 </ul>
@@ -503,21 +483,11 @@
         </div>
     </div>
 
-    <!-- ★ MODAL: CÓMO PEDIR — VIDEO DE YOUTUBE ★
-         El contenido del video lo carga assets/js/cliente/video/video-como-pedir.js -->
-    <div class="modal" id="modal-como-pedir">
-        <div class="modal-content" style="max-width: 420px;">
-            <div class="modal-header">
-                <h3><i class="fas fa-utensils"></i> ¿Cómo pedir?</h3>
-                <button class="close-modal" id="close-como-pedir"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="modal-body" style="padding: 1rem 0;">
-                <!-- ★ El video de YouTube se inyecta AQUÍ por
-                     assets/js/cliente/video/video-como-pedir.js ★ -->
-                <div id="contenedor-video-como-pedir"></div>
-            </div>
-        </div>
-    </div>
+    <!-- Menú off-canvas de DOMI DELIS: TODO su marcado vive en
+         cliente/menu/menu-principal.html y cliente/menu/menu-cliente.js
+         lo inyecta aquí (index.html sin el menú dentro). El video
+         «¿Cómo pedir?» vive aparte en cliente/video/video-como-pedir.js. -->
+    <div id="montaje-menu-principal"></div>
 
 
     <footer>
@@ -583,8 +553,9 @@
     <script src="assets/js/domidelis-guia-carrito.js"></script>
     <script src="assets/js/domidelis-recorrido-guia-ia.js"></script>
     <script src="assets/js/cliente/domi-back.js"></script>
-    <!-- ★ VIDEO "CÓMO PEDIR" (YouTube) ★ -->
-    <script src="assets/js/cliente/video/video-como-pedir.js"></script>
+    <script src="cliente/menu/imagen-temporada.js"></script>
+    <script src="cliente/video/video-como-pedir.js"></script>
+    <script src="cliente/menu/menu-cliente.js"></script>
     <script src="assets/js/cliente/catalogo-fresco.js"></script> <!-- ★ v4.10 -->
     <script src="assets/js/tienda-oculto.js"></script>
     <script src="assets/js/cart-empty-cta.js"></script>
@@ -804,6 +775,8 @@
     <script src="assets/js/domi-ia/visor-imagenes.js"></script>
     <script src="assets/js/navidad.js"></script>
     <script>NavidadTheme.init();</script>
+
+    <script src="mantenimiento-modal.js"></script>
 </body>
 
 </html>
