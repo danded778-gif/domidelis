@@ -5,12 +5,16 @@
 
 let pedidosActivosCache = [];
 let pedidosHistorialCache = [];
-let filtroHistorialActual = 'todos';
 let HISTORIAL_KEY = 'domiciliario_historial';
 let miDomiciliarioId = null;
 
 // ★ VARIABLE GLOBAL PARA EL SONIDO REAL ★
 let audioAlerta = null;
+
+// ★ v3.8: Descuento fijo de Domidelis por domicilio entregado.
+//   Con tope: si el valor del envío es menor a $1.000, se descuenta solo el valor del envío
+//   (misma regla que aplica el backend al generar las liquidaciones y el informe "Pagos Domis").
+const DESCUENTO_DOMIDELIS_POR_DOMICILIO = 1000;
 
 // ─── NUEVA FUNCIÓN: FETCH SEGURO CON JWT ───
 async function fetchConToken(url, opciones = {}) {
@@ -74,6 +78,7 @@ async function cargarDomiciliarioData() {
     if (elConfigNombre) elConfigNombre.value = nombreUsuario;
 
     HISTORIAL_KEY = `domiciliario_historial_${miDomiciliarioId}`;
+    restablecerFiltrosActivos();
 
     // PRECARGAR EL SONIDO
     if (!audioAlerta) {
@@ -83,6 +88,7 @@ async function cargarDomiciliarioData() {
 
     cargarHistorialLocal();
     await cargarPedidosDomiciliario(sesion.id);
+    if (typeof cargarSolicitudesDomiciliario === 'function') cargarSolicitudesDomiciliario();
 
     const socket = conectarSocket('domiciliario', sesion.id);
 
@@ -135,6 +141,39 @@ async function cargarDomiciliarioData() {
     socket.on('estadoActualizado', () => {
         cargarPedidosDomiciliario(miDomiciliarioId);
     });
+
+    // ★ v3.0 SOLICITUDES DE DOMICILIARIO (creadas por las tiendas)
+    socket.on('nuevaSolicitudDomiciliario', (data) => {
+        console.log('📣 [DOMI] nuevaSolicitudDomiciliario:', data);
+        if (typeof notificarNuevaSolicitudDomi === 'function') notificarNuevaSolicitudDomi(data, false);
+    });
+
+    socket.on('solicitudReenviada', (data) => {
+        console.log('🔁 [DOMI] solicitudReenviada:', data);
+        if (typeof notificarNuevaSolicitudDomi === 'function') notificarNuevaSolicitudDomi(data, true);
+    });
+
+    socket.on('solicitudAsignada', (data) => {
+        console.log('📢 [DOMI] solicitudAsignada:', data);
+        if (typeof refrescarTrasAsignacionSolicitud === 'function') refrescarTrasAsignacionSolicitud(data);
+    });
+
+    socket.on('solicitudCancelada', () => {
+        if (typeof cargarSolicitudesDomiciliario === 'function') cargarSolicitudesDomiciliario();
+    });
+
+    window.addEventListener('socket:reconectado', (event) => {
+        const identificacion = event.detail && event.detail.identificacion;
+        if (!identificacion ||
+            identificacion.rol !== 'domiciliario' ||
+            String(identificacion.id) !== String(miDomiciliarioId)) {
+            return;
+        }
+
+        console.log('🔄 [DOMI] Socket reconectado — refrescando pedidos');
+        cargarPedidosDomiciliario(miDomiciliarioId);
+        if (typeof cargarSolicitudesDomiciliario === 'function') cargarSolicitudesDomiciliario();
+    });
 }
 
 // ============================================
@@ -142,7 +181,8 @@ async function cargarDomiciliarioData() {
 // ============================================
 function notificarNuevoPedidoAsignado(data) {
     const pedidoId = data.pedidoId || (data.pedido ? data.pedido.id : '?');
-    const mensaje = data.mensaje || `Pedido #${pedidoId} asignado`;
+    const numeroPedido = data.numeroPedido || (data.pedido && data.pedido.numeroPedido) || pedidoId;
+    const mensaje = data.mensaje || `Pedido #${numeroPedido} asignado`;
 
     reproducirSonidoAlerta();
     
@@ -164,7 +204,7 @@ function notificarNuevoPedidoAsignado(data) {
         // ★★★ ELIMINADA la línea 'vibrate' PARA EVITAR EL ERROR EN CONSOLA ★★★
         // (No se puede usar vibrate junto con silent: true en el estándar de notificaciones web)
         
-        data: { url: '/domiciliario.html', pedidoId }
+        data: { url: '/domiciliario.html', pedidoId, numeroPedido }
     });
 
     cargarPedidosDomiciliario(miDomiciliarioId);
@@ -241,20 +281,25 @@ function renderizarPedidosActivos() {
         c.innerHTML = `<div class="empty-state"><i class="fas fa-motorcycle"></i><h3>Sin pedidos activos</h3><p>Aparecerán aquí automáticamente</p><button onclick="cargarDomiciliarioData()" class="btn btn-secondary"><i class="fas fa-sync-alt"></i> Actualizar</button></div>`;
         return;
     }
-    const aceptados = pedidosActivosCache.filter(p => p.estado === 'aceptado');
-    const listo = pedidosActivosCache.filter(p => p.estado === 'listo');
-    const pendientes = pedidosActivosCache.filter(p => p.estado === 'pendiente');
-    const enCamino = pedidosActivosCache.filter(p => p.estado === 'en camino');
+    const pedidosFiltrados = FiltrosPedidos.filtrar(pedidosActivosCache, leerFiltrosDomiciliario('activos', true));
+    if (pedidosFiltrados.length === 0) {
+        c.innerHTML = `<div class="empty-state"><i class="fas fa-calendar-xmark"></i><h3>Sin pedidos en este período</h3><p>Ajusta las fechas o limpia la búsqueda para revisar otros pedidos.</p></div>`;
+        return;
+    }
+    const aceptados = pedidosFiltrados.filter(p => p.estado === 'aceptado');
+    const listo = pedidosFiltrados.filter(p => p.estado === 'listo');
+    const pendientes = pedidosFiltrados.filter(p => p.estado === 'pendiente');
+    const enCamino = pedidosFiltrados.filter(p => p.estado === 'en camino');
     let html = '';
+    if (listo.length) { html += `<h3 class="estado-seccion"><i class="fas fa-check-double"></i> Listos (${listo.length})</h3><div class="pedidos-grid">${renderCards(listo)}</div>`; }
     if (pendientes.length) { html += `<h3 class="estado-seccion"><i class="fas fa-clock"></i> Pendientes (${pendientes.length})</h3><div class="pedidos-grid">${renderCards(pendientes)}</div>`; }
     if (aceptados.length) { html += `<h3 class="estado-seccion"><i class="fas fa-check-circle"></i> Aceptados (${aceptados.length})</h3><div class="pedidos-grid">${renderCards(aceptados)}</div>`; }
-    if (listo.length) { html += `<h3 class="estado-seccion"><i class="fas fa-check-double"></i> Listos (${listo.length})</h3><div class="pedidos-grid">${renderCards(listo)}</div>`; }
     if (enCamino.length) { html += `<h3 class="estado-seccion"><i class="fas fa-shipping-fast"></i> En Camino (${enCamino.length})</h3><div class="pedidos-grid">${renderCards(enCamino)}</div>`; }
     c.innerHTML = html;
 }
 
 function renderCards(pedidos) {
-    return pedidos.map(p => crearTarjetaPedido(p, { modo: 'domiciliario' })).join('');
+    return pedidos.map(p => crearTarjetaPedidoDomiciliario(p)).join('');
 }
 
 // ============================================
@@ -263,66 +308,90 @@ function renderCards(pedidos) {
 function renderizarHistorial() {
     const c = document.getElementById('pedidos-historial');
     if (!c) return;
-    let filtrados = [...pedidosHistorialCache];
+    let filtrados = FiltrosPedidos.filtrar(pedidosHistorialCache, {
+        ...leerFiltrosDomiciliario('historial'),
+        fecha: pedido => pedido.fechaEntregaLocal || pedido.fecha
+    });
+    filtrados.sort((a, b) =>
+        FiltrosPedidos.obtenerFechaBogota(b.fechaEntregaLocal || b.fecha)
+            .localeCompare(FiltrosPedidos.obtenerFechaBogota(a.fechaEntregaLocal || a.fecha))
+    );
 
-    filtrados.sort((a, b) => new Date(b.fechaEntregaLocal || b.fecha) - new Date(a.fechaEntregaLocal || a.fecha));
-
-    const ahora = new Date();
-
-    if (filtroHistorialActual === 'hoy') {
-        filtrados = filtrados.filter(p => new Date(p.fechaEntregaLocal || p.fecha).toDateString() === ahora.toDateString());
-    } else if (filtroHistorialActual === 'ayer') {
-        const ayer = new Date(ahora);
-        ayer.setDate(ahora.getDate() - 1);
-        filtrados = filtrados.filter(p => new Date(p.fechaEntregaLocal || p.fecha).toDateString() === ayer.toDateString());
-    } else if (filtroHistorialActual === 'semana') {
-        const ini = new Date(ahora);
-        ini.setDate(ahora.getDate() - ahora.getDay());
-        ini.setHours(0, 0, 0, 0);
-        filtrados = filtrados.filter(p => new Date(p.fechaEntregaLocal || p.fecha) >= ini);
-    }
-
-    actualizarEstadisticas(filtrados);
+    actualizarEstadisticas();
 
     if (!filtrados.length) {
         c.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><h3>Sin pedidos en este período</h3></div>`;
         return;
     }
-    c.innerHTML = filtrados.map(p => crearTarjetaPedido(p, { modo: 'historial' })).join('');
+    c.innerHTML = filtrados.map(p => crearTarjetaPedidoHistorial(p)).join('');
 }
 
-function actualizarEstadisticas(pedidos) {
-    const el1 = document.getElementById('total-entregados');
-    const el2 = document.getElementById('total-ganado');
-    if (el1) el1.textContent = pedidos.length;
-    if (el2) el2.textContent = formatearPrecio(pedidos.reduce((s, p) => s + parseFloat(p.total || 0), 0));
+// ★ v3.8: Valor del domicilio (envío) de un pedido = total − subtotal de productos.
+//   Misma fórmula que usan el backend (liquidaciones) y el informe "Pagos Domis" del admin.
+function calcularEnvioPedido(p) {
+    let productos = [];
+    try { productos = JSON.parse(p.productosJson || '[]'); } catch (e) { productos = []; }
+    const subtotalProductos = productos.reduce((s, pr) => s + (parseFloat(pr && pr.subtotal) || 0), 0);
+    return Math.max(0, (parseFloat(p.total) || 0) - subtotalProductos);
+}
+
+// ★ v3.8: Estadísticas FIJAS del DÍA (fecha Bogotá) — NO dependen de los filtros del historial.
+//   Caja 1: domicilios entregados hoy · Caja 2: valor de esos domicilios (envíos) ·
+//   Caja 3: descuento Domidelis de hoy (N × $1.000, con tope al valor del envío).
+function actualizarEstadisticas() {
+    const hoy = FiltrosPedidos.obtenerFechaBogota(new Date());
+    const entregadosHoy = pedidosHistorialCache.filter(p =>
+        FiltrosPedidos.obtenerFechaBogota(p.fechaEntregaLocal || p.fecha) === hoy
+    );
+
+    let valorDomiciliosHoy = 0;
+    let descuentoDomidelisHoy = 0;
+    entregadosHoy.forEach(p => {
+        const envio = calcularEnvioPedido(p);
+        valorDomiciliosHoy += envio;
+        descuentoDomidelisHoy += Math.min(envio, DESCUENTO_DOMIDELIS_POR_DOMICILIO);
+    });
+
+    const elEntregados = document.getElementById('total-entregados');
+    const elValor = document.getElementById('total-ganado');
+    const elDescuento = document.getElementById('descuento-domidelis-hoy');
+    if (elEntregados) elEntregados.textContent = entregadosHoy.length;
+    if (elValor) elValor.textContent = formatearPrecio(valorDomiciliosHoy);
+    if (elDescuento) elDescuento.textContent = formatearPrecio(descuentoDomidelisHoy);
 }
 
 // ============================================
 // ACCIONES
 // ============================================
-async function cambiarEstadoPedido(pedidoId, nuevoEstado) {
+async function cambiarEstadoPedido(pedidoId, nuevoEstado, numeroPedido) {
+    const numeroVisible = numeroPedido || pedidoId;
     let btn = null, orig = '';
     try {
         btn = event.target.closest('button'); orig = btn.innerHTML;
         btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
         const r = await fetchConToken(`${API_URL}?action=actualizarEstado&pedidoId=${pedidoId}&estado=${encodeURIComponent(nuevoEstado)}`);
         const d = await r.json();
-        if (d.success) { mostrarToast('Actualizado', `Pedido → ${nuevoEstado}`, 'success'); await cargarPedidosDomiciliario(miDomiciliarioId); }
+        if (d.success) { mostrarToast('Actualizado', `Pedido #${numeroVisible} → ${nuevoEstado}`, 'success'); await cargarPedidosDomiciliario(miDomiciliarioId); }
         else { mostrarToast('Error', 'No se pudo actualizar', 'error'); btn.disabled = false; btn.innerHTML = orig; }
     } catch (e) { if (btn) { btn.disabled = false; btn.innerHTML = orig; } mostrarToast('Error', 'Conexión fallida', 'error'); }
 }
 
-function marcarEntregado(id) { if (confirm('¿Confirmas entrega?')) cambiarEstadoPedido(id, 'entregado'); }
+function marcarEntregado(id, numeroPedido) {
+    const numeroVisible = numeroPedido || id;
+    if (confirm(`¿Confirmas la entrega del pedido #${numeroVisible}?`)) {
+        cambiarEstadoPedido(id, 'entregado', numeroVisible);
+    }
+}
 function verMapa(dir) { window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dir)}`, '_blank'); }
 
-function verDetallePedidoDomiciliario(id) {
+function verDetallePedidoDomiciliario(id, numeroPedido) {
     const p = pedidosActivosCache.find(x => x.id === id);
     if (!p) return;
+    const numeroVisible = numeroPedido || p.numeroPedido || p.id;
     let productos = []; try { productos = JSON.parse(p.productosJson); } catch (e) { }
     const m = document.createElement('div');
     m.className = 'modal active modal-domiciliario';
-    m.innerHTML = `<div class="modal-content" style="max-width:500px"><div class="modal-header"><h3><i class="fas fa-clipboard-list"></i> Pedido #${p.id}</h3><button class="close-modal" onclick="this.closest('.modal').remove()"><i class="fas fa-times"></i></button></div>
+    m.innerHTML = `<div class="modal-content" style="max-width:500px"><div class="modal-header"><h3><i class="fas fa-clipboard-list"></i> Pedido #${esc(numeroVisible)}</h3><button class="close-modal" onclick="this.closest('.modal').remove()"><i class="fas fa-times"></i></button></div>
     <div class="detalle-pedido">
         <p><strong>Cliente:</strong> ${p.clienteNombre}</p>
         <p><strong>Teléfono:</strong> <a href="tel:${p.clienteTelefono}">${p.clienteTelefono}</a></p>
@@ -333,9 +402,10 @@ function verDetallePedidoDomiciliario(id) {
         <p><strong>Ref:</strong> ${p.referencias || 'Ninguna'}</p>
     <h4 style="margin-top:1rem">Productos por tienda:</h4>
         <div class="productos-lista">
-        ${window.agruparProductosPorTiendaPedido(productos).map(grupo => `
+        ${window.TarjetaBase.agruparProductosPorTienda(productos).map(grupo => `
                 <section class="detalle-pedido-tienda">
                     <h4><i class="fas fa-store"></i> ${esc(grupo.nombre)}</h4>
+                    ${(grupo.productos.find(p => p && p.direccionRecogida) ? `<div style="font-size:0.8rem;color:#888;margin:-6px 0 6px 2px;"><i class="fas fa-location-dot"></i> Recogida en: ${esc(grupo.productos.find(p => p && p.direccionRecogida).direccionRecogida)}</div>` : '')}
                     ${grupo.productos.map(x => `
                         <div class="producto-item">
                             <span>${x.cantidad}x ${esc(x.nombre)}</span>
@@ -344,7 +414,7 @@ function verDetallePedidoDomiciliario(id) {
                 </section>`).join('')}
     </div>
     <div class="total-pedido"><strong>Total: ${formatearPrecio(p.total)}</strong></div>
-    <div style="margin-top:1rem;display:flex;gap:.5rem"><button class="btn btn-success" style="flex:1" onclick="marcarEntregado(${p.id});this.closest('.modal').remove()"><i class="fas fa-check"></i> Entregado</button><button class="btn btn-info" style="flex:1" onclick="verMapa('${escapeQuotes(p.clienteDireccion)}')"><i class="fas fa-map"></i> Mapa</button></div></div></div>`;
+    <div style="margin-top:1rem;display:flex;gap:.5rem"><button class="btn btn-success" style="flex:1" onclick="marcarEntregado(${p.id},'${escapeQuotes(numeroVisible)}');this.closest('.modal').remove()"><i class="fas fa-check"></i> Entregado</button><button class="btn btn-info" style="flex:1" onclick="verMapa('${escapeQuotes(p.clienteDireccion)}')"><i class="fas fa-map"></i> Mapa</button></div></div></div>`;
     document.body.appendChild(m);
     m.addEventListener('click', e => { if (e.target === m) m.remove(); });
 }
@@ -496,10 +566,61 @@ function actualizarBadges() {
     if (b2) b2.textContent = pedidosHistorialCache.length;
 }
 function filtrarHistorial(periodo) {
-    filtroHistorialActual = periodo;
     document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
-    if (event?.target) event.target.classList.add('active');
+    const hoy = FiltrosPedidos.obtenerFechaBogota(new Date());
+    const desde = document.getElementById('historial-desde');
+    const hasta = document.getElementById('historial-hasta');
+    const fechaActual = new Date(`${hoy}T00:00:00Z`);
+    let inicio = '';
+    let fin = '';
+
+    if (periodo === 'hoy') {
+        inicio = fin = hoy;
+    } else if (periodo === 'ayer') {
+        fechaActual.setUTCDate(fechaActual.getUTCDate() - 1);
+        inicio = fin = fechaActual.toISOString().slice(0, 10);
+    } else if (periodo === 'semana') {
+        const diaSemana = fechaActual.getUTCDay();
+        fechaActual.setUTCDate(fechaActual.getUTCDate() - diaSemana);
+        inicio = fechaActual.toISOString().slice(0, 10);
+        fin = hoy;
+    } else if (periodo === 'mes') {
+        const rango = FiltrosPedidos.obtenerRangoMesActual();
+        inicio = rango.desde;
+        fin = rango.hasta;
+    }
+
+    if (periodo !== 'personalizado') {
+        if (desde) desde.value = inicio;
+        if (hasta) hasta.value = fin;
+        const boton = Array.from(document.querySelectorAll('.filtro-btn'))
+            .find(elemento => elemento.getAttribute('onclick') === `filtrarHistorial('${periodo}')`);
+        if (boton) boton.classList.add('active');
+    }
     renderizarHistorial();
+}
+
+function leerFiltrosDomiciliario(prefix, mesActualPorDefecto = false) {
+    const filtros = {
+        desde: document.getElementById(`${prefix}-desde`)?.value || '',
+        hasta: document.getElementById(`${prefix}-hasta`)?.value || '',
+        busqueda: document.getElementById(`${prefix}-busqueda`)?.value || ''
+    };
+    if (mesActualPorDefecto && !filtros.desde && !filtros.hasta) {
+        Object.assign(filtros, FiltrosPedidos.obtenerRangoMesActual());
+    }
+    return filtros;
+}
+
+function restablecerFiltrosActivos() {
+    const rango = FiltrosPedidos.obtenerRangoMesActual();
+    const desde = document.getElementById('activos-desde');
+    const hasta = document.getElementById('activos-hasta');
+    const busqueda = document.getElementById('activos-busqueda');
+    if (desde) desde.value = rango.desde;
+    if (hasta) hasta.value = rango.hasta;
+    if (busqueda) busqueda.value = '';
+    renderizarPedidosActivos();
 }
 function formatearTiempo(fecha) {
     const diff = Date.now() - new Date(fecha).getTime();

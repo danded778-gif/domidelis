@@ -330,6 +330,10 @@ function inicializarEventos() {
     // ★ v4.9 — menú hamburguesa con capa DomiBack
     if (mobileMenu && navLinks) {
         mobileMenu.onclick = () => {
+            if (window.MenuCliente && typeof window.MenuCliente.alternar === 'function') {
+                window.MenuCliente.alternar();
+                return;
+            }
             if (navLinks.classList.contains("active")) {
                 cerrarMenuHamburguesa();                        // ★ v4.9
             } else {
@@ -740,7 +744,8 @@ const PC_BADGES = {
     'agotado': { clase: 'pc-badge--agotado' },
     'popular': { clase: 'pc-badge--popular' },
     'masvendido': { clase: 'pc-badge--vendido' },
-    'nuevo': { clase: 'pc-badge--nuevo' }
+    'nuevo': { clase: 'pc-badge--nuevo' },
+    'disponible': { clase: 'pc-badge--disponible' }
 };
 
 function pcNormalizarBadge(valor) {

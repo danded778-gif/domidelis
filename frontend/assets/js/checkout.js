@@ -14,6 +14,8 @@
 
     let metodoPagoSeleccionado = '';
     let propinaSeleccionada = 0;
+    let pedidoEnviando = false;
+    let pedidoPendiente = null;
 
     // ============================================
     // HELPER: OBTENER DESCUENTO DE DOMICILIO ACTIVO
@@ -399,7 +401,12 @@
     // ============================================
     // ★ PROCESAR PEDIDO (ahora invocable desde el wizard)
     // ============================================
-    function procesarPedido() {
+    async function procesarPedido() {
+        if (pedidoEnviando) return;
+        if (pedidoPendiente && pedidoPendiente.requiereRevision) {
+            mostrarNotificacion('El servidor no confirmó el número del pedido anterior. Verifícalo en el panel antes de enviar otro.', 'error');
+            return;
+        }
         // --- Leer datos directamente del DOM (igual que antes) ---
         const nombre = document.getElementById('nombre').value.trim();
         const telefono = document.getElementById('telefono').value.trim();
@@ -482,8 +489,23 @@
         const total = subtotal + envioFinal;
         const propina = propinaSeleccionada > 0 ? propinaSeleccionada : 0;
 
-        const pedidoId = Date.now().toString(36).toUpperCase() +
-            Math.random().toString(36).substring(2, 5).toUpperCase();
+        const firmaPedido = JSON.stringify({
+            nombre, telefono, direccion, barrio, referencias, metodoPago,
+            zona: zonaValue, envio: envioFinal, subtotal, total, propina, items: carrito
+        });
+        if (pedidoPendiente && pedidoPendiente.firma !== firmaPedido) {
+            mostrarNotificacion('El pedido anterior aún no se confirmó. Reinténtalo sin cambiar sus datos para evitar duplicarlo.', 'error');
+            return;
+        }
+        const esReintento = pedidoPendiente && pedidoPendiente.firma === firmaPedido;
+        const pedidoId = esReintento
+            ? pedidoPendiente.numeroPedido
+            : Date.now().toString(36).toUpperCase() +
+                Math.random().toString(36).substring(2, 5).toUpperCase();
+        const fechaPedido = esReintento ? pedidoPendiente.fecha : new Date().toISOString();
+        if (!esReintento) {
+            pedidoPendiente = { numeroPedido: pedidoId, fecha: fechaPedido, firma: firmaPedido };
+        }
 
         const mensaje = construirMensaje({
             pedidoId, nombre, telefono, direccion,
@@ -492,7 +514,11 @@
             items: carrito
         });
 
-        sessionStorage.setItem('ultimoPedido', JSON.stringify({ pedidoId }));
+        try {
+            sessionStorage.setItem('ultimoPedido', JSON.stringify({ pedidoId, numeroPedido: pedidoId }));
+        } catch (error) {
+            console.warn('[Checkout] No se pudo guardar el número temporalmente:', error);
+        }
 
         try {
             sessionStorage.removeItem('domidelis_ia_conversacion');
@@ -500,28 +526,57 @@
         } catch (error) {
             console.warn('[Checkout] No se pudo cerrar la conversación de DOMI IA:', error);
         }
-        abrirWhatsAppiOS(mensaje);
-
-        setTimeout(() => {
-            guardarPedidoServidor({
+        if (!esReintento) abrirWhatsAppiOS(mensaje, pedidoId);
+        pedidoEnviando = true;
+        const botonConfirmar = document.getElementById('btnConfirmar');
+        if (botonConfirmar) botonConfirmar.disabled = true;
+        try {
+            const respuesta = await guardarPedidoServidor({
                 pedidoId, nombre, telefono, direccion,
                 barrio, referencias, metodoPago,
                 zona: zonaValue, envio: envioFinal,
                 subtotal, total, propina, items: carrito,
+                fecha: fechaPedido,
                 fcmToken: (window.obtenerTokenFCMGuardado && window.obtenerTokenFCMGuardado()) || localStorage.getItem('domidelis_fcm_token') || ''
             });
+            if (String(respuesta.numeroPedido || '') !== String(pedidoId)) {
+                pedidoPendiente.requiereRevision = true;
+                throw new Error('El servidor no confirmó el número público del pedido. Verifica si quedó registrado antes de volver a enviarlo.');
+            }
+            let urlConfirmacion = 'confirmacion.html';
+            try {
+                sessionStorage.setItem('ultimoPedido', JSON.stringify({
+                    pedidoId,
+                    numeroPedido: respuesta.numeroPedido
+                }));
+            } catch (error) {
+                console.warn('[Checkout] No se pudo guardar el número para la confirmación:', error);
+                urlConfirmacion += `?numeroPedido=${encodeURIComponent(respuesta.numeroPedido)}`;
+            }
             localStorage.removeItem('domidelis_codigo_promo');
             localStorage.removeItem('descuento_domicilio');
-        }, 500);
-        setTimeout(() => {
-            window.location.href = 'confirmacion.html';
-        }, 800);
+            limpiarCarrito();
+            pedidoPendiente = null;
+            window.location.href = urlConfirmacion;
+        } catch (error) {
+            if (error.code === 'NUMERO_PEDIDO_NO_CONFIRMADO') {
+                pedidoPendiente.requiereRevision = true;
+            }
+            console.error('[Checkout] No se pudo confirmar el registro del pedido:', error);
+            mostrarNotificacion(
+                `El pedido fue enviado por WhatsApp, pero no se confirmó su registro en el sistema. ${error.message}`,
+                'error'
+            );
+        } finally {
+            pedidoEnviando = false;
+            if (botonConfirmar) botonConfirmar.disabled = false;
+        }
     }
 
     // ============================================
     // ABRIR WHATSAPP — Maxima compatibilidad iOS/Android/PC
     // ============================================
-    function abrirWhatsAppiOS(mensaje) {
+    function abrirWhatsAppiOS(mensaje, pedidoId) {
         const telefono = APP_CONFIG.telefonoWhatsApp.replace(/\D/g, '');
         const urlBase = 'https://wa.me/' + telefono;
 
@@ -529,7 +584,7 @@
         const urlCompleta = urlBase + '?text=' + encodeURIComponent(msg);
 
         if (urlCompleta.length > 3800) {
-            msg = compactarMensaje(mensaje);
+            msg = compactarMensaje(mensaje, pedidoId);
         }
 
         const url = urlBase + '?text=' + encodeURIComponent(msg);
@@ -578,7 +633,7 @@
     // ============================================
     // COMPACTAR MENSAJE (Si se pasa de largo)
     // ============================================
-    function compactarMensaje(mensajeCompleto) {
+    function compactarMensaje(mensajeCompleto, pedidoId) {
         const carrito = obtenerCarrito();
         const pedidoData = (() => {
             try { return JSON.parse(sessionStorage.getItem('ultimoPedido')) || {}; }
@@ -604,7 +659,7 @@
             tiendas[key].push(line);
         });
 
-        let msg = `*PEDIDO #${pedidoData.pedidoId || ''}*\n`;
+        let msg = `*PEDIDO #${pedidoId || pedidoData.pedidoId || ''}*\n`;
         msg += `Cliente: ${nombre} | Tel: ${telefono}\n`;
         msg += `Dir: ${direccion}\n`;
         msg += `Pago: ${pago} | Total: ${total}\n`;
@@ -688,7 +743,7 @@
     // ============================================
     // GUARDAR EN SERVIDOR
     // ============================================
-    function guardarPedidoServidor(data) {
+    async function guardarPedidoServidor(data) {
         const productosJson = JSON.stringify(data.items.map(item => ({
             id: item.id || '',
             nombre: item.nombre,
@@ -715,25 +770,30 @@
             zona: data.zona,
             referencias: data.referencias || '',
             propina: (data.propina || 0).toString(),
-            fecha: fechaPedido,
+            fecha: data.fecha || fechaPedido,
+            numeroPedido: data.pedidoId,
             // ★★★ CORREGIDO: Enviamos el token blindado a la API ★★★
             fcmToken: data.fcmToken || ''
         });
 
-        fetch(API_URL, {
+        const response = await fetch(API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: params.toString()
-        })
-            .then(res => res.json())
-            .then(resp => {
-                console.log('Pedido guardado:', resp);
-                limpiarCarrito();
-            })
-            .catch(err => {
-                console.warn('No se guardo en servidor, pedido llego por WhatsApp:', err.message);
-                limpiarCarrito();
-            });
+        });
+        const respuesta = await response.json();
+        if (!response.ok) {
+            const error = new Error(respuesta && respuesta.error ? respuesta.error : `Error HTTP ${response.status}`);
+            if (respuesta && respuesta.code) error.code = respuesta.code;
+            throw error;
+        }
+        if (!respuesta || respuesta.success !== true || !respuesta.id) {
+            const error = new Error(respuesta && respuesta.error ? respuesta.error : 'El servidor no confirmó el pedido.');
+            if (respuesta && respuesta.code) error.code = respuesta.code;
+            throw error;
+        }
+        console.log('Pedido guardado:', respuesta);
+        return respuesta;
     }
 
     // ============================================
