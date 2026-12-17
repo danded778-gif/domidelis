@@ -100,7 +100,10 @@ async function editarDomiciliario(id) {
     document.getElementById('domiNombre').value = domi.nombre;
     document.getElementById('domiTelefono').value = domi.telefono || '';
     document.getElementById('domiPassword').value = domi.password || '';
-    document.getElementById('domiComisionApp').value = domi.comisionApp || 20;
+    const comisionApp = domi.comisionApp !== undefined && domi.comisionApp !== null && String(domi.comisionApp).trim() !== ''
+        ? domi.comisionApp
+        : 20;
+    document.getElementById('domiComisionApp').value = comisionApp;
     document.getElementById('domiPassword').type = 'text';
     document.getElementById('domi-eye-icon').className = 'fas fa-eye-slash';
     document.getElementById('modalDomiciliario').classList.add('active');

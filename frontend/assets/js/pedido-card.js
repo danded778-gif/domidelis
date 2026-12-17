@@ -118,10 +118,10 @@
   // ★ v1.7 — HELPER DEFENSIVO PARA ACCIONES TIENDA
   // Si estados-pedido.js no cargó o no hay función, devuelve ''.
   // ============================================
-  function _renderAccionesTiendaSeguro(estadoRaw, pedidoId) {
+  function _renderAccionesTiendaSeguro(estadoRaw, pedidoId, numeroPedido) {
     if (typeof renderAccionesTienda !== 'function') return '';
     try {
-      return renderAccionesTienda(estadoRaw, pedidoId) || '';
+      return renderAccionesTienda(estadoRaw, pedidoId, numeroPedido) || '';
     } catch (e) {
       console.warn('renderAccionesTienda falló:', e);
       return '';
@@ -132,7 +132,7 @@
    * Crea el HTML de una tarjeta de pedido
    * @param {Object} pedido
    * @param {Object} [options]
-   * @param {'domiciliario'|'tienda'|'historial'} [options.modo='tienda']
+   * @param {'admin'|'domiciliario'|'tienda'|'historial'} [options.modo='tienda']
    * @returns {string} HTML
    */
   function crearTarjetaPedido(pedido, options = {}) {
@@ -143,7 +143,9 @@
     const esListo = estado === 'listo';
     const esEnCamino = estado === 'en-camino';
     const esHistorial = modo === 'historial';
+    const esAdmin = modo === 'admin';
     const propina = parseFloat(pedido.propina) || 0;
+    const numeroPedido = String(pedido.numeroPedido || pedido.id);
     const fechaPedido = _formatearFechaPedido(pedido.fecha);
     const tienda = productos.find(producto => producto.tiendaId || producto.tiendaNombre);
     const tiendaNombre = (tienda && tienda.tiendaNombre) || pedido.tiendaNombre || 'Tienda';
@@ -154,7 +156,7 @@
       const fechaTexto = _formatearFechaPedido(pedido.fechaEntregaLocal || pedido.fecha);
       headerHtml = `
                 <div class="pedido-header">
-                    <h3>Pedido #${pedido.id}</h3>
+                    <h3>Pedido #${_esc(numeroPedido)}</h3>
                     <span class="fecha-entrega"><i class="fas fa-calendar-check"></i> ${fechaTexto}</span>
                 </div>`;
     } else if (modo === 'tienda') {
@@ -162,7 +164,7 @@
       headerHtml = `
                 <div class="pedido-header">
                     <div class="pedido-header-principal">
-                        <span class="pedido-id">Pedido #${pedido.id}</span>
+                        <span class="pedido-id">Pedido #${_esc(numeroPedido)}</span>
                         <span class="pedido-fecha-hora"><i class="fas fa-clock"></i> ${fechaPedido}</span>
                     </div>
                     ${badgeHtml}
@@ -171,7 +173,7 @@
       const badgeHtml = _renderBadgeSeguro(pedido.estado, estado, pedido.estado, false);
       headerHtml = `
                 <div class="pedido-header">
-                    <h3>Pedido #${pedido.id}</h3>
+                    <h3>Pedido #${_esc(numeroPedido)}</h3>
                     ${badgeHtml}
                     <span class="pedido-fecha-hora"><i class="fas fa-clock"></i> ${fechaPedido}</span>
                 </div>`;
@@ -196,9 +198,11 @@
               ? pr.cantidadTipo.trim()
               : 'UND';
             // Precio del producto: subtotal si viene; si no, precioUnitario*cantidad
-            const precioProd = (pr.subtotal !== undefined && pr.subtotal !== null)
-              ? parseFloat(pr.subtotal)
-              : (parseFloat(pr.precioUnitario || pr.precio || 0) * cant);
+            const precioProd = pr.solicitudId !== undefined && pr.solicitudId !== null
+              ? (parseFloat(pedido.total) || 0)
+              : (pr.subtotal !== undefined && pr.subtotal !== null)
+                ? parseFloat(pr.subtotal)
+                : (parseFloat(pr.precioUnitario || pr.precio || 0) * cant);
 
             return `
             <div style="margin-bottom:6px;">
@@ -228,6 +232,33 @@
         <div style="text-align:right; margin-top:10px; font-weight:bold; font-size:1.1rem; color:var(--primary);">
             Total: ${_fmt(pedido.total)}
         </div>`;
+    } else if (esAdmin) {
+      const grupos = _agruparProductosPorTienda(productos);
+      const productosHtml = grupos.length
+            ? grupos.map(grupo => `
+                <section class="pedido-recogida-tienda">
+                    <h4><i class="fas fa-store"></i> ${_esc(grupo.nombre)}</h4>
+                    ${grupo.productos.map(producto => `
+                        <div class="pedido-recogida-producto">
+                            <div>${parseInt(producto.cantidad) || 1}x ${_esc(producto.nombre || 'Producto')}</div>
+                            ${_complementosHtml(producto.complementos)}
+                        </div>`).join('')}
+                </section>`).join('')
+            : '<p style="color:var(--gray); margin:0;">Sin detalles</p>';
+      bodyHtml = `
+            <div class="pedido-info">
+                <p><strong>Cliente:</strong> ${_esc(pedido.clienteNombre)}</p>
+                <p><strong>Teléfono:</strong> ${_esc(pedido.clienteTelefono)}</p>
+                <p><strong>Dirección:</strong> ${_esc(pedido.clienteDireccion)}</p>
+                <p><strong>Pago:</strong> ${_esc(pedido.metodoPago || 'Efectivo')}</p>
+                <p><strong>Domiciliario:</strong> ${_esc(pedido.domiciliarioNombre || 'Sin asignar')} ${pedido.domiciliarioIndicador || ''}</p>
+                <p><strong>Total:</strong> ${_fmt(pedido.total)}</p>
+                <p><strong>Propina:</strong> ${propina > 0 ? _fmt(propina) : 'No'}</p>
+            </div>
+            <div class="productos-resumen productos-resumen-tiendas">
+                <strong>Productos por tienda:</strong>
+                ${productosHtml}
+            </div>`;
     } else {
       let info = '';
 
@@ -259,6 +290,7 @@
           ? grupos.map(grupo => `
                 <section class="pedido-recogida-tienda">
                     <h4><i class="fas fa-store"></i> ${_esc(grupo.nombre)}</h4>
+                    ${(grupo.productos.find(p => p && p.direccionRecogida) ? `<div style="font-size:0.78rem;color:var(--gray);margin:-4px 0 6px 2px;"><i class="fas fa-location-dot"></i> Recogida en: ${_esc(grupo.productos.find(p => p && p.direccionRecogida).direccionRecogida)}</div>` : '')}
                     ${grupo.productos.map(producto => {
               const cantidad = parseInt(producto.cantidad) || 1;
               const tipo = typeof producto.cantidadTipo === 'string' && producto.cantidadTipo.trim()
@@ -298,9 +330,9 @@
     if (modo === 'domiciliario' && !esHistorial) {
       let btnEstado = '';
       if (esListo) {
-        btnEstado = `<button class="btn btn-warning btn-sm" onclick="cambiarEstadoPedido(${pedido.id},'en camino')"><i class="fas fa-motorcycle"></i> En camino</button>`;
+        btnEstado = `<button class="btn btn-warning btn-sm" onclick="cambiarEstadoPedido(${pedido.id},'en camino','${_escapeQuotes(numeroPedido)}')"><i class="fas fa-motorcycle"></i> En camino</button>`;
       } else if (esEnCamino) {
-        btnEstado = `<button class="btn btn-success btn-sm" onclick="marcarEntregado(${pedido.id})"><i class="fas fa-check"></i> Entregado</button>`;
+        btnEstado = `<button class="btn btn-success btn-sm" onclick="marcarEntregado(${pedido.id},'${_escapeQuotes(numeroPedido)}')"><i class="fas fa-check"></i> Entregado</button>`;
       }
 
       const dirEscapada = _escapeQuotes(pedido.clienteDireccion);
@@ -309,7 +341,7 @@
                 <div class="estado-botones">
                     ${btnEstado}
                     <button class="btn btn-info btn-sm" onclick="verMapa('${dirEscapada}')"><i class="fas fa-map"></i> Mapa</button>
-                    <button class="btn btn-secondary btn-sm" onclick="verDetallePedidoDomiciliario(${pedido.id})"><i class="fas fa-eye"></i> Detalle</button>
+                    <button class="btn btn-secondary btn-sm" onclick="verDetallePedidoDomiciliario(${pedido.id},'${_escapeQuotes(numeroPedido)}')"><i class="fas fa-eye"></i> Detalle</button>
                 </div>`;
     } else if (esHistorial) {
       const fe = new Date(pedido.fechaEntregaLocal || pedido.fecha);
@@ -335,7 +367,14 @@
       // renderAccionesTienda() devuelve '' si el componente no
       // cargó o si no hay acción disponible para el estado
       // actual (ej: en-camino, entregado, etc).
-      accionesHtml = _renderAccionesTiendaSeguro(estadoRaw, pedido.id);
+      accionesHtml = _renderAccionesTiendaSeguro(estadoRaw, pedido.id, numeroPedido);
+    } else if (esAdmin) {
+      accionesHtml = `
+        <div class="estado-botones pedido-acciones-admin">
+            <button class="btn btn-info btn-sm" onclick="verDetallePedido(${pedido.id})"><i class="fas fa-eye"></i> Ver</button>
+            <button class="btn btn-primary btn-sm" onclick="asignarDomiciliario(${pedido.id},'${_escapeQuotes(numeroPedido)}')"><i class="fas fa-user-plus"></i> Asignar</button>
+            <button class="btn btn-warning btn-sm" onclick="cambiarEstadoPedidoAdmin(${pedido.id},'${_escapeQuotes(numeroPedido)}')"><i class="fas fa-exchange-alt"></i> Estado</button>
+        </div>`;
     }
 
     let cardClass = '';

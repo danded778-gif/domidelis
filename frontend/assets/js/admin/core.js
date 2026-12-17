@@ -22,6 +22,7 @@ let pedidoEditando = null;
 let tiendaEditando = null;
 let productoEditando = null;
 let pedidoIdAsignar = null;
+let pedidoNumeroAsignar = null;
 let audioContext = null;
 let audioActivado = false;
 let pedidosEntregadosCache = [];
@@ -230,7 +231,11 @@ function pintarPresenciaEnUI() {
 
 // Al reconectar el socket (bfcache o caída de red) → refrescar presencia
 window.addEventListener('socket:reconectado', () => {
-    console.log('🔄 [ADMIN] Socket reconectado — refrescando presencia');
+    console.log('🔄 [ADMIN] Socket reconectado — refrescando pedidos y presencia');
+    invalidarCacheGetPedidos();
+    cargarPedidosAdmin();
+    cargarHistorialPedidos();
+    if (typeof cargarSolicitudesAdmin === 'function') cargarSolicitudesAdmin();
     pedirSnapshotPresencia();
     pintarPresenciaEnUI();
 });
@@ -284,7 +289,7 @@ async function cargarAdminData() {
             }
             mostrarToast(
                 '¡Nuevo pedido!',
-                `#${data.pedido.id} - ${data.pedido.clienteNombre} - ${formatearPrecio(data.pedido.total)}`,
+                `#${data.pedido.numeroPedido || data.pedido.id} - ${data.pedido.clienteNombre} - ${formatearPrecio(data.pedido.total)}`,
                 'pedido',
                 10000
             );
@@ -301,17 +306,54 @@ async function cargarAdminData() {
 
         socket.on('estadoActualizado', (data) => {
             console.log('🔄 [ADMIN] estadoActualizado:', data);
-            mostrarToast(`Pedido #${data.pedidoId}`, `Cambió a: ${data.nuevoEstado}`, 'info');
+            mostrarToast(`Pedido #${data.numeroPedido || data.pedidoId}`, `Cambió a: ${data.nuevoEstado}`, 'info');
             invalidarCacheGetPedidos(); // ★ TURBO
             cargarPedidosAdmin();
             if (data.nuevoEstado === 'entregado') cargarHistorialPedidos();
+            // ★ v3.7: si el pedido era derivado de una solicitud (SD-), el
+            // estado real cambió (en camino/entregado/cancelado) → la pestaña
+            // Solicitudes se refresca sola y deja de mostrar 'Tomada' eterna.
+            if (typeof cargarSolicitudesAdmin === 'function') cargarSolicitudesAdmin();
         });
 
         socket.on('pedidoAsignado', (data) => {
             console.log('📢 [ADMIN] pedidoAsignado:', data);
-            mostrarToast('Asignación', `Pedido #${data.pedidoId} asignado`, 'success');
+            mostrarToast('Asignación', `Pedido #${data.numeroPedido || data.pedidoId} asignado`, 'success');
             invalidarCacheGetPedidos(); // ★ TURBO
             cargarPedidosAdmin();
+        });
+
+        // ★ v3.0 SOLICITUDES DE DOMICILIARIO — el admin se entera en vivo
+        socket.on('nuevaSolicitudAdmin', (data) => {
+            console.log('📣 [ADMIN] nuevaSolicitudAdmin:', data);
+            if (typeof reproducirSonidoNuevoPedido === 'function') {
+                reproducirSonidoNuevoPedido();
+            }
+            mostrarToast(
+                data.reenvio ? 'Solicitud reenviada' : 'Solicitud de domiciliario',
+                data.mensaje || 'Una tienda necesita un domiciliario',
+                'pedido',
+                10000
+            );
+            if (typeof notificarPushAdmin === 'function') {
+                notificarPushAdmin('Solicitud de domiciliario', {
+                    body: data.mensaje || 'Una tienda necesita un domiciliario',
+                    url: 'admin.html'
+                });
+            }
+            if (typeof cargarSolicitudesAdmin === 'function') cargarSolicitudesAdmin();
+        });
+
+        socket.on('solicitudAsignada', (data) => {
+            console.log('📢 [ADMIN] solicitudAsignada:', data);
+            mostrarToast('Solicitud asignada', `#${data.numeroPedido || data.solicitudId} → domiciliario ${data.domiciliarioId}`, 'success');
+            if (typeof cargarSolicitudesAdmin === 'function') cargarSolicitudesAdmin();
+            invalidarCacheGetPedidos(); // ★ TURBO
+            cargarPedidosAdmin();
+        });
+
+        socket.on('solicitudCanceladaAdmin', () => {
+            if (typeof cargarSolicitudesAdmin === 'function') cargarSolicitudesAdmin();
         });
 
         // ★ TURBO — PREFETCH: el viaje más pesado (getPedidos) parte YA,

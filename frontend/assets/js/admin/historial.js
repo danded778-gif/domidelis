@@ -72,12 +72,42 @@ function aplicarFiltrosHistorial() {
                 p.clienteTelefono.toString().includes(texto) || 
                 p.clienteDireccion.toLowerCase().includes(texto) ||
                 p.id.toString().includes(texto) ||
+                String(p.numeroPedido || '').toLowerCase().includes(texto) ||
                 tiendasTexto.includes(texto)
             );
         });
     }
 
+    filtrados = FiltrosPedidos.filtrar(filtrados, {
+        desde: document.getElementById('historial-admin-desde')?.value || '',
+        hasta: document.getElementById('historial-admin-hasta')?.value || '',
+        fecha: pedido => pedido.fecha
+    });
+
     renderizarHistorialPedidos(filtrados);
+}
+
+function establecerPeriodoHistorialAdmin(periodo) {
+    if (periodo === 'personalizado') return;
+    const rango = FiltrosPedidos.obtenerRangoPeriodo(periodo);
+    document.getElementById('historial-admin-desde').value = rango.desde;
+    document.getElementById('historial-admin-hasta').value = rango.hasta;
+    aplicarFiltrosHistorial();
+}
+
+function marcarPeriodoHistorialPersonalizado() {
+    document.getElementById('historial-admin-periodo').value = 'personalizado';
+    aplicarFiltrosHistorial();
+}
+
+function restablecerFiltrosHistorialAdmin() {
+    document.getElementById('filtroTiendaHistorial').value = '';
+    document.getElementById('filtroDomiciliarioHistorial').value = '';
+    document.getElementById('buscarHistorial').value = '';
+    document.getElementById('historial-admin-periodo').value = 'todos';
+    document.getElementById('historial-admin-desde').value = '';
+    document.getElementById('historial-admin-hasta').value = '';
+    aplicarFiltrosHistorial();
 }
 
 function renderizarHistorialPedidos(pedidosFiltrados = null) {
@@ -97,7 +127,7 @@ function renderizarHistorialPedidos(pedidosFiltrados = null) {
         return `
             <tr data-pedido-id="${p.id}" class="${seleccionado ? 'fila-seleccionada' : ''}">
                 <td><input type="checkbox" class="checkbox-pedido" data-id="${p.id}" ${seleccionado ? 'checked' : ''} onchange="toggleSeleccionPedido(${p.id}, this.checked)"></td>
-                <td>#${p.id}</td>
+                <td>#${esc(p.numeroPedido || p.id)}</td>
                 <td><strong>${p.clienteNombre}</strong><br><small>${p.clienteTelefono}</small></td>
                 <td>${formatearPrecio(p.total)}</td>
                 <td>${renderPropinaBadge(p)}</td>
@@ -157,7 +187,9 @@ function actualizarBotonesAccionMasiva() {
 }
 
 async function eliminarPedidoHistorial(pedidoId) {
-    if (!confirm(`¿Eliminar pedido #${pedidoId}?`)) return;
+    const pedido = pedidosEntregadosCache.find(p => p.id == pedidoId);
+    const numeroVisible = pedido ? pedido.numeroPedido || pedido.id : pedidoId;
+    if (!confirm(`¿Eliminar pedido #${numeroVisible}?`)) return;
     await ejecutarEliminacionPedidos([pedidoId]);
 }
 
@@ -204,7 +236,7 @@ function exportarHistorialCSV() {
         const domi = domiciliariosCache.find(d => d.id == pedido.domiciliarioId);
         const tiendaTexto = obtenerTextoTiendas(pedido);
         csv += [
-            pedido.id,
+            pedido.numeroPedido || pedido.id,
             `"${pedido.clienteNombre.replace(/"/g, '""')}"`,
             pedido.clienteTelefono,
             `"${pedido.clienteDireccion.replace(/"/g, '""')}"`,

@@ -143,13 +143,15 @@
         mostrarEstado('Cargando categorías y horarios...', false);
 
         try {
-            const [catalogoResponse, horariosResponse] = await Promise.all([
-                fetchConToken(`${API_URL}/catalogo`, { cache: 'no-store' }),
-                fetchConToken(`${API_URL}/category-schedule`, { cache: 'no-store' })
-            ]);
-            const [catalogo, horarios] = await Promise.all([
-                leerJson(catalogoResponse),
-                leerJson(horariosResponse)
+            const catalogoPromise = fetchConToken(`${API_URL}/catalogo`, { cache: 'no-store' })
+                .then(leerJson)
+                .catch(error => {
+                    console.warn('No se pudo cargar el catálogo; se usarán las categorías guardadas en Firebase:', error.message);
+                    return null;
+                });
+            const [horarios, catalogo] = await Promise.all([
+                fetchConToken(`${API_URL}/category-schedule`, { cache: 'no-store' }).then(leerJson),
+                catalogoPromise
             ]);
             let configuracionZonas = null;
             try {
@@ -158,7 +160,9 @@
             } catch (error) {
                 console.warn('No se pudieron leer las zonas guardadas; se mostrarán las zonas locales:', error.message);
             }
-            const categoriasCatalogo = (catalogo.productosGlobal || [])
+            const categoriasCatalogo = (catalogo && Array.isArray(catalogo.productosGlobal)
+                ? catalogo.productosGlobal
+                : [])
                 .map(producto => String(producto.categoria || '').trim())
                 .filter(Boolean);
 
@@ -194,10 +198,10 @@
             categoriasDisponibles = [...unicas.values()].sort((a, b) => a.localeCompare(b, 'es'));
             renderizarFranjas();
             cargado = true;
-            mostrarEstado(
-                `Se encontraron ${categoriasCatalogo.length ? new Set(categoriasCatalogo).size : 0} categorías en el catálogo. Las horas usan la zona horaria de Colombia.`,
-                false
-            );
+            mostrarEstado(catalogo
+                ? `Se encontraron ${new Set(categoriasCatalogo).size} categorías en el catálogo. Las horas usan la zona horaria de Colombia.`
+                : 'Horarios cargados desde Firebase. El catálogo no respondió; se mantienen las categorías guardadas.',
+                false);
         } catch (error) {
             cargado = false;
             mostrarEstado(`No se pudieron cargar los datos: ${error.message}`, true);
