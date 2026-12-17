@@ -23,6 +23,9 @@
      - Carga inicial visible, errores con reintento y aviso de conexión.
      - Actualiza al recuperar internet/Socket sin sondeos periódicos.
      - El permiso de notificaciones se solicita desde el botón de activar.
+     ★ v3.1 — PESTAÑA SOLICITUDES DE DOMICILIARIO
+     - El botón y la lista de solicitudes viven en su propia pestaña
+     ("Solicitudes"); Pedidos queda solo con los pedidos de clientes.
      ============================================================ -->
 <html lang="es">
 
@@ -52,6 +55,8 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../app-tiendas/assets/css/tiendas.css">
+    <link rel="stylesheet" href="/assets/css/horarios-semanales.css">
+    <link rel="stylesheet" href="/assets/css/historial-compartido.css">
 
     <style>
         .install-banner {
@@ -313,10 +318,12 @@
             <div class="tabs-container">
                 <button class="tab-btn active" onclick="cambiarTab('pedidos')"><i class="fas fa-receipt"></i>
                     Pedidos</button>
+                <button class="tab-btn" onclick="cambiarTab('solicitudes')"><i class="fas fa-bullhorn"></i>
+                    Solicitudes <span class="tab-badge" id="badge-solicitudes-domi" hidden>0</span></button>
                 <button class="tab-btn" onclick="cambiarTab('productos')"><i class="fas fa-box"></i>
                     Productos</button>
-                <button class="tab-btn" onclick="cambiarTab('comision')"><i class="fas fa-percent"></i>
-                    Comisión</button>
+                <button class="tab-btn" onclick="cambiarTab('comision')"><i class="fas fa-chart-line"></i>
+                    Ventas e historial</button>
                 <button class="tab-btn" onclick="cambiarTab('configuracion')"><i class="fas fa-cog"></i>
                     Config</button>
             </div>
@@ -330,7 +337,38 @@
 
             <!-- TAB PEDIDOS (PRIMERA) -->
             <div id="tab-pedidos" class="tab-content active">
+                <div class="filtros-pedidos" aria-label="Filtrar pedidos de la tienda">
+                    <div class="filtro-pedido-campo filtro-pedido-busqueda">
+                        <label for="pedidos-tienda-busqueda">Buscar pedido, cliente o producto</label>
+                        <input id="pedidos-tienda-busqueda" type="search" placeholder="Número, cliente, tienda o producto" oninput="filtrarPedidosTienda()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="pedidos-tienda-desde">Desde</label>
+                        <input id="pedidos-tienda-desde" type="date" onchange="filtrarPedidosTienda()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="pedidos-tienda-hasta">Hasta</label>
+                        <input id="pedidos-tienda-hasta" type="date" onchange="filtrarPedidosTienda()">
+                    </div>
+                    <button class="btn-limpiar-filtros" type="button" onclick="restablecerFiltrosPedidosTienda()">Mes actual</button>
+                </div>
                 <div class="pedidos-grid" id="lista-pedidos"></div>
+            </div>
+
+            <!-- ============================================
+                 ★ v3.1: TAB SOLICITUDES (separado de Pedidos)
+                 El botón abre el modal y debajo se ven SOLO las
+                 solicitudes creadas por esta tienda (no pedidos).
+                 ============================================ -->
+            <div id="tab-solicitudes" class="tab-content">
+                <!-- ★ v3.0: botón "Solicitar domiciliario" + mis solicitudes -->
+                <div class="barra-solicitud-domi">
+                    <button class="btn-solicitud-domi" type="button" onclick="abrirModalSolicitudDomi()">
+                        <i class="fas fa-motorcycle"></i> Solicitar domiciliario
+                    </button>
+                    <p class="hint-solicitud-domi">¿Necesitas un domiciliario para una entrega o una compra fuera de la app? Avísale a todos con un toque.</p>
+                </div>
+                <div id="solicitudes-domi-activas" class="solicitudes-domi-lista"></div>
             </div>
 
             <!-- TAB PRODUCTOS -->
@@ -340,35 +378,64 @@
                 <div class="products-admin-grid" id="lista-productos"></div>
             </div>
 
-            <!-- TAB COMISIÓN -->
+            <!-- TAB RESUMEN DE VENTAS E HISTORIAL -->
             <div id="tab-comision" class="tab-content">
                 <div class="comision-resumen">
                     <div class="comision-card">
-                        <h3><i class="fas fa-coins"></i> Ventas Totales</h3>
+                        <h3><i class="fas fa-coins"></i> Ventas de productos entregados</h3>
                         <p id="comision-ventas-total">$0</p>
                     </div>
                     <div class="comision-card alerta">
-                        <h3><i class="fas fa-hand-holding-usd"></i> Comisión (<span id="comision-pct-text">0</span>%)
+                        <h3><i class="fas fa-calculator"></i> Comisión calculada (<span id="comision-pct-text">0</span>%)
                         </h3>
                         <p id="comision-descontada">$0</p>
                     </div>
                     <div class="comision-card exito">
-                        <h3><i class="fas fa-wallet"></i> Ganancia Neta</h3>
+                        <h3><i class="fas fa-wallet"></i> Neto estimado</h3>
                         <p id="comision-ganancia-neta">$0</p>
                     </div>
+                    <div class="comision-card">
+                        <h3><i class="fas fa-box"></i> Pedidos entregados</h3>
+                        <p id="comision-pedidos-total">0</p>
+                    </div>
                 </div>
-                <h2 class="section-title" style="font-size: 1.2rem; margin-top: 25px;"><i class="fas fa-list-ul"></i>
-                    Detalle de Pedidos Entregados</h2>
-                <div class="tabla-contenedor" style="overflow-x: auto;">
-                    <table class="tabla-pedidos" style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                <p class="comision-aviso" role="status">
+                    Este resumen usa la comisión configurada actualmente y la aplica como cálculo referencial. No confirma que se haya descontado o pagado. Las ventas muestran solo los productos de esta tienda; no incluyen domicilio ni propina.
+                </p>
+                <div class="grafico-historial">
+                    <h3><i class="fas fa-chart-column"></i> Pedidos entregados por día</h3>
+                    <canvas id="grafico-pedidos-entregados" aria-label="Pedidos entregados por día" role="img"></canvas>
+                    <p class="chart-historial-aviso" id="chart-historial-aviso" role="status" hidden></p>
+                </div>
+                <div class="filtros-pedidos" aria-label="Filtrar historial de pedidos entregados">
+                    <div class="filtro-pedido-campo filtro-pedido-busqueda">
+                        <label for="historial-tienda-busqueda">Buscar en el historial</label>
+                        <input id="historial-tienda-busqueda" type="search" placeholder="Número, cliente o producto" oninput="aplicarFiltrosHistorialTienda()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="historial-tienda-desde">Desde</label>
+                        <input id="historial-tienda-desde" type="date" onchange="aplicarFiltrosHistorialTienda()">
+                    </div>
+                    <div class="filtro-pedido-campo">
+                        <label for="historial-tienda-hasta">Hasta</label>
+                        <input id="historial-tienda-hasta" type="date" onchange="aplicarFiltrosHistorialTienda()">
+                    </div>
+                    <button class="btn-limpiar-filtros" type="button" onclick="restablecerFiltrosHistorialTienda()">Mes actual</button>
+                </div>
+                <div class="historial-header">
+                    <h2 class="historial-titulo"><i class="fas fa-list-ul"></i> Detalle de Pedidos Entregados</h2>
+                    <span class="historial-resultados" id="historial-tienda-contador">0 pedidos</span>
+                </div>
+                <div class="tabla-historial-container">
+                    <table class="tabla-pedidos" style="font-size: 0.85rem;">
                         <thead>
                             <tr style="background: #1a1a2e; color: #fff;">
                                 <th style="padding: 10px;"># Pedido</th>
                                 <th style="padding: 10px;">Fecha y hora</th>
                                 <th style="padding: 10px;">Método Pago</th>
-                                <th style="padding: 10px;">Venta Total</th>
-                                <th style="padding: 10px; color: #F4A261;">Comisión</th>
-                                <th style="padding: 10px; color: #2A9D8F;">Ganancia</th>
+                                <th style="padding: 10px;">Venta de productos</th>
+                                <th style="padding: 10px; color: #F4A261;">Comisión calculada</th>
+                                <th style="padding: 10px; color: #2A9D8F;">Neto estimado</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-comisiones">
@@ -390,10 +457,9 @@
                             <span class="config-value" id="conf-nombre">Cargando...</span>
                         </div>
                         <div class="config-item highlight">
-                            <span class="config-label">Comisión por Ventas</span>
+                            <span class="config-label">Porcentaje de comisión configurado</span>
                             <span class="config-value comision-pct" id="conf-comision">0%</span>
-                            <small class="config-hint">Este porcentaje se descuenta de cada venta
-                                realizada</small>
+                            <small class="config-hint">Se muestra como cálculo referencial; esta pantalla no registra descuentos ni pagos.</small>
                         </div>
                     </div>
                 </div>
@@ -414,10 +480,8 @@
                         <!-- ★ NUEVO: HORARIO SEMANAL DE LA TIENDA ★ -->
                         <div class="form-group">
                             <label><i class="fas fa-clock"></i> Horario Semanal</label>
-                            <small
-                                style="display:block; margin-bottom:10px; color:var(--gray); font-size:.8rem;">Formato
-                                24h (Ej: 08:00-22:00). Escribe "Cerrado" si no abre.</small>
-                            <div style="display:grid; grid-template-columns: auto 1fr; gap:8px; align-items:center;">
+                            <small class="horario-semanal-ayuda">Activa los días que abre y elige las horas de apertura y cierre.</small>
+                            <div id="editor-horarios-tienda" class="horario-semanal-editor-source">
                                 <label style="margin:0; font-weight:600; font-size:.85rem;">Lunes:</label> <input
                                     type="text" id="horario-mon" value="08:00-22:00"
                                     style="padding:.6rem; border:1px solid #ccc; border-radius:8px;">
@@ -495,6 +559,68 @@
         <div class="install-manual-steps" id="install-steps-container"></div>
     </div>
 
+    <!-- ============================================ -->
+    <!-- ★ v3.0 MODAL: SOLICITAR DOMICILIARIO -->
+    <!-- ============================================ -->
+    <div id="modalSolicitudDomi" class="modal-tienda" role="dialog" aria-modal="true" aria-label="Solicitar domiciliario">
+        <div class="modal-tienda-content">
+            <div class="modal-tienda-header">
+                <h3><i class="fas fa-motorcycle"></i> Solicitar domiciliario</h3>
+                <button type="button" class="cerrar-modal-tienda" onclick="cerrarModalSolicitudDomi()" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
+            </div>
+                        <form id="form-solicitud-domi" class="modal-tienda-body" onsubmit="enviarSolicitudDomi(event)">
+                <p class="sd-intro">Recogida en: <strong id="sd-tienda-recogida">—</strong></p>
+                <div class="form-group">
+                    <label for="sd-valor">Valor del domicilio *</label>
+                    <input type="number" id="sd-valor" required min="5000" max="500000" step="500" inputmode="numeric" aria-describedby="sd-hint-tarifa" placeholder="Ej: 5000">
+                    <small id="sd-hint-tarifa" style="color:var(--gray);display:block;margin-top:4px;"></small>
+                </div>
+                <div class="form-group">
+                    <label for="sd-detalle">¿Qué se lleva el domiciliario? (opcional)</label>
+                    <textarea id="sd-detalle" rows="2" maxlength="300" placeholder="Ej: 2 almuerzos listos para recoger…"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="sd-telefono">Teléfono de contacto *</label>
+                    <input type="tel" id="sd-telefono" required maxlength="10" pattern="[0-9]{7,10}" placeholder="Ej: 3001234567">
+                </div>
+                <!-- ============================================ -->
+                <!-- ★ v3.4 CAMPOS DESCONECTADOS (no se borran):  -->
+                <!-- el catálogo estático + la contabilidad del   -->
+                <!-- negocio los volverá a usar. El flag          -->
+                <!-- FORMULARIO_EXTENDIDO (solicitudes-domi.js)   -->
+                <!-- los reactiva. Mientras estén desconectados   -->
+                <!-- estos datos NO se suben con la solicitud.    -->
+                <!-- ============================================ -->
+                <div id="sd-campos-extendidos" hidden>
+                    <div class="form-group">
+                        <label for="sd-nombre">¿Quién recibe? *</label>
+                        <input type="text" id="sd-nombre" maxlength="60" placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="sd-direccion">Dirección de entrega *</label>
+                        <input type="text" id="sd-direccion" maxlength="120" autocomplete="street-address" placeholder="Calle 123 #45-67">
+                    </div>
+                    <div class="form-group">
+                        <label for="sd-zona">Zona de entrega *</label>
+                        <input type="text" id="sd-zona" list="sd-zonas-list" maxlength="80" autocomplete="off" placeholder="Escribe o elige la zona…" oninput="zonaInputCambiadaSolicitudDomi()">
+                        <datalist id="sd-zonas-list"></datalist>
+                        <small id="sd-zona-error" style="color:var(--danger);display:none;">Selecciona una zona de la lista de zonas activas.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="sd-metodo">Método de pago *</label>
+                        <select id="sd-metodo">
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Nequi">Nequi</option>
+                            <option value="Daviplata">Daviplata</option>
+                            <option value="Transferencia">Transferencia</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary btn-solicitud-enviar"><i class="fas fa-paper-plane"></i> Enviar solicitud</button>
+            </form>
+        </div>
+    </div>
+
     <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
     <script src="/app-tiendas/assets/js/config-tienda.js"></script>
     <script src="/app-tiendas/assets/js/notificaciones-tienda.js"></script>
@@ -502,13 +628,18 @@
     <script type="module" src="/assets/js/fcm-manager.js?v=2.1.0"></script>
     <script src="/app-tiendas/assets/js/push-manager-tienda.js"></script>
     <script src="/app-tiendas/assets/js/components/estado-carga.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <!-- ★ NUEVO: componente de estados (badge con icono + botones tienda) -->
     <script src="/assets/js/fecha-pedido.js"></script>
     <script src="/assets/js/components/estados-pedido.js"></script>
+    <script src="/assets/js/components/filtros-pedidos.js"></script>
 
 
-<script src="/assets/js/pedido-card.js?v=1.8.0"></script>
+<script src="/assets/js/tarjetas/tarjeta-base.js?v=2.0.0"></script>
+    <script src="/assets/js/tarjetas/tarjeta-tienda.js?v=1.11.0"></script>
     <script src="/app-tiendas/assets/js/tiendas.js"></script>
+    <script src="/app-tiendas/assets/js/horarios-tienda.js?v=1.0.0"></script>
+    <script src="/app-tiendas/assets/js/solicitudes-domi.js?v=1.5.0"></script>
 
 
     <script>
@@ -595,6 +726,36 @@
                 );
             });
 
+            // ============================================
+            // ★ v3.0 SOLICITUDES DE DOMICILIARIO
+            // El backend avisa cuando alguien toma una solicitud propia
+            // (o cuando el admin la asigna) y al cancelarla.
+            // ============================================
+            socket.on('solicitudTiendaActualizada', (data) => {
+                console.log('📢 [Tienda] solicitudTiendaActualizada:', data);
+                invalidarCachePedidosTienda();
+                pedirRefrescoPedidos();
+                if (typeof cargarSolicitudesDomi === 'function') cargarSolicitudesDomi();
+                const s = data && data.solicitud;
+                if (s && s.estado === 'asignada') {
+                    initAudioTienda();
+                    if (audioCtxTienda && audioCtxTienda.state === 'running') sonidoNuevoPedidoTienda();
+                    mostrarToastTienda(
+                        '¡Solicitud tomada!',
+                        `Un domiciliario aceptó la solicitud ${s.numeroPedido || s.id}. El pedido ya está en tu lista.`,
+                        'success',
+                        8000
+                    );
+                }
+            });
+
+            socket.on('solicitudAsignada', (data) => {
+                if (data && String(data.tiendaId) === String(sesion.info.id)) {
+                    invalidarCachePedidosTienda();
+                    pedirRefrescoPedidos();
+                }
+            });
+
             socket.on('nuevoPedidoTienda', (data) => {
                 console.log('🛎️ [Tienda] nuevoPedidoTienda:', data);
                 invalidarCachePedidosTienda();
@@ -636,6 +797,11 @@
                 console.log('🔄 [Tienda] estadoActualizado:', data);
                 invalidarCachePedidosTienda();
                 pedirRefrescoPedidos();
+                // ★ v3.7: el pedido derivado de una solicitud (SD-) cambió de
+                // estado (en camino/entregado/cancelado) → la pestaña Solicitudes
+                // se refresca sola: la tarjeta pasa a 'Entregada' (sin Cancelar),
+                // o vuelve a 'Buscando domiciliario…' si el pedido fue cancelado.
+                if (typeof cargarSolicitudesDomi === 'function') cargarSolicitudesDomi();
             });
 
             socket.on('pedidoAsignado', (data) => {

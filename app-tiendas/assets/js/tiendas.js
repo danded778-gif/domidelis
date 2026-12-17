@@ -9,7 +9,39 @@ function formatearPesosTienda(n) {
 
 function getMiComision() {
     const sesion = obtenerSesionTienda();
-    return sesion.info && sesion.info.comision ? parseFloat(sesion.info.comision) : 20;
+    const comision = sesion.info && sesion.info.comision;
+    if (comision === undefined || comision === null || String(comision).trim() === '') return 20;
+    const porcentaje = Number(comision);
+    return Number.isFinite(porcentaje) ? porcentaje : 20;
+}
+
+function calcularResumenVentasTienda(pedidosEntregados, comisionPct) {
+    const resumen = {
+        totalVentas: 0,
+        totalComision: 0,
+        totalNeto: 0,
+        totalPedidos: 0,
+        pedidos: []
+    };
+
+    pedidosEntregados.forEach(pedido => {
+        const ventaProductos = Number(pedido.total) || 0;
+        const comisionCalculada = ventaProductos * (comisionPct / 100);
+        const netoEstimado = ventaProductos - comisionCalculada;
+
+        resumen.totalVentas += ventaProductos;
+        resumen.totalComision += comisionCalculada;
+        resumen.totalNeto += netoEstimado;
+        resumen.totalPedidos++;
+        resumen.pedidos.push({
+            pedido,
+            ventaProductos,
+            comisionCalculada,
+            netoEstimado
+        });
+    });
+
+    return resumen;
 }
 
 // --- TABS ---
@@ -23,6 +55,7 @@ function cambiarTab(tab) {
     // Cargar datos dinámicos al cambiar de tab
     if(tab === 'productos') cargarProductos();
     if(tab === 'pedidos') cargarPedidos('cambio de pestaña');
+    if(tab === 'solicitudes' && typeof cargarSolicitudesDomi === 'function') cargarSolicitudesDomi();
     if(tab === 'comision') cargarDatosComision('cambio a pestaña Comisión');
     if(tab === 'configuracion') cargarConfiguracion();
 }
@@ -70,6 +103,8 @@ let pedidosTiendaCache = null;
 let pedidosTiendaCacheTimestamp = 0;
 let pedidosTiendaCacheVersion = 0;
 const PEDIDOS_TIENDA_CACHE_TTL_MS = 30 * 1000;
+let pedidosEntregadosTiendaCache = [];
+let graficoPedidosEntregadosTienda = null;
 
 function invalidarCachePedidosTienda() {
     pedidosTiendaCache = null;
@@ -163,7 +198,7 @@ function cargarPedidos(origen = 'reintento') {
                 return;
             }
 
-            grid.innerHTML = pedidos.map(p => crearTarjetaPedido(p, { modo: 'tienda' })).join('');
+            renderizarPedidosTienda(pedidos);
             grid.dataset.cargado = 'true';
             EstadoCargaTienda.mostrarConexion('', '');
         } catch (err) {
@@ -198,10 +233,43 @@ function cargarPedidos(origen = 'reintento') {
     return cargaPedidosEnCurso;
 }
 
+function leerFiltrosPedido(prefix, mesActualPorDefecto = false) {
+    const filtros = {
+        desde: document.getElementById(`${prefix}-desde`)?.value || '',
+        hasta: document.getElementById(`${prefix}-hasta`)?.value || '',
+        busqueda: document.getElementById(`${prefix}-busqueda`)?.value || ''
+    };
+    if (mesActualPorDefecto && !filtros.desde && !filtros.hasta) {
+        Object.assign(filtros, FiltrosPedidos.obtenerRangoMesActual());
+    }
+    return filtros;
+}
+
+function renderizarPedidosTienda(pedidos = pedidosTiendaCache || []) {
+    const grid = document.getElementById('lista-pedidos');
+    if (!grid) return;
+    const filtrados = FiltrosPedidos.filtrar(pedidos, leerFiltrosPedido('pedidos-tienda', true));
+    grid.innerHTML = filtrados.length
+        ? filtrados.map(p => crearTarjetaPedidoTienda(p)).join('')
+        : '<div class="panel-card empty-state">No hay pedidos para las fechas o búsqueda seleccionadas.</div>';
+}
+
+function filtrarPedidosTienda() {
+    renderizarPedidosTienda();
+}
+
+function restablecerFiltrosPedidosTienda() {
+    const rango = FiltrosPedidos.obtenerRangoMesActual();
+    document.getElementById('pedidos-tienda-desde').value = rango.desde;
+    document.getElementById('pedidos-tienda-hasta').value = rango.hasta;
+    document.getElementById('pedidos-tienda-busqueda').value = '';
+    renderizarPedidosTienda();
+}
+
 // ============================================
-// LÓGICA PARA LA PESTAÑA DE COMISIONES
+// LÓGICA PARA EL RESUMEN DE VENTAS E HISTORIAL
 // ============================================
-async function cargarDatosComision(origen = 'pestaña Comisión') {
+async function cargarDatosComision(origen = 'pestaña Ventas e historial') {
     const comisionPct = getMiComision();
     
     const pctText = document.getElementById('comision-pct-text');
@@ -210,64 +278,115 @@ async function cargarDatosComision(origen = 'pestaña Comisión') {
     try {
         const todosPedidos = await obtenerPedidosTienda(origen);
         
-        const pedidosEntregados = todosPedidos.filter(p => p.estado === 'entregado');
-
-        let totalVentas = 0;
-        let totalComision = 0;
-        let totalNeto = 0;
-        let filasHTML = '';
-
-        pedidosEntregados.forEach(pedido => {
-            const subtotalPedido = parseFloat(pedido.total) || 0; 
-            const comisionPedido = subtotalPedido * (comisionPct / 100);
-            const netoPedido = subtotalPedido - comisionPedido;
-
-            totalVentas += subtotalPedido;
-            totalComision += comisionPedido;
-            totalNeto += netoPedido;
-
-            const fechaFormateada = window.FechaPedido
-                ? window.FechaPedido.formatear(pedido.fecha)
-                : new Date(pedido.fecha).toLocaleString('es-CO', { timeZone: 'America/Bogota' });
-            filasHTML += `
-                <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
-                    <td style="padding: 10px; text-align: center;">${pedido.id}</td>
-                    <td style="padding: 10px; text-align: center;">${fechaFormateada}</td>
-                    <td style="padding: 10px; text-align: center;">${pedido.metodoPago || 'N/A'}</td>
-                    <td style="padding: 10px; text-align: right;">${formatearPesosTienda(subtotalPedido)}</td>
-                    <td style="padding: 10px; text-align: right; color: #F4A261;">- ${formatearPesosTienda(comisionPedido)}</td>
-                    <td style="padding: 10px; text-align: right; color: #2A9D8F; font-weight: bold;">${formatearPesosTienda(netoPedido)}</td>
-                </tr>
-            `;
-        });
-
-        const elVentas = document.getElementById('comision-ventas-total');
-        const elDescontada = document.getElementById('comision-descontada');
-        const elNeta = document.getElementById('comision-ganancia-neta');
-        
-        if(elVentas) elVentas.innerText = formatearPesosTienda(totalVentas);
-        if(elDescontada) elDescontada.innerText = `- ${formatearPesosTienda(totalComision)}`;
-        if(elNeta) elNeta.innerText = formatearPesosTienda(totalNeto);
-
-        const tbody = document.getElementById('tbody-comisiones');
-        if (tbody) {
-            if (totalVentas === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:#888;">Aún no tienes pedidos entregados.</td></tr>`;
-            } else {
-                filasHTML += `
-                    <tr style="background: #5D4037; color: white; font-weight: bold; border-top: 2px solid #E63946;">
-                        <td colspan="3" style="padding: 12px; text-align: right;">TOTALES:</td>
-                        <td style="padding: 12px; text-align: right;">${formatearPesosTienda(totalVentas)}</td>
-                        <td style="padding: 12px; text-align: right;">- ${formatearPesosTienda(totalComision)}</td>
-                        <td style="padding: 12px; text-align: right;">${formatearPesosTienda(totalNeto)}</td>
-                    </tr>
-                `;
-                tbody.innerHTML = filasHTML;
-            }
-        }
+        pedidosEntregadosTiendaCache = todosPedidos.filter(p => p.estado === 'entregado');
+        renderizarHistorialTienda(comisionPct);
     } catch (error) {
         console.error('Error cargando comisiones:', error);
     }
+}
+
+function aplicarFiltrosHistorialTienda() {
+    renderizarHistorialTienda(getMiComision());
+}
+
+function restablecerFiltrosHistorialTienda() {
+    const rango = FiltrosPedidos.obtenerRangoMesActual();
+    document.getElementById('historial-tienda-desde').value = rango.desde;
+    document.getElementById('historial-tienda-hasta').value = rango.hasta;
+    document.getElementById('historial-tienda-busqueda').value = '';
+    aplicarFiltrosHistorialTienda();
+}
+
+function renderizarHistorialTienda(comisionPct) {
+    const opciones = leerFiltrosPedido('historial-tienda', true);
+    const pedidosFiltrados = FiltrosPedidos.filtrar(pedidosEntregadosTiendaCache, opciones);
+    const resumen = calcularResumenVentasTienda(pedidosFiltrados, comisionPct);
+    const filasHTML = resumen.pedidos.map(({ pedido, ventaProductos, comisionCalculada, netoEstimado }) => {
+        const fechaFormateada = window.FechaPedido
+            ? window.FechaPedido.formatear(pedido.fecha)
+            : FiltrosPedidos.obtenerFechaBogota(pedido.fecha);
+        return `
+            <tr style="border-bottom: 1px solid rgba(0,0,0,0.05);">
+                <td style="padding: 10px; text-align: center;">${escapeQuotes(pedido.numeroPedido || pedido.id)}</td>
+                <td style="padding: 10px; text-align: center;">${fechaFormateada}</td>
+                <td style="padding: 10px; text-align: center;">${escapeQuotes(pedido.metodoPago || 'N/A')}</td>
+                <td style="padding: 10px; text-align: right;">${formatearPesosTienda(ventaProductos)}</td>
+                <td style="padding: 10px; text-align: right; color: #F4A261;">${formatearPesosTienda(comisionCalculada)}</td>
+                <td style="padding: 10px; text-align: right; color: #2A9D8F; font-weight: bold;">${formatearPesosTienda(netoEstimado)}</td>
+            </tr>`;
+    }).join('');
+
+    const elVentas = document.getElementById('comision-ventas-total');
+    const elDescontada = document.getElementById('comision-descontada');
+    const elNeta = document.getElementById('comision-ganancia-neta');
+    const elPedidos = document.getElementById('comision-pedidos-total');
+    const elContadorHistorial = document.getElementById('historial-tienda-contador');
+    if (elVentas) elVentas.textContent = formatearPesosTienda(resumen.totalVentas);
+    if (elDescontada) elDescontada.textContent = formatearPesosTienda(resumen.totalComision);
+    if (elNeta) elNeta.textContent = formatearPesosTienda(resumen.totalNeto);
+    if (elPedidos) elPedidos.textContent = resumen.totalPedidos.toLocaleString('es-CO');
+    if (elContadorHistorial) {
+        elContadorHistorial.textContent = `${resumen.totalPedidos} pedido${resumen.totalPedidos === 1 ? '' : 's'}`;
+    }
+
+    const tbody = document.getElementById('tbody-comisiones');
+    if (tbody) {
+        tbody.innerHTML = resumen.totalPedidos === 0
+            ? '<tr><td colspan="6" style="text-align:center; padding:20px; color:#888;">No hay pedidos entregados para este período o búsqueda.</td></tr>'
+            : `${filasHTML}
+                <tr style="background: #5D4037; color: white; font-weight: bold; border-top: 2px solid #E63946;">
+                    <td colspan="3" style="padding: 12px; text-align: right;">TOTALES:</td>
+                    <td style="padding: 12px; text-align: right;">${formatearPesosTienda(resumen.totalVentas)}</td>
+                    <td style="padding: 12px; text-align: right;">${formatearPesosTienda(resumen.totalComision)}</td>
+                    <td style="padding: 12px; text-align: right;">${formatearPesosTienda(resumen.totalNeto)}</td>
+                </tr>`;
+    }
+
+    renderizarGraficoPedidosTienda(pedidosFiltrados);
+}
+
+function renderizarGraficoPedidosTienda(pedidos) {
+    const canvas = document.getElementById('grafico-pedidos-entregados');
+    if (!canvas) return;
+    if (typeof Chart === 'undefined') {
+        const aviso = document.getElementById('chart-historial-aviso');
+        if (aviso) {
+            aviso.hidden = false;
+            aviso.textContent = 'No se pudo cargar Chart.js. Los datos del historial siguen disponibles en la tabla.';
+        }
+        console.error('Chart.js no está disponible; el historial tabular sigue disponible.');
+        return;
+    }
+    const aviso = document.getElementById('chart-historial-aviso');
+    if (aviso) aviso.hidden = true;
+
+    const pedidosPorDia = new Map();
+    pedidos.forEach(pedido => {
+        const dia = FiltrosPedidos.obtenerFechaBogota(pedido.fecha);
+        if (dia) pedidosPorDia.set(dia, (pedidosPorDia.get(dia) || 0) + 1);
+    });
+    const dias = Array.from(pedidosPorDia.keys()).sort();
+
+    if (graficoPedidosEntregadosTienda) graficoPedidosEntregadosTienda.destroy();
+    graficoPedidosEntregadosTienda = new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: dias,
+            datasets: [{
+                label: 'Pedidos entregados',
+                data: dias.map(dia => pedidosPorDia.get(dia)),
+                backgroundColor: 'rgba(42, 157, 143, 0.75)',
+                borderColor: '#2A9D8F',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+            plugins: { legend: { display: false } }
+        }
+    });
 }
 
 // ============================================
@@ -285,7 +404,7 @@ async function cargarConfiguracion() {
 
         if (info) {
             if(elNombre) elNombre.textContent = info.nombre || 'Sin nombre';
-            if(elComision) elComision.textContent = (info.comision || 20) + '%';
+            if(elComision) elComision.textContent = getMiComision() + '%';
             if(elDescripcion) elDescripcion.value = info.descripcion || '';
             if(elDireccion) elDireccion.value = info.direccion || '';
 
@@ -313,6 +432,7 @@ async function cargarConfiguracion() {
             setVal('horario-fri', horarioObj.fri);
             setVal('horario-sat', horarioObj.sat);
             setVal('horario-sun', horarioObj.sun);
+            if (typeof sincronizarEditorHorariosTienda === 'function') sincronizarEditorHorariosTienda();
 
         } else {
             if(elNombre) elNombre.textContent = 'Error al cargar';
@@ -325,6 +445,11 @@ async function cargarConfiguracion() {
 async function guardarDatosTienda(event) {
     event.preventDefault();
     const sesion = obtenerSesionTienda();
+
+    if (typeof actualizarValoresHorariosTienda === 'function') {
+        const validacionHorario = actualizarValoresHorariosTienda();
+        if (!validacionHorario.ok) return alert(validacionHorario.error);
+    }
     
     const direccion = document.getElementById('conf-direccion').value;
     const descripcion = document.getElementById('conf-descripcion').value;
@@ -398,6 +523,9 @@ async function cambiarPasswordTienda(event) {
 //   Si sigue cargando productos, la pestaña Pedidos abre VACÍA.
 // ============================================
 document.addEventListener('DOMContentLoaded', () => {
+    restablecerFiltrosPedidosTienda();
+    restablecerFiltrosHistorialTienda();
+
     // Cargar la información de la tienda en el título
     const sesion = obtenerSesionTienda();
     const titulo = document.getElementById('titulo-tienda');
@@ -412,20 +540,13 @@ document.addEventListener('DOMContentLoaded', () => {
 // ============================================
 // ★ NUEVO: CAMBIAR ESTADO DEL PEDIDO (PRIORIDAD 1)
 // Llamado por los botones [Aceptar] y [Listo] que renderiza
-// renderAccionesTienda() en pedido-card.js.
-// Llama al proxy /api?action=actualizarEstado — el backend
+// renderAccionesTienda() en estados-pedido.js y genera la
+// tarjeta-tienda.js. Llama al proxy /api?action=actualizarEstado — el backend
 // ya emite el socket 'estadoActualizado' a todos los paneles.
 // ============================================
-async function cambiarEstadoPedido(pedidoId, nuevoEstado) {
+async function cambiarEstadoPedido(pedidoId, nuevoEstado, numeroPedido) {
   if (!pedidoId || !nuevoEstado) return;
-
-  const mensajes = {
-    'aceptado': `¿Aceptar el pedido #${pedidoId}?`,
-    'listo':    `¿Marcar el pedido #${pedidoId} como LISTO?`
-  };
-  if (!confirm(mensajes[nuevoEstado] || `¿Cambiar estado del pedido #${pedidoId} a "${nuevoEstado}"?`)) {
-    return;
-  }
+  const numeroVisible = numeroPedido || pedidoId;
 
   try {
     const url = `${BASE_API_URL}/api?action=actualizarEstado&pedidoId=${pedidoId}&estado=${encodeURIComponent(nuevoEstado)}`;
@@ -435,7 +556,7 @@ async function cambiarEstadoPedido(pedidoId, nuevoEstado) {
     if (data.success) {
       mostrarToastTienda(
         '✅ Estado actualizado',
-        `Pedido #${pedidoId} → ${nuevoEstado.toUpperCase()}`,
+        `Pedido #${numeroVisible} → ${nuevoEstado.toUpperCase()}`,
         'success',
         4000
       );

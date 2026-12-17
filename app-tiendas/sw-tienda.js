@@ -41,7 +41,7 @@ messaging.onBackgroundMessage((payload) => {
 // ============================================
 // CONFIGURACIÓN PWA (Caché)
 // ============================================
-const CACHE_NAME = 'tienda-cache-v1.1.5';
+const CACHE_NAME = 'tienda-cache-v1.1.6';
 
 // Archivos estáticos de la tienda para cachear al instalar (RUTAS ABSOLUTAS)
 const ARCHIVOS_ESTATICOS_TIENDA = [
@@ -49,8 +49,10 @@ const ARCHIVOS_ESTATICOS_TIENDA = [
   '/app-tiendas/login-tienda.html',
   '/app-tiendas/manifest-tienda.json',
   '/app-tiendas/assets/css/tiendas.css',
+  '/assets/css/horarios-semanales.css',
   '/app-tiendas/assets/js/config-tienda.js',
   '/app-tiendas/assets/js/tiendas.js',
+  '/app-tiendas/assets/js/horarios-tienda.js',
   '/app-tiendas/assets/js/components/estado-carga.js',
   '/app-tiendas/assets/img/icon-192x192.png',
   '/app-tiendas/assets/img/icon-512x512.png'
