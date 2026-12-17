@@ -252,64 +252,6 @@
 /* ============================================
    4. HISTORIAL Y ESTADÍSTICAS
    ============================================ */
-.historial-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-    background: white;
-    padding: 1rem 1.5rem;
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
-}
-
-.historial-titulo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.3rem;
-    color: var(--dark);
-    margin: 0;
-}
-
-.historial-controles {
-    display: flex;
-    gap: 0.8rem;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.filtro-grupo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.filtro-grupo label {
-    font-weight: 500;
-    color: var(--gray);
-    font-size: 0.9rem;
-}
-
-.filtro-grupo select,
-.filtro-grupo input {
-    padding: 0.6rem 1rem;
-    border: 2px solid #e0e0e0;
-    border-radius: 25px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    min-width: 200px;
-    transition: var(--transition);
-}
-
-.filtro-grupo select:focus,
-.filtro-grupo input:focus {
-    outline: none;
-    border-color: var(--primary);
-}
-
 .acciones-masivas {
     display: flex;
     gap: 0.5rem;
@@ -358,13 +300,6 @@
     color: var(--gray);
     font-size: 0.9rem;
     margin-left: auto;
-}
-
-.tabla-historial-container {
-    background: white;
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
 }
 
 #tablaHistorialPedidos {
@@ -437,78 +372,6 @@
     background: #fafafa;
 }
 
-.historial-stats {
-    display: flex;
-    gap: 1rem;
-}
-
-.stat-box {
-    background: white;
-    padding: 1rem 1.5rem;
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    text-align: center;
-    min-width: 120px;
-}
-
-.stat-box i {
-    font-size: 1.5rem;
-    color: var(--success);
-    margin-bottom: 0.5rem;
-}
-
-.stat-box span {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--dark);
-}
-
-.stat-box small {
-    color: var(--gray);
-    font-size: 0.8rem;
-}
-
-.filtros-historial {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-}
-
-.filtro-btn {
-    padding: 0.6rem 1.2rem;
-    background: white;
-    border: 2px solid #e0e0e0;
-    border-radius: 25px;
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--gray);
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.filtro-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-}
-
-.filtro-btn.active {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: white;
-}
-
-.historial-card {
-    opacity: 0.85;
-    border-left-color: var(--success) !important;
-}
-
-.historial-card:hover {
-    opacity: 1;
-}
-
 .fecha-entrega {
     background: var(--success);
     color: white;
@@ -516,15 +379,6 @@
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 500;
-}
-
-.historial-acciones {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px dashed #ddd;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
 .tiempo-entrega {
@@ -608,21 +462,6 @@
         scroll-snap-align: start;
     }
 
-    .historial-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .historial-stats {
-        width: 100%;
-        justify-content: space-around;
-    }
-
-    .stat-box {
-        flex: 1;
-        padding: 0.8rem;
-    }
-
     table {
         font-size: 0.85rem;
     }
@@ -652,12 +491,6 @@
     text-transform: none;
     letter-spacing: normal;
     font-size: 0.9rem;
-}
-
-/* B. Scroll horizontal REAL en el contenedor (mata el overflow:hidden) */
-.tabla-historial-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
 }
 
 /* C. Botones de acción circulares (idénticos a los de Usuarios),
@@ -767,3 +600,128 @@
   transition: all 0.2s ease;
 }
 .btn-sm:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+/* ============================================
+   ★ v3.0 SOLICITUDES DOMI (sección admin)
+   ============================================ */
+.solicitudes-domi-descripcion {
+    font-size: 0.88rem;
+    color: var(--gray);
+    background: var(--light);
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 1rem;
+}
+
+.solicitudes-domi-subtitulo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 1rem;
+    color: var(--dark);
+    margin: 1rem 0 0.6rem;
+}
+
+.solicitudes-domi-subtitulo small,
+.solicitudes-domi-subtitulo-sec { color: var(--gray); font-weight: 500; }
+
+.solicitud-admin-card.solicitud-admin-pendiente {
+    border-left: 4px solid var(--secondary);
+    background: linear-gradient(135deg, rgba(244, 162, 97, 0.07), rgba(255, 255, 255, 1));
+}
+
+.solicitud-admin-detalle { font-size: 0.85rem; color: var(--gray); margin: 4px 0; }
+.solicitud-admin-asignada { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+
+/* ============================================
+   ★ v3.5 TARJETA COMPACTA DEL ADMIN (pedidos activos)
+   Mismo lenguaje visual que la tarjeta compacta del
+   domiciliario v2.0 (domiciliario.css, mockup del tendero):
+   fecha en línea propia, info en grid entrega|dinero,
+   botones a lo ancho. admin.html y domiciliario.html cargan
+   panel.css, así que las clases compartidas (.pedido-fecha-linea,
+   .pedido-info-grid, .pedido-dato) quedan definidas con valores
+   IDÉNTICOS a los de domiciliario.css — cero cambio visual en el
+   panel del domiciliario.
+   ============================================ */
+.pedido-card-admin {
+    padding: 1rem 1.1rem;
+}
+
+.pedido-card-admin .pedido-header { margin-bottom: 0.3rem; }
+.pedido-card-admin .pedido-header h3 { font-size: 1.02rem; }
+
+.pedido-fecha-linea {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin: 0 0 0.65rem;
+}
+
+.pedido-fecha-linea i { color: var(--secondary); }
+
+.pedido-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    padding: 0.65rem 0;
+    border-top: 1px dashed rgba(0, 0, 0, 0.12);
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.pedido-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    justify-content: center;
+    min-width: 0;
+}
+
+.pedido-info-col + .pedido-info-col {
+    padding-left: 0.95rem;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.pedido-dato {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: var(--dark);
+}
+
+.pedido-dato i {
+    color: var(--accent);
+    width: 1.05em;
+    margin-top: 0.16rem;
+    text-align: center;
+}
+
+.pedido-dato a { color: var(--dark); font-weight: 600; text-decoration: none; }
+
+.pedido-dato-total span { font-weight: 800; font-size: 1rem; }
+.pedido-dato-propina-alta span { color: var(--accent); font-weight: 700; }
+.pedido-dato-propina-cero { color: var(--gray); }
+.pedido-dato-propina-cero i { color: var(--gray); }
+.pedido-dato-domiciliario span { font-weight: 600; }
+
+.pedido-card-admin .productos-resumen { margin-top: 0.65rem; padding-top: 0.65rem; }
+.pedido-card-admin .productos-resumen > strong {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--dark);
+}
+.pedido-card-admin .productos-resumen > strong i { color: var(--secondary); }
+
+.pedido-card-admin .comp-check { color: var(--success); font-weight: 700; }
+
+/* Botones: Asignar/Estado 50/50 y "Ver detalle" a lo ancho */
+.pedido-card-admin .estado-botones { margin-top: 0.75rem; }
+.pedido-card-admin .estado-botones .btn { flex: 1; min-width: 100px; }
+.pedido-card-admin .estado-botones .btn-ver-detalle { flex-basis: 100%; min-width: 0; }

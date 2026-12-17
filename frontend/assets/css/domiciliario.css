@@ -5,18 +5,98 @@
 /* Saludo superior */
 .domiciliario-saludo {
     text-align: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.35rem;
 }
 
 .domiciliario-saludo h2 {
     color: var(--dark);
-    font-size: 1.5rem;
+    font-size: 1.05rem;
     font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
 }
 
 .domiciliario-saludo span {
     color: var(--primary);
     font-weight: 800;
+}
+
+/* Compacta la navegación y el título para dejar más pedidos a la vista. */
+body:has(#nombre-usuario-top) .tabs-container {
+    gap: 0.35rem;
+    margin-bottom: 0.65rem;
+    padding-bottom: 0.25rem;
+    border-bottom-width: 2px;
+}
+
+body:has(#nombre-usuario-top) .tabs-container .tab-btn {
+    gap: 0.35rem;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.82rem;
+}
+
+body:has(#nombre-usuario-top) .section-title {
+    font-size: 1.2rem;
+    line-height: 1.25;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+}
+
+@media (max-width: 480px) {
+    .domiciliario-saludo h2 { font-size: 0.98rem; }
+
+    body:has(#nombre-usuario-top) main > .container { padding-left: 12px; padding-right: 12px; }
+
+    body:has(#nombre-usuario-top) .pedidos-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.55rem;
+    }
+
+    .pedido-card-domi { padding: 0.7rem; }
+    .pedido-card-domi .pedido-info-grid { gap: 0.25rem 0.45rem; padding: 0.45rem 0; }
+    .pedido-card-domi .pedido-dato { font-size: 0.78rem; }
+    .pedido-card-domi .productos-resumen { margin-top: 0.4rem; padding-top: 0.4rem; }
+    .pedido-card-domi .pedido-recogida-tienda { padding: 0.5rem; }
+    .pedido-card-domi .estado-botones { gap: 0.4rem; margin-top: 0.5rem; }
+
+    body:has(#nombre-usuario-top) .tabs-container .tab-btn {
+        padding: 0.45rem 0.65rem;
+        font-size: 0.78rem;
+    }
+
+    body:has(#nombre-usuario-top) .section-title { font-size: 1.08rem; }
+}
+
+@media (min-width: 390px) and (max-width: 768px) {
+    .pedido-card-domi {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 0.1rem 0.55rem;
+    }
+
+    .pedido-card-domi > .pedido-header,
+    .pedido-card-domi > .pedido-fecha-linea,
+    .pedido-card-domi > .estado-botones { grid-column: 1 / -1; }
+
+    .pedido-card-domi .pedido-info-grid {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+        align-self: center;
+    }
+
+    .pedido-card-domi .pedido-info-col + .pedido-info-col {
+        padding: 0.2rem 0 0;
+        border-left: 0;
+    }
+
+    .pedido-card-domi .productos-resumen-tiendas {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.35rem;
+    }
+
+    .pedido-card-domi .estado-botones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pedido-card-domi .estado-botones .btn { min-width: 0; padding: 0.45rem 0.2rem; font-size: 0.72rem; }
+    .pedido-card-domi .estado-botones .btn-accion-principal { flex-basis: auto; }
 }
 
 /* Productos del pedido agrupados por tienda para facilitar la recogida */
@@ -124,3 +204,155 @@
 .config-card .btn-block {
     margin-top: 1rem;
 }
+
+/* ============================================
+   ★ v3.0 SOLICITUDES DISPONIBLES (desde tiendas)
+   ============================================ */
+.solicitudes-disponibles { margin-bottom: 1.5rem; }
+
+.solicitudes-disponibles-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+    color: var(--dark);
+    margin: 0.5rem 0 0.8rem;
+}
+
+.solicitudes-disponibles-titulo small { font-size: 0.8rem; color: var(--gray); font-weight: 400; }
+
+.solicitud-disponible-card {
+    border-left: 4px solid var(--secondary);
+    background: linear-gradient(135deg, rgba(244, 162, 97, 0.06), rgba(255, 255, 255, 1));
+}
+
+.solicitud-disponible-detalle { font-size: 0.85rem; color: var(--gray); margin: 4px 0; }
+
+/* ============================================
+   ★ v2.0 TARJETA COMPACTA DEL DOMICILIARIO
+   (mockup: fecha propia, grid entrega|dinero,
+    botones a lo ancho) — solo panel domiciliario.
+   ============================================ */
+.pedido-card-domi {
+    padding: 1rem 1.1rem;
+}
+
+@media (min-width: 769px) {
+    /* Menos columnas, pero tarjetas más anchas para distribuir el contenido
+       en horizontal y reducir la altura de cada pedido. */
+    body:has(#nombre-usuario-top) .pedidos-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+        gap: 0.85rem;
+    }
+
+    .pedido-card-domi {
+        display: grid;
+        grid-template-columns: minmax(190px, 0.85fr) minmax(240px, 1.15fr);
+        gap: 0.15rem 0.9rem;
+        padding: 0.8rem 0.9rem;
+        align-items: start;
+    }
+
+    .pedido-card-domi > .pedido-header,
+    .pedido-card-domi > .pedido-fecha-linea,
+    .pedido-card-domi > .estado-botones {
+        grid-column: 1 / -1;
+    }
+
+    .pedido-card-domi .productos-resumen-tiendas {
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 0.45rem;
+    }
+
+    .pedido-card-domi .productos-resumen-tiendas > strong { grid-column: 1 / -1; }
+    .pedido-card-domi .pedido-info-grid { align-self: center; }
+    .pedido-card-domi .productos-resumen { margin-top: 0.2rem; padding-top: 0.4rem; }
+    .pedido-card-domi .estado-botones { margin-top: 0.45rem; }
+    .pedido-card-domi .estado-botones .btn-accion-principal { flex-basis: auto; }
+}
+
+.pedido-card-domi .pedido-header { margin-bottom: 0.3rem; }
+.pedido-card-domi .pedido-header h3 { font-size: 1.02rem; }
+
+.pedido-fecha-linea {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin: 0 0 0.65rem;
+}
+
+.pedido-fecha-linea i { color: var(--secondary); }
+
+.pedido-info-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0.35rem 1rem;
+    padding: 0.65rem 0;
+    border-top: 1px dashed rgba(0, 0, 0, 0.12);
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+}
+
+.pedido-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    justify-content: center;
+    min-width: 0;
+}
+
+.pedido-info-col + .pedido-info-col {
+    padding-left: 0.95rem;
+    border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.pedido-dato {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+    color: var(--dark);
+}
+
+.pedido-dato i {
+    color: var(--accent);
+    width: 1.05em;
+    margin-top: 0.16rem;
+    text-align: center;
+}
+
+.pedido-dato a { color: var(--dark); font-weight: 600; text-decoration: none; }
+
+.pedido-dato-total span { font-weight: 800; font-size: 1rem; }
+.pedido-dato-propina-alta span { color: var(--accent); font-weight: 700; }
+.pedido-dato-propina-cero { color: var(--gray); }
+.pedido-dato-propina-cero i { color: var(--gray); }
+
+.pedido-card-domi .productos-resumen { margin-top: 0.65rem; padding-top: 0.65rem; }
+.pedido-card-domi .productos-resumen > strong {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--dark);
+}
+.pedido-card-domi .productos-resumen > strong i { color: var(--secondary); }
+
+.pedido-recogida-producto-nombre {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+}
+.pedido-recogida-producto-nombre i.fa-utensils {
+    color: var(--gray);
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.pedido-card-domi .comp-check { color: var(--success); font-weight: 700; }
+
+/* Botones: accion principal a lo ancho y Mapa/Detalle 50/50 */
+.pedido-card-domi .estado-botones { margin-top: 0.75rem; }
+.pedido-card-domi .estado-botones .btn { flex: 1; min-width: 100px; }
+.pedido-card-domi .estado-botones .btn-accion-principal { flex-basis: 100%; min-width: 0; }

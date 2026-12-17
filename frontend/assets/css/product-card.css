@@ -148,6 +148,7 @@
 .pc-badge--popular,
 .pc-badge--vendido { background: var(--secondary); }
 .pc-badge--nuevo { background: var(--accent); }
+.pc-badge--disponible { background: var(--primary); }
 .pc-badge--default { background: var(--primary); }
 
 /* ============================================
