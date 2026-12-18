@@ -1,7 +1,7 @@
 ## Estructura final en tu proyecto
 
 Listado de rutas de carpetas para el volumen Windows
-El n·mero de serie del volumen es 000000FF A025:E3A0
+El n·mero de serie del volumen es 
 C:.
 |   .gitignore
 |   output.doc
