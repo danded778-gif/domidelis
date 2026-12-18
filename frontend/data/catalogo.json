@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-18T04-37-58",
-  "ultimaActualizacion": "2026-12-18T04:37:58.261Z",
+  "version": "v2026-12-18T04-38-02",
+  "ultimaActualizacion": "2026-12-18T04:38:02.397Z",
   "tiendas": [
     {
       "id": 1,
@@ -4411,7 +4411,7 @@
     {
       "id": 1111,
       "nombre": "gdfgfdg",
-      "descripcion": "",
+      "descripcion": "fdgdfgfdgdf",
       "precio": 0,
       "imagen_url": "",
       "badge": "Disponible",
