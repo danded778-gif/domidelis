@@ -11,11 +11,6 @@ let miDomiciliarioId = null;
 // ★ VARIABLE GLOBAL PARA EL SONIDO REAL ★
 let audioAlerta = null;
 
-// ★ v3.8: Descuento fijo de Domidelis por domicilio entregado.
-//   Con tope: si el valor del envío es menor a $1.000, se descuenta solo el valor del envío
-//   (misma regla que aplica el backend al generar las liquidaciones y el informe "Pagos Domis").
-const DESCUENTO_DOMIDELIS_POR_DOMICILIO = 1000;
-
 // ─── NUEVA FUNCIÓN: FETCH SEGURO CON JWT ───
 async function fetchConToken(url, opciones = {}) {
     const token = localStorage.getItem('token');
@@ -317,7 +312,7 @@ function renderizarHistorial() {
             .localeCompare(FiltrosPedidos.obtenerFechaBogota(a.fechaEntregaLocal || a.fecha))
     );
 
-    actualizarEstadisticas();
+    actualizarEstadisticas(filtrados);
 
     if (!filtrados.length) {
         c.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><h3>Sin pedidos en este período</h3></div>`;
@@ -326,38 +321,11 @@ function renderizarHistorial() {
     c.innerHTML = filtrados.map(p => crearTarjetaPedidoHistorial(p)).join('');
 }
 
-// ★ v3.8: Valor del domicilio (envío) de un pedido = total − subtotal de productos.
-//   Misma fórmula que usan el backend (liquidaciones) y el informe "Pagos Domis" del admin.
-function calcularEnvioPedido(p) {
-    let productos = [];
-    try { productos = JSON.parse(p.productosJson || '[]'); } catch (e) { productos = []; }
-    const subtotalProductos = productos.reduce((s, pr) => s + (parseFloat(pr && pr.subtotal) || 0), 0);
-    return Math.max(0, (parseFloat(p.total) || 0) - subtotalProductos);
-}
-
-// ★ v3.8: Estadísticas FIJAS del DÍA (fecha Bogotá) — NO dependen de los filtros del historial.
-//   Caja 1: domicilios entregados hoy · Caja 2: valor de esos domicilios (envíos) ·
-//   Caja 3: descuento Domidelis de hoy (N × $1.000, con tope al valor del envío).
-function actualizarEstadisticas() {
-    const hoy = FiltrosPedidos.obtenerFechaBogota(new Date());
-    const entregadosHoy = pedidosHistorialCache.filter(p =>
-        FiltrosPedidos.obtenerFechaBogota(p.fechaEntregaLocal || p.fecha) === hoy
-    );
-
-    let valorDomiciliosHoy = 0;
-    let descuentoDomidelisHoy = 0;
-    entregadosHoy.forEach(p => {
-        const envio = calcularEnvioPedido(p);
-        valorDomiciliosHoy += envio;
-        descuentoDomidelisHoy += Math.min(envio, DESCUENTO_DOMIDELIS_POR_DOMICILIO);
-    });
-
-    const elEntregados = document.getElementById('total-entregados');
-    const elValor = document.getElementById('total-ganado');
-    const elDescuento = document.getElementById('descuento-domidelis-hoy');
-    if (elEntregados) elEntregados.textContent = entregadosHoy.length;
-    if (elValor) elValor.textContent = formatearPrecio(valorDomiciliosHoy);
-    if (elDescuento) elDescuento.textContent = formatearPrecio(descuentoDomidelisHoy);
+function actualizarEstadisticas(pedidos) {
+    const el1 = document.getElementById('total-entregados');
+    const el2 = document.getElementById('total-ganado');
+    if (el1) el1.textContent = pedidos.length;
+    if (el2) el2.textContent = formatearPrecio(pedidos.reduce((s, p) => s + parseFloat(p.total || 0), 0));
 }
 
 // ============================================
