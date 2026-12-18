@@ -1,9 +1,9 @@
 /* ============================================================
    Menú off-canvas de cliente (DOMI DELIS)
-   Ruta: frontend/cliente/menu/menu-cliente.js
+   Ruta: assets/js/cliente/menu/menu-cliente.js
    ------------------------------------------------------------
    Responsabilidades de ESTE módulo:
-   - Cargar el marcado del menú desde cliente/menu/menu-principal.html
+   - Cargar el marcado del menú desde assets/js/cliente/menu/menu-principal.html
      e inyectarlo en #montaje-menu-principal (index.html queda limpio).
    - Abrir/cerrar el menú deslizante (☰, X, fondo oscuro, ESC,
      botón atrás del celular vía DomiBack).
@@ -41,14 +41,14 @@
         promociones: 'contenedor-anuncios'
     };
 
-    /* ----- Carga del fragmento cliente/menu/menu-principal.html ----- */
+    /* ----- Carga del fragmento assets/js/cliente/menu/menu-principal.html ----- */
     function cargarMenu() {
         var montaje = document.getElementById('montaje-menu-principal');
         if (!montaje) {
             preparar();
             return;
         }
-        fetch('cliente/menu/menu-principal.html')
+        fetch('assets/js/cliente/menu/menu-principal.html')
             .then(function (respuesta) {
                 if (!respuesta.ok) throw new Error('HTTP ' + respuesta.status);
                 return respuesta.text();
@@ -58,7 +58,7 @@
                 preparar();
             })
             .catch(function (error) {
-                console.error('[Menú DOMI DELIS] No se pudo cargar cliente/menu/menu-principal.html:', error);
+                console.error('[Menú DOMI DELIS] No se pudo cargar assets/js/cliente/menu/menu-principal.html:', error);
             });
     }
 
