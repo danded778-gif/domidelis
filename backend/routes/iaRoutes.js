@@ -78,6 +78,13 @@ const LIMITE_POR_MINUTO_POR_IP = 15;
 const TIMEOUT_CONSULTA_MS = 180000;
 const TIMEOUT_PROVEEDOR_MS = 60000;
 const proveedoresIA = [
+  process.env.GEMINI_API_KEY && {
+    nombre: 'Gemini',
+    apiKey: process.env.GEMINI_API_KEY.replace(/\s+/g, ''),
+    modelo: process.env.GEMINI_MODEL || 'gemini-flash-latest',
+    endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
+    formato: 'gemini'
+  },
   IA_LOCAL && {
     nombre: 'Ollama local',
     modelo: OLLAMA_MODEL,
@@ -105,13 +112,6 @@ const proveedoresIA = [
     endpoint: 'https://openrouter.ai/api/v1/chat/completions',
     formato: 'openai'
   },
-  process.env.GEMINI_API_KEY && {
-    nombre: 'Gemini',
-    apiKey: process.env.GEMINI_API_KEY,
-    modelo: process.env.GEMINI_MODEL || 'gemini-flash-latest',
-    endpoint: 'https://generativelanguage.googleapis.com/v1beta/models',
-    formato: 'gemini'
-  }
 ].filter(Boolean);
 
 /* ---------------- rate-limit por IP (patrón anti-spam) ---------------- */
@@ -1045,13 +1045,12 @@ async function llamarProveedor(proveedor, prompt, tiempoRestante, emitirTexto) {
       generationConfig: {
         temperature: 0.4,
         maxOutputTokens: 1024,
-        responseMimeType: 'application/json',
+        responseMimeType: 'application/json'
         /* ★ v1.4: flash-latest (2.5) piensa antes de responder; ese
            pensamiento gastaba tokens (podía truncar el JSON) y en algunas
            pruebas llegaba hasta el cliente. thinkingBudget 0 lo desactiva.
            Si cambias GEMINI_MODEL a un modelo sin pensamiento (1.5/2.0),
            quita esta línea thinkingConfig. */
-        thinkingConfig: { thinkingBudget: 0 }
       }
     };
   } else {
