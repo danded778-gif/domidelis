@@ -30,7 +30,7 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const router = express.Router();
 
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwrfd53cAPzSsLA0kWLMypAvCTh64NkzTo3fcKX8e6yIZr0LvCD_dIqsBdGAUDaJ8XA/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbz7KK-RIibx3TVaJOb5mCluGNuQo5E_LEgbWeNw6DM00emSJ4GVQ4psjJX_R87zJIG-/exec';
 const JWT_SECRET = process.env.JWT_SECRET;
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
 const DOMICILIARIOS_CACHE_TTL_MS = 60 * 1000;

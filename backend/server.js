@@ -79,7 +79,7 @@ if (!JWT_SECRET) {
 // ★ v2.4: CONFIGURACIÓN DEL GAS + CLAVE SECRETA
 // ============================================
 // GAS_URL ahora es opcional por .env (si no está, usa la URL actual).
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwrfd53cAPzSsLA0kWLMypAvCTh64NkzTo3fcKX8e6yIZr0LvCD_dIqsBdGAUDaJ8XA/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbz7KK-RIibx3TVaJOb5mCluGNuQo5E_LEgbWeNw6DM00emSJ4GVQ4psjJX_R87zJIG-/exec';
 
 // Clave compartida con el Apps Script. OBLIGATORIA: sin ella el GAS rechaza todo.
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
