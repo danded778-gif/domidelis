@@ -113,7 +113,7 @@ const ARCHIVOS_ESTATICOS = [
   '/assets/js/checkout.js',
   '/confirmacion.html',
   '/assets/js/domiciliario.js',
-  '/assets/js/informe-financiero.js',
+  
   '/assets/js/notificaciones.js',
   '/assets/js/auth-guard.js',
   '/assets/img/icon-192x192.png',
