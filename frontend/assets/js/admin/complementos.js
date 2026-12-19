@@ -8,14 +8,70 @@ async function abrirModalComplementos(productoId) {
 
     document.getElementById('complementoProductoId').value = productoId;
     document.getElementById('complementoProductoNombre').textContent = producto.nombre;
-    document.getElementById('formComplemento').reset();
+    cancelarEdicionComplemento();
 
     document.getElementById('modalComplementos').classList.add('active');
     await cargarComplementos(productoId);
 }
 
 function cerrarModalComplementos() {
+    cancelarEdicionComplemento();
     document.getElementById('modalComplementos').classList.remove('active');
+}
+
+function prepararFormComplemento(editando) {
+    const titulo = document.getElementById('complementoFormTitulo');
+    const btn = document.querySelector("#formComplemento button[type='submit']");
+    const btnCancelar = document.getElementById('btnCancelarEdicionComplemento');
+
+    titulo.innerHTML = editando
+        ? '<i class="fas fa-edit"></i> Editar Complemento'
+        : '<i class="fas fa-plus-circle"></i> Agregar Nuevo Complemento';
+    btn.innerHTML = editando
+        ? '<i class="fas fa-save"></i> Guardar Cambios'
+        : '<i class="fas fa-plus"></i> Agregar Complemento';
+    btnCancelar.style.display = editando ? '' : 'none';
+}
+
+function fijarValorSelect(select, valor, etiqueta) {
+    const v = String(valor);
+    if (![...select.options].some(o => o.value === v)) {
+        const opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = etiqueta;
+        opt.dataset.temporal = '1';
+        select.appendChild(opt);
+    }
+    select.value = v;
+}
+
+function limpiarOpcionesTemporales() {
+    document.querySelectorAll('#formComplemento option[data-temporal]').forEach(o => o.remove());
+}
+
+function editarComplemento(id) {
+    const c = complementosCache.find(x => String(x.id) === String(id));
+    if (!c) return;
+
+    limpiarOpcionesTemporales();
+    document.getElementById('complementoId').value = c.id;
+    document.getElementById('complementoGrupo').value = c.grupo || '';
+    fijarValorSelect(document.getElementById('complementoTipo'), c.tipo || 'extra', c.tipo || 'extra');
+    document.getElementById('complementoNombre').value = c.nombre || '';
+    document.getElementById('complementoPrecio').value = c.precio || 0;
+    fijarValorSelect(document.getElementById('complementoObligatorio'), c.min || 0, `Mínimo ${c.min}`);
+    fijarValorSelect(document.getElementById('complementoMaximo'),
+        c.max === null || c.max === undefined ? '' : c.max, `${c.max} (Hasta ${c.max} opciones)`);
+
+    prepararFormComplemento(true);
+    document.getElementById('complementoNombre').focus();
+}
+
+function cancelarEdicionComplemento() {
+    document.getElementById('formComplemento').reset();
+    document.getElementById('complementoId').value = '';
+    limpiarOpcionesTemporales();
+    prepararFormComplemento(false);
 }
 
 async function cargarComplementos(productoId) {
@@ -39,7 +95,10 @@ async function cargarComplementos(productoId) {
                         <strong>${esc(c.nombre)}</strong> <small>(${esc(c.grupo || c.tipo)})</small><br>
                         <small>Precio: ${formatearPrecio(c.precio)} | ${c.min > 0 ? 'Obligatorio' : 'Opcional'} | Max: ${c.max || '∞'}</small>
                     </div>
-                    <button class="btn btn-danger btn-sm" onclick="eliminarComplemento(${c.id})"><i class="fas fa-trash"></i></button>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn btn-secondary btn-sm" onclick="editarComplemento(${c.id})" title="Editar"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="eliminarComplemento(${c.id})" title="Eliminar"><i class="fas fa-trash"></i></button>
+                    </div>
                 </div>
             `).join('');
         } else {
@@ -53,9 +112,11 @@ async function cargarComplementos(productoId) {
 async function guardarComplemento() {
     const btn = document.querySelector("#formComplemento button[type='submit']");
     const productoId = document.getElementById('complementoProductoId').value;
+    const complementoId = document.getElementById('complementoId').value;
+    const editando = !!complementoId;
 
     const datos = {
-        action: 'crearComplemento',
+        action: editando ? 'actualizarComplemento' : 'crearComplemento',
         id_producto: productoId,
         grupo: document.getElementById('complementoGrupo').value.trim(),
         tipo: document.getElementById('complementoTipo').value,
@@ -64,6 +125,7 @@ async function guardarComplemento() {
         min: document.getElementById('complementoObligatorio').value,
         max: document.getElementById('complementoMaximo').value
     };
+    if (editando) datos.id = complementoId;
 
     if (!datos.nombre) {
         mostrarNotificacion('El nombre es obligatorio', 'error');
@@ -82,8 +144,8 @@ async function guardarComplemento() {
         const data = await response.json();
 
         if (data.success) {
-            mostrarNotificacion('Complemento agregado');
-            document.getElementById('formComplemento').reset();
+            mostrarNotificacion(editando ? 'Complemento actualizado' : 'Complemento agregado');
+            cancelarEdicionComplemento();
             await cargarComplementos(productoId);
         } else {
             mostrarNotificacion('Error: ' + (data.error || 'No se pudo guardar'), 'error');
@@ -92,7 +154,7 @@ async function guardarComplemento() {
         mostrarNotificacion('Error de conexión', 'error');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-plus"></i> Agregar Complemento';
+        prepararFormComplemento(!!document.getElementById('complementoId').value);
     }
 }
 
@@ -114,6 +176,7 @@ async function eliminarComplemento(id) {
         
         if (data.success) {
             mostrarNotificacion('Complemento eliminado');
+            if (String(document.getElementById('complementoId').value) === String(id)) cancelarEdicionComplemento();
             await cargarComplementos(productoId);
         } else {
             mostrarNotificacion('Error al eliminar: ' + (data.error || 'No se pudo completar'), 'error');

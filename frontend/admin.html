@@ -1087,9 +1087,10 @@
                     <!-- Lista de complementos existentes -->
                 </div>
 
-                <h4 style="margin-bottom:1rem;"><i class="fas fa-plus-circle"></i> Agregar Nuevo Complemento</h4>
+                <h4 id="complementoFormTitulo" style="margin-bottom:1rem;"><i class="fas fa-plus-circle"></i> Agregar Nuevo Complemento</h4>
                 <form id="formComplemento" onsubmit="event.preventDefault(); guardarComplemento();">
                     <input type="hidden" id="complementoProductoId">
+                    <input type="hidden" id="complementoId">
                     <div class="form-group">
                         <label><i class="fas fa-folder"></i> Grupo (Ej: Salsas, Proteína)</label>
                         <input type="text" id="complementoGrupo" placeholder="Salsas">
@@ -1128,6 +1129,9 @@
                         </div>
                     </div>
                     <div class="form-actions">
+                        <button type="button" id="btnCancelarEdicionComplemento" class="btn btn-secondary"
+                            style="display:none;" onclick="cancelarEdicionComplemento()"><i class="fas fa-times"></i>
+                            Cancelar edición</button>
                         <button type="submit" class="btn btn-success"><i class="fas fa-plus"></i> Agregar
                             Complemento</button>
                     </div>

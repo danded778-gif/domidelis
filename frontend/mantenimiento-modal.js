@@ -89,9 +89,10 @@
         + "color:#E63946;font-size:.82rem;font-weight:700}"
         + ".mntn-auto svg{width:16px;height:16px}"
         + ".mntn-cerrar{position:absolute;top:10px;right:10px;z-index:3;display:grid;place-items:center;width:44px;height:44px;"
-        + "padding:0;margin:0;border:0;border-radius:12px;background:transparent;color:#8d8d8d;cursor:pointer;pointer-events:auto;touch-action: manipulation;transition:background .15s,color .15s}"
+        + "padding:0;margin:0;border:0;border-radius:12px;background:transparent;color:#8d8d8d;cursor:pointer;"
+        + "pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}"
         + ".mntn-cerrar:hover{background:rgba(93,64,55,.08);color:#5D4037}"
-        + ".mntn-cerrar svg{width:22px;height:22px, pointer-events:none}"
+        + ".mntn-cerrar svg{width:22px;height:22px;pointer-events:none}"
         + ".mntn-cerrar:focus-visible,.mntn-btn:focus-visible{outline:3px solid #E63946;outline-offset:2px}"
         + ".mntn-velo{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;"
         + "background:rgba(93,64,55,.92);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);"
@@ -189,7 +190,7 @@
         var cerrado = false;
 
         function cerrar() {
-            if(cerrado) { return; }
+            if (cerrado) { return; }
             cerrado = true;
             if (CONFIG.UNA_VEZ_POR_SESION) {
                 try { window.sessionStorage.setItem(CLAVE_SESION, "1"); } catch (err) { /* sin sesión */ }
@@ -256,7 +257,13 @@
             contenedor.style.top = tope + "px";
 
             btnCerrar = tarjeta.querySelector(".mntn-cerrar");
-            if (btnCerrar) { btnCerrar.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); cerrar(); }); }
+            if (btnCerrar) {
+                btnCerrar.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    cerrar();
+                });
+            }
 
             /* Pausar la cuenta mientras el cliente la lee con el mouse o el teclado */
             contenedor.addEventListener("mouseenter", function () { if (temporizador) { clearTimeout(temporizador); temporizador = null; } });

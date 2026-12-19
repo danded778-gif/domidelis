@@ -1038,7 +1038,7 @@ const ACCIONES_SOLO_ADMIN = new Set([
     'eliminarPedido', 'eliminarPedidos', 'asignarDomiciliario',
     'getDomiciliarios', 'getUsuariosTienda', 'crearUsuarioTienda', 'actualizarUsuarioTienda', 'eliminarUsuarioTienda',
     'guardarAnuncio', 'cambiarEstadoAnuncio', 'getAnunciosAdmin',
-    'crearComplemento', 'eliminarComplemento', 'eliminarComplementos',
+    'crearComplemento', 'actualizarComplemento', 'eliminarComplemento', 'eliminarComplementos',
     'getLiquidaciones', 'registrarMovimientoLiquidacion', 'asignarDestinoLiquidacion',
     'getMensualidades', 'crearMensualidad', 'registrarPagoMensualidad',
     'reenviarSolicitud', 'asignarSolicitudAdmin'
