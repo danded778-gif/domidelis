@@ -72,6 +72,8 @@
         ['#search-overlay', 'active'],
         ['#header-search-dropdown', 'active'],
         ['header .nav-links', 'active'],
+        ['#menu-principal', 'abierto'],
+        ['#modal-como-pedir', 'active'],
         ['#ia-panel', 'abierta'],
         ['#ia-overlay', 'visible']
     ];
