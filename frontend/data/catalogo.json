@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-19T01-16-52",
-  "ultimaActualizacion": "2026-12-19T01:16:52.227Z",
+  "version": "v2026-12-19T01-17-46",
+  "ultimaActualizacion": "2026-12-19T01:17:46.992Z",
   "tiendas": [
     {
       "id": 1,
@@ -7879,16 +7879,6 @@
       "tipo": "extra",
       "max": null,
       "min": 0
-    },
-    {
-      "id": 719,
-      "id_producto": 188,
-      "grupo": "salsas",
-      "nombre": "BBQ1212",
-      "precio": 10000,
-      "tipo": "salsa",
-      "max": 3,
-      "min": 1
     }
   ]
 }
