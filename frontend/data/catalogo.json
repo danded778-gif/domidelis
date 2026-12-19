@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-19T02-07-19",
-  "ultimaActualizacion": "2026-12-19T02:07:19.747Z",
+  "version": "v2026-12-19T03-24-23",
+  "ultimaActualizacion": "2026-12-19T03:24:23.366Z",
   "tiendas": [
     {
       "id": 1,
@@ -1085,7 +1085,7 @@
           "descripcion": "",
           "precio": 17000,
           "imagen_url": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@main/chorizosantuariano/carnessantuarioant.png",
-          "badge": "Disponible",
+          "badge": "Más vendido",
           "categoria": "Carnes",
           "cantidadTipo": "UND",
           "activo": true,
@@ -1111,8 +1111,8 @@
       "id": 10,
       "nombre": "Mantenimiento",
       "descripcion": "no esta habilitado",
-      "direccion": "calle 41 número 5232",
-      "horario": "{\"mon\":\"23:00 - 00:00\",\"tue\":\"08:00 - 15:00\",\"wed\":\"00:00 - 05:00\",\"thu\":\"00:00 - 05:59\",\"fri\":\"12:00 - 23:30\",\"sat\":\"02:00 - 12:00\",\"sun\":\"00:00 - 05:59\"}",
+      "direccion": "Cra. 41 #52-32",
+      "horario": "{\"mon\":\"23:00-00:00\",\"tue\":\"08:00-15:00\",\"wed\":\"00:00-05:00\",\"thu\":\"00:00-10:15\",\"fri\":\"12:00-23:30\",\"sat\":\"02:00-12:00\",\"sun\":\"00:00-05:45\"}",
       "rating": 1,
       "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
       "promovida": 0,
@@ -3114,7 +3114,7 @@
       "descripcion": "",
       "precio": 17000,
       "imagen_url": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@main/chorizosantuariano/carnessantuarioant.png",
-      "badge": "Disponible",
+      "badge": "Más vendido",
       "categoria": "Carnes",
       "cantidadTipo": "UND",
       "activo": true,
