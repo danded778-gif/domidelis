@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-19T03-24-26",
-  "ultimaActualizacion": "2026-12-19T03:24:26.198Z",
+  "version": "v2026-12-19T03-27-42",
+  "ultimaActualizacion": "2026-12-19T03:27:42.131Z",
   "tiendas": [
     {
       "id": 1,
@@ -1111,8 +1111,8 @@
       "id": 10,
       "nombre": "Mantenimiento",
       "descripcion": "no esta habilitado",
-      "direccion": "Cra. 41 #52-32",
-      "horario": "{\"mon\":\"23:00-00:00\",\"tue\":\"08:00-15:00\",\"wed\":\"00:00-05:00\",\"thu\":\"00:00-10:15\",\"fri\":\"12:00-23:30\",\"sat\":\"02:00-12:00\",\"sun\":\"00:00-05:45\"}",
+      "direccion": "calle 41 número 5232",
+      "horario": "{\"mon\":\"23:00-00:00\",\"tue\":\"08:00-15:00\",\"wed\":\"00:00-05:00\",\"thu\":\"00:00-05:45\",\"fri\":\"12:00-23:30\",\"sat\":\"02:00-12:00\",\"sun\":\"00:00-05:45\"}",
       "rating": 1,
       "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
       "promovida": 0,
