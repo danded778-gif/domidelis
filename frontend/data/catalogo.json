@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-18T07-20-43",
-  "ultimaActualizacion": "2026-12-18T07:20:43.916Z",
+  "version": "v2026-12-19T01-13-44",
+  "ultimaActualizacion": "2026-12-19T01:13:44.534Z",
   "tiendas": [
     {
       "id": 1,
@@ -2313,18 +2313,6 @@
           "tiendaNombre": "El Arte de la Carne"
         }
       ]
-    },
-    {
-      "id": 25,
-      "nombre": "Pollos Mario",
-      "descripcion": "",
-      "direccion": "Calvario",
-      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
-      "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
-      "promovida": 1,
-      "activo": true,
-      "productos": []
     },
     {
       "id": 25,
@@ -7727,8 +7715,8 @@
       "id_producto": 188,
       "grupo": "Presentación",
       "nombre": "Bondiola",
-      "precio": 0,
-      "tipo": "",
+      "precio": 2002,
+      "tipo": "extra",
       "max": 1,
       "min": 1
     },
