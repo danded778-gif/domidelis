@@ -1422,3 +1422,4 @@ router.get('/estado', (req, res) => {
 });
 
 module.exports = router;
+ 
