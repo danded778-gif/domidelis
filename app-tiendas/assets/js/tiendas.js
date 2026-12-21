@@ -252,6 +252,33 @@ function renderizarPedidosTienda(pedidos = pedidosTiendaCache || []) {
     grid.innerHTML = filtrados.length
         ? filtrados.map(p => crearTarjetaPedidoTienda(p)).join('')
         : '<div class="panel-card empty-state">No hay pedidos para las fechas o búsqueda seleccionadas.</div>';
+    actualizarTiempoPedidosTienda();
+    if (grid.querySelector('[data-pedido-creado]') && !window.__relojPedidosTienda) {
+        window.__relojPedidosTienda = setInterval(actualizarTiempoPedidosTienda, 1000);
+    }
+}
+
+function actualizarTiempoPedidosTienda() {
+    const contadores = document.querySelectorAll('#lista-pedidos [data-pedido-creado]');
+    if (contadores.length === 0) {
+        if (window.__relojPedidosTienda) clearInterval(window.__relojPedidosTienda);
+        window.__relojPedidosTienda = null;
+        return;
+    }
+    contadores.forEach(elemento => {
+        const inicio = Number(elemento.dataset.pedidoCreado);
+        if (!Number.isFinite(inicio) || inicio <= 0) {
+            elemento.textContent = 'Sin fecha';
+            return;
+        }
+        const totalSegundos = Math.max(0, Math.floor((Date.now() - inicio) / 1000));
+        const horas = Math.floor(totalSegundos / 3600);
+        const minutos = Math.floor((totalSegundos % 3600) / 60);
+        const segundos = totalSegundos % 60;
+        elemento.textContent = horas > 0
+            ? `${horas} h ${String(minutos).padStart(2, '0')} min ${String(segundos).padStart(2, '0')} s`
+            : `${minutos} min ${String(segundos).padStart(2, '0')} s`;
+    });
 }
 
 function filtrarPedidosTienda() {

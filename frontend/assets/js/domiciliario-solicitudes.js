@@ -19,6 +19,7 @@ async function cargarSolicitudesDomiciliario() {
         const solicitudes = await res.json();
         solicitudesDomiCache = Array.isArray(solicitudes) ? solicitudes : [];
         renderizarSolicitudesDisponibles();
+        await cargarPedidosDisponibles(); // ★ v4.0
     } catch (error) {
         console.warn('[DOMI] No se pudieron cargar las solicitudes:', error.message);
     }
@@ -32,7 +33,8 @@ function renderizarSolicitudesDisponibles() {
         .filter(s => s.estado === 'pendiente')
         .sort((a, b) => new Date(a.fecha) - new Date(b.fecha)); // la más vieja primero
 
-    if (pendientes.length === 0) {
+    const pedidosListos = pedidosDisponiblesCache;
+    if (pendientes.length === 0 && pedidosListos.length === 0) {
         contenedor.hidden = true;
         contenedor.innerHTML = '';
         return;
@@ -40,9 +42,9 @@ function renderizarSolicitudesDisponibles() {
 
     contenedor.hidden = false;
     contenedor.innerHTML = `
-        <h3 class="solicitudes-disponibles-titulo"><i class="fas fa-bullhorn"></i> Solicitudes disponibles (${pendientes.length})
-            <small>· la primera en aceptar se la lleva</small></h3>
-        <div class="pedidos-grid">${pendientes.map(tarjetaSolicitudDisponible).join('')}</div>`;
+        <h3 class="solicitudes-disponibles-titulo"><i class="fas fa-bullhorn"></i> Disponibles (${pendientes.length + pedidosListos.length})
+            <small>· el primero en tomarlo se lo lleva</small></h3>
+        <div class="pedidos-grid">${pedidosListos.map(tarjetaPedidoDisponible).join('')}${pendientes.map(tarjetaSolicitudDisponible).join('')}</div>`;
 }
 
 function tarjetaSolicitudDisponible(s) {
@@ -132,6 +134,7 @@ function abrirConfirmacionSolicitudDomi(solicitudId) {
 async function confirmarAceptarSolicitudDomi(solicitudId) {
     if (aceptandoSolicitudDomi) return;
     aceptandoSolicitudDomi = true;
+    if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
 
     const s = solicitudesDomiCache.find(x => String(x.id) === String(solicitudId));
     const numero = s ? (s.numeroPedido || ('SD-' + s.id)) : solicitudId;
@@ -149,7 +152,6 @@ async function confirmarAceptarSolicitudDomi(solicitudId) {
 
         if (data.success) {
             mostrarToast('¡Es tuya!', `Solicitud ${numero} aceptada. El pedido ya está en tu lista (sección "Listos").`, 'success', 8000);
-            if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
             await cargarPedidosDomiciliario(miDomiciliarioId);
             cargarSolicitudesDomiciliario();
         } else if (data.code === 'YA_TOMADA' || data.code === 'NO_DISPONIBLE') {
@@ -171,7 +173,6 @@ async function confirmarAceptarSolicitudDomi(solicitudId) {
 // ============================================
 function notificarNuevaSolicitudDomi(data, esReenvio) {
     reproducirSonidoAlerta();
-    if (navigator.vibrate) navigator.vibrate([300, 100, 300, 100, 500]);
     mostrarToast(
         esReenvio ? '🔁 Solicitud reenviada' : '📣 ¡Nueva solicitud de domicilio!',
         data.mensaje || 'Una tienda necesita un domiciliario',
@@ -196,5 +197,113 @@ function refrescarTrasAsignacionSolicitud(data) {
     cargarPedidosDomiciliario(miDomiciliarioId);
     if (esMia) {
         mostrarToast('¡La tomaste!', `Pedido ${data.numeroPedido || ''} agregado a tu lista.`, 'success', 8000);
+    }
+}
+
+// ============================================
+// ★ v4.0 PEDIDOS DISPONIBLES (pedidos del catálogo marcados "listo")
+// La tienda solo marca "listo". Aquí el domiciliario lo toma; el primero gana.
+// ============================================
+let pedidosDisponiblesCache = [];
+let tomandoPedidoDisponible = false;
+
+function notificarPedidoListoDisponible(data) {
+    const numero = data.numeroPedido || data.pedidoId || '';
+    const mensaje = `El pedido #${numero} ya está listo en la tienda. Tómalo desde Disponibles.`;
+    reproducirSonidoAlerta();
+    mostrarToast('🛵 ¡Pedido listo para recoger!', mensaje, 'pedido', 10000);
+    enviarNotificacionNavegador('Pedido listo para recoger', {
+        body: mensaje,
+        icon: '/assets/img/icon-192x192.png',
+        badge: '/assets/img/icon-192x192.png',
+        tag: `pedido-listo-${data.pedidoId || numero}`,
+        requireInteraction: true,
+        silent: true,
+        data: { url: '/domiciliario.html', pedidoId: String(data.pedidoId || '') }
+    });
+}
+
+async function cargarPedidosDisponibles() {
+    try {
+        const res = await fetchConToken(`${API_URL}?action=getPedidosDisponibles`);
+        const data = await res.json();
+        pedidosDisponiblesCache = Array.isArray(data) ? data : [];
+        renderizarSolicitudesDisponibles();
+    } catch (error) {
+        console.warn('[DOMI] No se pudieron cargar los pedidos disponibles:', error.message);
+    }
+}
+
+function escDisponible(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function nombresTiendasDePedido(p) {
+    let productos = [];
+    try { productos = JSON.parse(p.productosJson || '[]'); } catch (e) { productos = []; }
+    const nombres = [...new Set(productos.map(x => x.tiendaNombre).filter(Boolean))];
+    return nombres.length ? nombres.join(', ') : 'Tienda';
+}
+
+function tarjetaPedidoDisponible(p) {
+    // El campo `tomable` puede venir desactualizado de una versión anterior
+    // del Apps Script. El estado del pedido es la fuente de verdad.
+    const estado = String(p.estado || '').trim().toLowerCase();
+    const estaListo = estado ? estado === 'listo' : p.tomable === true;
+    const numero = escDisponible(p.numeroPedido || p.id);
+    const productos = (() => {
+        try {
+            const lista = JSON.parse(p.productosJson || '[]');
+            return Array.isArray(lista) ? lista : [];
+        } catch (error) { return []; }
+    })();
+    const resumenProductos = productos.length
+        ? `<p><strong><i class="fas fa-box"></i> Pedido:</strong> ${productos.map(x => `${escDisponible(x.cantidad || 1)} × ${escDisponible(x.nombre || 'Producto')}`).join(', ')}</p>`
+        : '';
+    const boton = estaListo
+        ? `<button class="btn btn-success btn-sm" onclick="tomarPedidoDisponible(${Number(p.id)})">
+            <i class="fas fa-hand"></i> Tomar pedido
+        </button>`
+        : '';
+    return `
+    <div class="panel-card pedido-card solicitud-disponible-card pedido-catalogo-disponible">
+        <div class="pedido-header">
+            <h3>Pedido #${numero}</h3>
+            <span class="estado-badge ${estaListo ? 'estado-listo' : 'estado-pendiente'}">${estaListo ? 'Listo para recoger' : 'En preparación'}</span>
+        </div>
+        <div class="pedido-info">
+            <p><strong><i class="fas fa-store"></i> Recogida:</strong> ${escDisponible(nombresTiendasDePedido(p))}</p>
+            ${resumenProductos}
+            <p><strong><i class="fas fa-credit-card"></i> Pago:</strong> ${escDisponible(p.metodoPago || 'Efectivo')}</p>
+        </div>
+        ${boton ? `<div class="estado-botones">${boton}</div>` : ''}
+    </div>`;
+}
+
+async function tomarPedidoDisponible(pedidoId) {
+    if (tomandoPedidoDisponible) return;
+    tomandoPedidoDisponible = true;
+    if (navigator.vibrate) navigator.vibrate([200, 80, 200]);
+    try {
+        const res = await fetchConToken(`${API_URL}?action=tomarPedido`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pedidoId: String(pedidoId) })
+        });
+        const data = await res.json();
+        if (data.success) {
+            const numero = data.pedido && data.pedido.numeroPedido ? data.pedido.numeroPedido : pedidoId;
+            mostrarToast('¡Es tuyo!', `Pedido #${numero} en tu lista. Ve a recogerlo.`, 'success', 8000);
+            await cargarPedidosDomiciliario(miDomiciliarioId);
+        } else if (data.code === 'YA_TOMADA' || data.code === 'NO_DISPONIBLE') {
+            mostrarToast('Llegaste tarde', data.error || 'Ya no está disponible.', 'error', 6000);
+        } else {
+            mostrarToast('No se pudo tomar', data.error || 'Intenta de nuevo.', 'error', 6000);
+        }
+    } catch (error) {
+        mostrarToast('Error de conexión', 'No se pudo tomar el pedido. Intenta de nuevo.', 'error', 6000);
+    } finally {
+        tomandoPedidoDisponible = false;
+        cargarSolicitudesDomiciliario();
     }
 }

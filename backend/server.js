@@ -79,7 +79,7 @@ if (!JWT_SECRET) {
 // ★ v2.4: CONFIGURACIÓN DEL GAS + CLAVE SECRETA
 // ============================================
 // GAS_URL ahora es opcional por .env (si no está, usa la URL actual).
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbz7KK-RIibx3TVaJOb5mCluGNuQo5E_LEgbWeNw6DM00emSJ4GVQ4psjJX_R87zJIG-/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbzOTg4CyKAEAWCiB-A-MOLN2DgK1lizL8BM_swRl7vn5nlHOdEE61aMioG_dYGPsTpX/exec';
 
 // Clave compartida con el Apps Script. OBLIGATORIA: sin ella el GAS rechaza todo.
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
@@ -234,7 +234,7 @@ app.post('/api/login', async (req, res) => {
                 rol: data.rol
             };
 
-            const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '8h' });
+            const token = jwt.sign(payload, JWT_SECRET, { expiresIn: '12h' });
 
             res.json({
                 success: true,
@@ -1041,7 +1041,8 @@ const ACCIONES_SOLO_ADMIN = new Set([
     'crearComplemento', 'actualizarComplemento', 'eliminarComplemento', 'eliminarComplementos',
     'getLiquidaciones', 'registrarMovimientoLiquidacion', 'asignarDestinoLiquidacion',
     'getMensualidades', 'crearMensualidad', 'registrarPagoMensualidad',
-    'reenviarSolicitud', 'asignarSolicitudAdmin'
+    'reenviarSolicitud', 'asignarSolicitudAdmin',
+    'getPedidosPendientesAntiguos' // ★ v4.0: alerta de pedidos sin "listo"
 ]);
 
 const ACCIONES_FINANZAS_ADMIN = new Set([
@@ -1052,7 +1053,8 @@ const ACCIONES_FINANZAS_ADMIN = new Set([
 const ACCIONES_DOMI_O_ADMIN = new Set([
     'getPedidos',
     'getPerfilDomiciliario', 'actualizarPerfilDomiciliario',
-    'aceptarSolicitud'
+    'aceptarSolicitud',
+    'getPedidosDisponibles', 'tomarPedido', 'soltarPedido' // ★ v4.0
 ]);
 
 const ACCIONES_TIENDA_O_ADMIN = new Set([
@@ -1100,6 +1102,24 @@ function excedeLimitePorIP(registro, ip, maximo) {
 const registroSolicitudesPorIP = new Map();
 function limiteSolicitudesAlcanzado(ip) {
     return excedeLimitePorIP(registroSolicitudesPorIP, ip, 5);
+}
+
+// ★ v4.0: avisa a los domiciliarios que un pedido del catálogo está listo para recoger.
+// Tiempo real a todos los conectados + push a los domiciliarios con token registrado.
+async function notificarPedidosDisponibles(pedidoId, numeroPedido) {
+    io.emit('pedidoDisponible', { pedidoId: String(pedidoId), numeroPedido: String(numeroPedido), motivo: 'listo' });
+    if (!firestoreDb) return;
+    try {
+        const tokens = await obtenerTokensFCM('domiciliario');
+        await Promise.all([...tokens.keys()].map(token => enviarNotificacionFCM(
+            token,
+            '🛵 Pedido listo para recoger',
+            `El pedido #${numeroPedido} ya está listo en la tienda. ¡Tómalo!`,
+            { url: '/domiciliario.html', pedidoId: String(pedidoId), numeroPedido: String(numeroPedido), tipo: 'pedido-disponible' }
+        )));
+    } catch (error) {
+        console.error('❌ Push pedido disponible:', error.message);
+    }
 }
 
 // ============================================
@@ -1206,6 +1226,16 @@ app.all('/api', verificarToken, async (req, res) => {
             }
 
             // ★ v3.0 SOLICITUDES: un domiciliario solo puede aceptar como sí mismo
+            // ★ v4.0: el domiciliario siempre actúa con su propio id (token)
+            if (req.user.rol === 'domiciliario' && (action === 'tomarPedido' || action === 'soltarPedido')) {
+                req.body = req.body && typeof req.body === 'object' ? req.body : {};
+                req.body.domiciliarioId = uid;
+                delete req.body.esAdmin;
+            }
+            if (req.user.rol === 'admin' && action === 'soltarPedido') {
+                req.body = req.body && typeof req.body === 'object' ? req.body : {};
+                req.body.esAdmin = 'true';
+            }
             if (req.user.rol === 'domiciliario') {
                 if (action === 'aceptarSolicitud') {
                     req.body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -1268,7 +1298,7 @@ app.all('/api', verificarToken, async (req, res) => {
                 }
 
                 transicionPermitida =
-                    (estadoActual === 'pendiente' && nuevoEstado === 'aceptado') ||
+                    (estadoActual === 'pendiente' && nuevoEstado === 'listo') ||
                     (estadoActual === 'aceptado' && nuevoEstado === 'listo');
             } else if (rol === 'domiciliario') {
                 if (String(pedidoActual.domiciliarioId) !== String(req.user.id)) {
@@ -1340,6 +1370,13 @@ app.all('/api', verificarToken, async (req, res) => {
                 code: 'NUMERO_PEDIDO_NO_CONFIRMADO',
                 error: 'Apps Script no confirmó el número del pedido. Verifica si quedó registrado antes de volver a enviarlo.'
             });
+        }
+
+        // ★ v4.0: el token FCM del cliente solo lo usa el servidor para avisarle;
+        // no se entrega al domiciliario que toma el pedido.
+        if (action === 'tomarPedido' && data && data.pedido) {
+            req.fcmClienteTomado = data.pedido.fcmToken || '';
+            delete data.pedido.fcmToken;
         }
 
         // ★ v2.4: si la llamada es anónima, se oculta la comisión de cada tienda
@@ -1433,6 +1470,35 @@ app.all('/api', verificarToken, async (req, res) => {
                     break;
                 }
 
+                case 'tomarPedido': {
+                    if (!data || !data.success || data.idempotente) break;
+                    const tomado = data.pedido || {};
+                    const pid = String(tomado.id || req.body.pedidoId || '');
+                    const numero = String(tomado.numeroPedido || pid);
+                    const domiId = String(req.body.domiciliarioId || '');
+                    io.emit('pedidoTomado', { pedidoId: pid, numeroPedido: numero, domiciliarioId: domiId });
+                    io.to('admin_room').emit('pedidoTomadoAdmin', { pedidoId: pid, numeroPedido: numero, domiciliarioId: domiId });
+                    if (req.fcmClienteTomado && firestoreDb) {
+                        try {
+                            await enviarNotificacionFCM(
+                                req.fcmClienteTomado,
+                                '🛵 Tu pedido ya tiene domiciliario',
+                                `El pedido #${numero} ya va en camino a recogerse.`,
+                                { url: '/confirmacion.html', pedidoId: pid, numeroPedido: numero }
+                            );
+                        } catch (error) {
+                            console.error('❌ Push cliente (pedido tomado):', error.message);
+                        }
+                    }
+                    break;
+                }
+
+                case 'soltarPedido': {
+                    if (!data || !data.success) break;
+                    io.emit('pedidoDisponible', { pedidoId: String(req.body.pedidoId || ''), motivo: 'liberado' });
+                    break;
+                }
+
                 case 'actualizarEstado': {
                     const pedidoId = (req.body && req.body.pedidoId) || req.query.pedidoId;
                     const nuevoEstado = estadoActualizacion || (req.body && req.body.estado) || req.query.estado;
@@ -1441,6 +1507,12 @@ app.all('/api', verificarToken, async (req, res) => {
 
                     io.emit('estadoActualizado', { pedidoId, numeroPedido, nuevoEstado });
                     console.log(`🔄 Emitido estadoActualizado #${pedidoId} → ${nuevoEstado}`);
+                    const estadoNuevoMin = String(nuevoEstado || '').toLowerCase();
+                    const estadoPrevioMin = String(data.estadoAnterior || '').toLowerCase();
+                    if (data.success && estadoNuevoMin === 'listo' && estadoPrevioMin !== 'listo') {
+                        // Ya se puede recoger: socket + push a domiciliarios
+                        await notificarPedidosDisponibles(pedidoId, numeroPedido);
+                    }
 
                     if (nuevoEstado === 'entregado') {
                         const payload = JSON.stringify({

@@ -162,6 +162,18 @@ async function cargarDomiciliarioData() {
         if (typeof cargarSolicitudesDomiciliario === 'function') cargarSolicitudesDomiciliario();
     });
 
+    // ★ v4.0: pedidos del catálogo que pasan a "listo" o se toman / sueltan
+    const refrescarDisponibles = () => {
+        if (typeof cargarSolicitudesDomiciliario === 'function') cargarSolicitudesDomiciliario();
+    };
+    socket.on('pedidoDisponible', (data) => {
+        if (data && data.motivo === 'listo' && typeof notificarPedidoListoDisponible === 'function') {
+            notificarPedidoListoDisponible(data);
+        }
+        refrescarDisponibles();
+    });
+    socket.on('pedidoTomado', refrescarDisponibles);
+
     window.addEventListener('socket:reconectado', (event) => {
         const identificacion = event.detail && event.detail.identificacion;
         if (!identificacion ||
@@ -185,12 +197,6 @@ function notificarNuevoPedidoAsignado(data) {
     const mensaje = data.mensaje || `Pedido #${numeroPedido} asignado`;
 
     reproducirSonidoAlerta();
-    
-    // El teléfono del domiciliario seguirá vibrando perfectamente gracias a esta línea:
-    if (navigator.vibrate) {
-        navigator.vibrate([300, 100, 300, 100, 500]);
-    }
-
     mostrarToast('🛵 Nueva Asignación', mensaje, 'pedido', 10000);
 
     enviarNotificacionNavegador('Nuevo pedido asignado', {
@@ -239,9 +245,9 @@ async function cargarPedidosDomiciliario(domiciliarioId) {
     try {
         const res = await fetchConToken(`${API_URL}?action=getPedidos&domiciliario=${domiciliarioId}`);
         const pedidos = await res.json();
-        pedidosActivosCache = pedidos.filter(p => p.estado !== 'entregado' && p.estado !== 'cancelado');
+        pedidosActivosCache = pedidos.filter(p => !['entregado', 'cancelado'].includes(String(p.estado || '').toLowerCase().trim()));
         pedidos
-            .filter(p => p.estado === 'entregado' && String(p.domiciliarioId) === String(domiciliarioId))
+            .filter(p => String(p.estado || '').toLowerCase().trim() === 'entregado' && String(p.domiciliarioId) === String(domiciliarioId))
             .forEach(p => agregarAHistorialLocal(p));
         guardarHistorialLocal();
         renderizarPedidosActivos();
@@ -265,10 +271,10 @@ function guardarHistorialLocal() {
     localStorage.setItem(HISTORIAL_KEY, JSON.stringify(pedidosHistorialCache));
 }
 function agregarAHistorialLocal(p) {
-    if (!pedidosHistorialCache.some(h => h.id === p.id)) {
-        p.fechaEntregaLocal = p.fecha;
-        pedidosHistorialCache.unshift(p);
-    }
+    const existente = pedidosHistorialCache.find(h => String(h.id) === String(p.id));
+    const fechaEntrega = p.fechaEntrega || existente?.fechaEntrega || p.fecha || existente?.fechaEntregaLocal;
+    if (existente) Object.assign(existente, p, { fechaEntregaLocal: fechaEntrega });
+    else pedidosHistorialCache.unshift({ ...p, fechaEntregaLocal: fechaEntrega });
 }
 
 // ============================================
@@ -308,13 +314,15 @@ function renderCards(pedidos) {
 function renderizarHistorial() {
     const c = document.getElementById('pedidos-historial');
     if (!c) return;
-    let filtrados = FiltrosPedidos.filtrar(pedidosHistorialCache, {
+    const tipoSeleccionado = document.getElementById('historial-tipo')?.value || 'todos';
+    const pedidosPorTipo = tipoSeleccionado === 'todos' ? pedidosHistorialCache : pedidosHistorialCache.filter(p => tipoPedidoHistorial(p) === tipoSeleccionado);
+    let filtrados = FiltrosPedidos.filtrar(pedidosPorTipo, {
         ...leerFiltrosDomiciliario('historial'),
-        fecha: pedido => pedido.fechaEntregaLocal || pedido.fecha
+        fecha: pedido => pedido.fechaEntrega || pedido.fechaEntregaLocal || pedido.fecha
     });
     filtrados.sort((a, b) =>
-        FiltrosPedidos.obtenerFechaBogota(b.fechaEntregaLocal || b.fecha)
-            .localeCompare(FiltrosPedidos.obtenerFechaBogota(a.fechaEntregaLocal || a.fecha))
+        FiltrosPedidos.obtenerFechaBogota(b.fechaEntrega || b.fechaEntregaLocal || b.fecha)
+            .localeCompare(FiltrosPedidos.obtenerFechaBogota(a.fechaEntrega || a.fechaEntregaLocal || a.fecha))
     );
 
     actualizarEstadisticas();
@@ -324,6 +332,16 @@ function renderizarHistorial() {
         return;
     }
     c.innerHTML = filtrados.map(p => crearTarjetaPedidoHistorial(p)).join('');
+}
+
+function tipoPedidoHistorial(pedido) {
+    const numero = String(pedido.numeroPedido || '').trim().toUpperCase();
+    let productos = pedido.productosJson || [];
+    if (typeof productos === 'string') {
+        try { productos = JSON.parse(productos); } catch (_) { productos = []; }
+    }
+    const esSolicitud = numero.startsWith('SD-') || (Array.isArray(productos) && productos.some(producto => producto && producto.solicitudId));
+    return esSolicitud ? 'solicitud' : 'tienda';
 }
 
 // ★ v3.8: Valor del domicilio (envío) de un pedido = total − subtotal de productos.
@@ -341,7 +359,7 @@ function calcularEnvioPedido(p) {
 function actualizarEstadisticas() {
     const hoy = FiltrosPedidos.obtenerFechaBogota(new Date());
     const entregadosHoy = pedidosHistorialCache.filter(p =>
-        FiltrosPedidos.obtenerFechaBogota(p.fechaEntregaLocal || p.fecha) === hoy
+        FiltrosPedidos.obtenerFechaBogota(p.fechaEntrega || p.fechaEntregaLocal || p.fecha) === hoy
     );
 
     let valorDomiciliosHoy = 0;
@@ -374,6 +392,28 @@ async function cambiarEstadoPedido(pedidoId, nuevoEstado, numeroPedido) {
         if (d.success) { mostrarToast('Actualizado', `Pedido #${numeroVisible} → ${nuevoEstado}`, 'success'); await cargarPedidosDomiciliario(miDomiciliarioId); }
         else { mostrarToast('Error', 'No se pudo actualizar', 'error'); btn.disabled = false; btn.innerHTML = orig; }
     } catch (e) { if (btn) { btn.disabled = false; btn.innerHTML = orig; } mostrarToast('Error', 'Conexión fallida', 'error'); }
+}
+
+async function soltarPedidoDomiciliario(pedidoId, numeroPedido) {
+    const numeroVisible = numeroPedido || pedidoId;
+    if (!confirm(`¿Quieres soltar el pedido #${numeroVisible}? Volverá a Disponibles para que otro domiciliario lo tome.`)) return;
+    try {
+        const respuesta = await fetchConToken(`${API_URL}?action=soltarPedido`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pedidoId: String(pedidoId) })
+        });
+        const resultado = await respuesta.json();
+        if (!resultado.success) {
+            mostrarToast('No se pudo soltar', resultado.error || 'El pedido ya no se puede liberar.', 'error', 6000);
+            return;
+        }
+        mostrarToast('Pedido liberado', `El pedido #${numeroVisible} volvió a Disponibles.`, 'success', 6000);
+        await cargarPedidosDomiciliario(miDomiciliarioId);
+        if (typeof cargarSolicitudesDomiciliario === 'function') await cargarSolicitudesDomiciliario();
+    } catch (error) {
+        mostrarToast('Error de conexión', 'No se pudo liberar el pedido. Intenta de nuevo.', 'error', 6000);
+    }
 }
 
 function marcarEntregado(id, numeroPedido) {
@@ -570,6 +610,8 @@ function filtrarHistorial(periodo) {
     const hoy = FiltrosPedidos.obtenerFechaBogota(new Date());
     const desde = document.getElementById('historial-desde');
     const hasta = document.getElementById('historial-hasta');
+    const tipo = document.getElementById('historial-tipo');
+    if (periodo === 'todos' && tipo) tipo.value = 'todos';
     const fechaActual = new Date(`${hoy}T00:00:00Z`);
     let inicio = '';
     let fin = '';

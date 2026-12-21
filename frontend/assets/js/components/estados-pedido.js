@@ -75,8 +75,8 @@
 
   /**
    * Devuelve HTML del bloque de botones para el modo 'tienda':
-   *   pendiente → [Aceptar]   (cambia a 'aceptado')
-   *   aceptado  → [Listo]     (cambia a 'listo')
+   *   pendiente → [Listo]     (cambia directamente a 'listo')
+   *   aceptado  → [Listo]     (compatibilidad con pedidos anteriores)
    *   otros     → ''          (sin botones)
    *
    * Solo renderiza si existe la función global cambiarEstadoPedido()
@@ -88,14 +88,7 @@
     if (pedidoId === undefined || pedidoId === null) return '';
     const numeroSeguro = _escJsAttribute(numeroPedido === undefined ? pedidoId : numeroPedido);
 
-    if (e === 'pendiente') {
-      return `<div class="estado-botones">
-        <button class="btn btn-success btn-sm" onclick="cambiarEstadoPedido(${pedidoId}, 'aceptado', '${numeroSeguro}')">
-          <i class="fas fa-check"></i> Aceptar
-        </button>
-      </div>`;
-    }
-    if (e === 'aceptado') {
+    if (e === 'pendiente' || e === 'aceptado') {
       return `<div class="estado-botones">
         <button class="btn btn-success btn-sm" onclick="cambiarEstadoPedido(${pedidoId}, 'listo', '${numeroSeguro}')">
           <i class="fas fa-bag-shopping"></i> Listo

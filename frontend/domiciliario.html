@@ -106,8 +106,8 @@
             </div>
 
             <div id="seccion-historial" class="tab-content">
-                <div class="historial-header">
-                    <h2 class="section-title"><i class="fas fa-history"></i> Historial de Entregas</h2>
+                <div class="historial-header historial-header--filtros">
+                    <h2 class="historial-titulo"><i class="fas fa-history"></i> Historial de Entregas</h2>
                     <div class="historial-stats">
                         <div class="stat-box">
                             <i class="fas fa-check-circle"></i>
@@ -130,22 +130,29 @@
                         domicilio entregado</strong> (si el env&iacute;o vale menos, se descuenta solo el
                         valor del env&iacute;o).
                     </p>
-                </div>
-
-                <div class="filtros-pedidos" aria-label="Buscar y filtrar historial">
-                    <div class="filtro-pedido-campo filtro-pedido-busqueda">
+                <div class="historial-controles historial-controles-compacto" aria-label="Buscar y filtrar historial">
+                    <div class="filtro-grupo">
+                        <label for="historial-tipo">Tipo de pedido</label>
+                        <select id="historial-tipo" onchange="renderizarHistorial()">
+                            <option value="todos">Todos</option>
+                            <option value="tienda">Pedidos de tienda</option>
+                            <option value="solicitud">Solicitudes de domicilio</option>
+                        </select>
+                    </div>
+                    <div class="filtro-grupo">
                         <label for="historial-busqueda">Buscar pedido, cliente o producto</label>
                         <input id="historial-busqueda" type="search" placeholder="Número, cliente o producto" oninput="renderizarHistorial()">
                     </div>
-                    <div class="filtro-pedido-campo">
+                    <div class="filtro-grupo">
                         <label for="historial-desde">Desde</label>
                         <input id="historial-desde" type="date" onchange="filtrarHistorial('personalizado')">
                     </div>
-                    <div class="filtro-pedido-campo">
+                    <div class="filtro-grupo">
                         <label for="historial-hasta">Hasta</label>
                         <input id="historial-hasta" type="date" onchange="filtrarHistorial('personalizado')">
                     </div>
-                    <button class="btn-limpiar-filtros" type="button" onclick="filtrarHistorial('todos')">Todo el historial</button>
+                    <button class="btn-limpiar-filtros" type="button" title="Limpiar filtros y mostrar todo el historial" aria-label="Limpiar filtros y mostrar todo el historial" onclick="filtrarHistorial('todos')"><i class="fas fa-rotate-left"></i></button>
+                </div>
                 </div>
                 <div class="filtros-historial">
                     <button class="filtro-btn" onclick="filtrarHistorial('hoy')">Hoy</button>

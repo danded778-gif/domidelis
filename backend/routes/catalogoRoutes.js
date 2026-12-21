@@ -18,7 +18,7 @@ const express = require('express');
 const axios = require('axios');
 const router = express.Router();
 
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbz7KK-RIibx3TVaJOb5mCluGNuQo5E_LEgbWeNw6DM00emSJ4GVQ4psjJX_R87zJIG-/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbzOTg4CyKAEAWCiB-A-MOLN2DgK1lizL8BM_swRl7vn5nlHOdEE61aMioG_dYGPsTpX/exec';
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
 
 function gasUrl(action, extra = {}) {

@@ -32,7 +32,7 @@ function obtenerSesion() {
         return { rol: null, nombre: null, id: null };
     }
 
-    // Verificar si el token ha expirado (el backend le puso 8h)
+    // Verificar si el token ha expirado (el backend le puso 12h)
     const ahora = Math.floor(Date.now() / 1000);
     if (datos.exp && datos.exp < ahora) {
         alert("Tu sesión ha expirado. Por favor, inicia sesión nuevamente.");

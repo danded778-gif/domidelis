@@ -151,8 +151,10 @@
     // listo → En camino; en-camino → Entregado. La clase
     // btn-accion-principal lo pone a todo lo ancho (mockup).
     let btnEstado = '';
+    let btnSoltar = '';
     if (esListo) {
       btnEstado = `<button class="btn btn-warning btn-sm btn-accion-principal" onclick="cambiarEstadoPedido(${pedido.id},'en camino','${B.escapeQuotes(numeroPedido)}')"><i class="fas fa-motorcycle"></i> En camino</button>`;
+      btnSoltar = `<button class="btn btn-danger btn-sm" onclick="soltarPedidoDomiciliario(${pedido.id},'${B.escapeQuotes(numeroPedido)}')"><i class="fas fa-rotate-left"></i> Soltar pedido</button>`;
     } else if (esEnCamino) {
       btnEstado = `<button class="btn btn-success btn-sm btn-accion-principal" onclick="marcarEntregado(${pedido.id},'${B.escapeQuotes(numeroPedido)}')"><i class="fas fa-check"></i> Entregado</button>`;
     }
@@ -169,6 +171,7 @@
     const accionesHtml = `
             <div class="estado-botones">
                 ${btnEstado}
+                ${btnSoltar}
                 <button class="btn btn-info btn-sm" onclick="verMapa('${dirEscapada}')"><i class="fas fa-map"></i> Mapa</button>
                 <button class="btn btn-secondary btn-sm" onclick="verDetallePedidoDomiciliario(${pedido.id},'${B.escapeQuotes(numeroPedido)}')"><i class="fas fa-eye"></i> Detalle</button>
             </div>`;
@@ -185,7 +188,7 @@
     const estadoRaw = (pedido.estado || '').toLowerCase().trim();
     const estado = estadoRaw.replace(/\s+/g, '-');
     const numeroPedido = String(pedido.numeroPedido || pedido.id);
-    const fechaTexto = B.formatearFechaPedido(pedido.fechaEntregaLocal || pedido.fecha);
+    const fechaTexto = B.formatearFechaPedido(pedido.fechaEntrega || pedido.fechaEntregaLocal || pedido.fecha);
 
     const headerHtml = `
             <div class="pedido-header">
@@ -197,7 +200,7 @@
 
     // Tiempo transcurrido desde la entrega ("ahora", "hace 5 min",
     // "hace 2 h", "ayer", "hace 3 días").
-    const fe = new Date(pedido.fechaEntregaLocal || pedido.fecha);
+    const fe = new Date(pedido.fechaEntrega || pedido.fechaEntregaLocal || pedido.fecha);
     const diff = Date.now() - fe.getTime();
     const min = Math.floor(diff / 60000);
     let tiempoTexto = 'ahora';

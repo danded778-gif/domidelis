@@ -344,6 +344,18 @@ main {
     margin-right: 0.2rem;
 }
 
+.pedido-card-tienda .pedido-tiempo-activo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: -0.35rem 0 0.65rem;
+    color: var(--dark, #5D4037);
+    font-size: 0.84rem;
+}
+
+.pedido-card-tienda .pedido-tiempo-activo i { color: var(--primary, #E63946); }
+.pedido-card-tienda .pedido-tiempo-activo strong { font-variant-numeric: tabular-nums; }
+
 .pedido-id {
     font-weight: 700;
     color: var(--dark);

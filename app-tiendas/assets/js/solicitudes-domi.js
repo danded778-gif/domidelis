@@ -319,9 +319,17 @@ function renderizarSolicitudesDomi(solicitudes) {
     const contenedor = document.getElementById('solicitudes-domi-activas');
     if (!contenedor) return;
 
-    const activas = solicitudes.filter(s => s.estado === 'pendiente');
-    // ★ v3.1: en su propia pestaña cabe un poco más de historial
-    const cerradas = solicitudes.filter(s => s.estado !== 'pendiente').slice(0, 10);
+    const fechaHoy = FiltrosPedidos.obtenerFechaBogota(new Date());
+    const activas = solicitudes.filter(s =>
+        String(s.estado || '').trim().toLowerCase() === 'pendiente' &&
+        !s.domiciliarioId && !s.pedidoId
+    );
+    // Mostrar todas las solicitudes cerradas del día; antes se limitaban
+    // a las últimas 10 y las anteriores desaparecían de la bandeja.
+    const cerradas = solicitudes.filter(s =>
+        (String(s.estado || '').trim().toLowerCase() !== 'pendiente' || s.domiciliarioId || s.pedidoId) &&
+        FiltrosPedidos.obtenerFechaBogota(s.fecha) === fechaHoy
+    );
 
     // ★ v3.1: contador de pendientes en la pestaña Solicitudes
     actualizarBadgeSolicitudesDomi(activas.length);
@@ -332,7 +340,7 @@ function renderizarSolicitudesDomi(solicitudes) {
         html += activas.map(s => tarjetaSolicitudDomi(s, true)).join('');
     }
     if (cerradas.length > 0) {
-        html += `<h3 class="solicitud-domi-titulo solicitud-domi-titulo-sec"><i class="fas fa-clock-rotate-left"></i> Últimas solicitudes</h3>`;
+        html += `<h3 class="solicitud-domi-titulo solicitud-domi-titulo-sec"><i class="fas fa-clock-rotate-left"></i> Solicitudes de hoy</h3>`;
         html += cerradas.map(s => tarjetaSolicitudDomi(s, false)).join('');
     }
     if (!html) {
@@ -367,12 +375,14 @@ function tarjetaSolicitudDomi(s, esActiva) {
     //   y el botón se deciden con el pedido:
     //     listo / desconocido → Cancelar sigue visible (regla: hasta "en camino")
     //     en camino / entregado / cancelado → SIN botón y etiqueta del estado real.
-    const esAsignada = s.estado === 'asignada';
+    const estadoSolicitud = String(s.estado || '').trim().toLowerCase();
+    const esAsignada = estadoSolicitud === 'asignada' ||
+        (estadoSolicitud === 'pendiente' && Boolean(s.domiciliarioId || s.pedidoId));
     const pedidoEstado = String(s.pedidoEstado || '').toLowerCase().trim().replace(/\s+/g, '-');
     // Si el pedido asignado no trae estado, no asumir que sigue cancelable:
     // podría estar en camino/entregado y el dato aún no haberse sincronizado.
     const pedidoVivo = pedidoEstado === 'listo';
-    let info = estadoSolicitudDomiLabel(s.estado);
+    let info = estadoSolicitudDomiLabel(esAsignada ? 'asignada' : estadoSolicitud);
     if (esAsignada && !pedidoVivo) {
         if (pedidoEstado === 'en-camino') info = { texto: 'En camino', clase: 'solicitud-domi-asignada', icono: 'fa-motorcycle' };
         // ★ v3.7: mismas píldora y verde que la solicitud "entregada" escrita
@@ -381,14 +391,14 @@ function tarjetaSolicitudDomi(s, esActiva) {
         else if (pedidoEstado === 'entregado') info = { texto: 'Entregada', clase: 'solicitud-domi-entregada', icono: 'fa-circle-check' };
         else if (pedidoEstado === 'cancelado') info = { texto: 'Cancelado', clase: 'solicitud-domi-cancelada', icono: 'fa-ban' };
     }
-    const puedeCancelar = esActiva || (esAsignada && pedidoVivo);
+    const puedeCancelar = (esActiva && !esAsignada) || (esAsignada && pedidoVivo);
     const acciones = puedeCancelar
         ? `<button class="btn-solicitud-cancelar" onclick="cancelarSolicitudDomi(${s.id}, ${esAsignada ? 'true' : 'false'})"><i class="fas fa-xmark"></i> ${esAsignada ? 'Cancelar domicilio' : 'Cancelar'}</button>`
         : '';
     // Texto del pie según el estado real del pedido (no siempre "creado")
     let asignadaTxt = '';
     // ★ v3.7: pie de la solicitud ENTREGADA (estado final escrito por el GAS)
-    if (s.estado === 'entregada' && s.pedidoId) {
+    if (estadoSolicitud === 'entregada' && s.pedidoId) {
         asignadaTxt = `<p class="solicitud-domi-asignada-info"><i class="fas fa-circle-check"></i> Pedido #${escapeQuotes(s.numeroPedido || s.id)} entregado.</p>`;
     } else if (esAsignada && s.pedidoId) {
         const numTxt = escapeQuotes(s.numeroPedido || s.id);

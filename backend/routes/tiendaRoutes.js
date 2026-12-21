@@ -30,7 +30,7 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const router = express.Router();
 
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbz7KK-RIibx3TVaJOb5mCluGNuQo5E_LEgbWeNw6DM00emSJ4GVQ4psjJX_R87zJIG-/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbzOTg4CyKAEAWCiB-A-MOLN2DgK1lizL8BM_swRl7vn5nlHOdEE61aMioG_dYGPsTpX/exec';
 const JWT_SECRET = process.env.JWT_SECRET;
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
 const DOMICILIARIOS_CACHE_TTL_MS = 60 * 1000;
@@ -128,7 +128,7 @@ router.post('/login', async (req, res) => {
                 horario: data.horario || '{"mon":"08:00-22:00","tue":"08:00-22:00","wed":"08:00-22:00","thu":"08:00-22:00","fri":"08:00-22:00","sat":"08:00-22:00","sun":"Cerrado"}'
             };
 
-            const token = jwt.sign({ id: data.id, nombre: data.nombre, rol: 'tienda', comision: porcentajeComision }, JWT_SECRET, { expiresIn: '8h' });
+            const token = jwt.sign({ id: data.id, nombre: data.nombre, rol: 'tienda', comision: porcentajeComision }, JWT_SECRET, { expiresIn: '12h' });
             res.json({ token, tienda: tiendaData });
         } else {
             // ★ v2.4: si el GAS dijo "no autorizado", es un problema de configuración, no de credenciales

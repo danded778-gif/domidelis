@@ -18,7 +18,7 @@
  *
  * Depende de:
  *   - tarjeta-base.js  (TarjetaBase: esc/fmt/fecha/complementos/badge)
- *   - estados-pedido.js (renderAccionesTienda → botones Aceptar/Listo)
+ *   - estados-pedido.js (renderAccionesTienda → botón Listo)
  *
  * Características del modo tienda:
  * - Badge de estado en MAYÚSCULAS (renderBadgeSeguro mayusculas=true).
@@ -27,7 +27,7 @@
  *   de complementos en gris con barrita verde.
  * - Datos sucios cubiertos: cantidadTipo numérico (ej: 1) → "UND",
  *   complementos vacíos → no se pinta nada.
- * - Botones [Aceptar]/[Listo] via renderAccionesTienda() con parche
+ * - Botón [Listo] via renderAccionesTienda() con parche
  *   defensivo: devuelve '' si el componente no cargó o si el estado
  *   no tiene acción (ej: en-camino, entregado).
  * -------------------------------------------------------
@@ -119,6 +119,10 @@
     const estado = estadoRaw.replace(/\s+/g, '-');
     const numeroPedido = String(pedido.numeroPedido || pedido.id);
     const fechaPedido = B.formatearFechaPedido(pedido.fecha);
+    const fechaCreacion = global.FechaPedido && typeof global.FechaPedido.parsear === 'function'
+      ? global.FechaPedido.parsear(pedido.fecha)
+      : new Date(pedido.fecha);
+    const creadoEn = fechaCreacion && !Number.isNaN(fechaCreacion.getTime()) ? fechaCreacion.getTime() : '';
     const tienda = productos.find(producto => producto.tiendaId || producto.tiendaNombre);
     const tiendaNombre = (tienda && tienda.tiendaNombre) || pedido.tiendaNombre || 'Tienda';
     // ★ v1.10: pedidos derivados de una solicitud de domiciliario (SD-):
@@ -133,7 +137,8 @@
                     <span class="pedido-fecha-hora"><i class="fas fa-clock"></i> ${fechaPedido}</span>
                 </div>
                 ${B.renderBadgeSeguro(pedido.estado, estado, pedido.estado, true)}
-            </div>`;
+            </div>
+            ${!['en-camino', 'entregado', 'cancelado'].includes(estado) ? `<div class="pedido-tiempo-activo"><i class="fas fa-stopwatch"></i> Lleva <strong data-pedido-creado="${creadoEn}">--</strong></div>` : ''}`;
 
     const nombreDomi = pedido.domiciliarioNombre || pedido.nombreDomiciliario || null;
     const referencias = String(pedido.referencias || '').trim();

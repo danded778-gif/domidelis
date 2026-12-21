@@ -62,8 +62,13 @@
     const propina = parseFloat(pedido.propina) || 0;
     const numeroPedido = String(pedido.numeroPedido || pedido.id);
     const fechaPedido = B.formatearFechaPedido(pedido.fecha);
+    const fechaCreacion = global.FechaPedido && typeof global.FechaPedido.parsear === 'function'
+      ? global.FechaPedido.parsear(pedido.fecha)
+      : new Date(pedido.fecha);
+    const creadoEn = fechaCreacion && !Number.isNaN(fechaCreacion.getTime()) ? fechaCreacion.getTime() : '';
 
-    const headerHtml = headerCompacto(numeroPedido, fechaPedido, pedido.estado, estado);
+    const headerHtml = `${headerCompacto(numeroPedido, fechaPedido, pedido.estado, estado)}
+            <div class="pedido-tiempo-activo"><i class="fas fa-stopwatch"></i> Lleva <strong data-pedido-creado="${creadoEn}">--</strong></div>`;
 
     // ─── GRID 2 COLUMNAS (entrega | dinero) ───
     // ★ v1.10 se conserva: los pedidos SD- vienen sin cliente ni

@@ -96,7 +96,7 @@ body:has(#nombre-usuario-top) .section-title {
 
     .pedido-card-domi .estado-botones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .pedido-card-domi .estado-botones .btn { min-width: 0; padding: 0.45rem 0.2rem; font-size: 0.72rem; }
-    .pedido-card-domi .estado-botones .btn-accion-principal { flex-basis: auto; }
+    .pedido-card-domi .estado-botones .btn-accion-principal { flex-basis: auto; grid-column: 1 / -1; }
 }
 
 /* Productos del pedido agrupados por tienda para facilitar la recogida */
@@ -352,7 +352,7 @@ body:has(#nombre-usuario-top) .section-title {
 
 .pedido-card-domi .comp-check { color: var(--success); font-weight: 700; }
 
-/* Botones: accion principal a lo ancho y Mapa/Detalle 50/50 */
+/* Botones: accion principal a lo ancho y acciones secundarias repartidas */
 .pedido-card-domi .estado-botones { margin-top: 0.75rem; }
 .pedido-card-domi .estado-botones .btn { flex: 1; min-width: 100px; }
 .pedido-card-domi .estado-botones .btn-accion-principal { flex-basis: 100%; min-width: 0; }

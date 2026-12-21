@@ -42,10 +42,31 @@ async function cargarPedidosAdmin() {
                 domiciliarioIndicador: domi ? badgePresencia('domiciliario', domi.id) : ''
             });
         }).join('');
+        actualizarTiempoPedidosAdmin();
+        if (!window.__relojPedidosAdmin) {
+            window.__relojPedidosAdmin = setInterval(actualizarTiempoPedidosAdmin, 1000);
+        }
     } catch (error) {
         console.error(error);
         mostrarNotificacion("Error cargando pedidos", "error");
     }
+}
+
+function actualizarTiempoPedidosAdmin() {
+    document.querySelectorAll('[data-pedido-creado]').forEach(elemento => {
+        const inicio = Number(elemento.dataset.pedidoCreado);
+        if (!Number.isFinite(inicio) || inicio <= 0) {
+            elemento.textContent = 'Sin fecha';
+            return;
+        }
+        const totalSegundos = Math.max(0, Math.floor((Date.now() - inicio) / 1000));
+        const horas = Math.floor(totalSegundos / 3600);
+        const minutos = Math.floor((totalSegundos % 3600) / 60);
+        const segundos = totalSegundos % 60;
+        elemento.textContent = horas > 0
+            ? `${horas} h ${String(minutos).padStart(2, '0')} min ${String(segundos).padStart(2, '0')} s`
+            : `${minutos} min ${String(segundos).padStart(2, '0')} s`;
+    });
 }
 
 // ============================================
@@ -132,7 +153,7 @@ async function confirmarAsignacion(domiciliarioId, domiciliarioNombre) {
             cerrarModalAsignarDomiciliario();
             await cargarPedidosAdmin();
         } else {
-            mostrarNotificacion("Error al asignar", "error");
+            mostrarNotificacion(data.error || "Error al asignar", "error");
         }
     } catch (error) {
         mostrarNotificacion("Error de conexión", "error");
@@ -294,4 +315,46 @@ function formatearComplementosDetalle(textoComplementos) {
             ${lineas.map(l => `<div>✔ ${esc(l)}</div>`).join('')}
         </div>
     `;
+}
+
+// ★ v4.0: alerta al admin de pedidos que siguen "pendiente" (la tienda no los marcó "listo")
+function escAlertaAdmin(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+async function cargarAlertasPedidosPendientes() {
+    const contenedor = document.getElementById('pedidos-admin');
+    if (!contenedor || !contenedor.parentNode) return;
+    let alerta = document.getElementById('alerta-pedidos-pendientes');
+    try {
+        const res = await fetchConToken(`${API_URL}?action=getPedidosPendientesAntiguos`);
+        const lista = await res.json();
+        if (!Array.isArray(lista) || lista.length === 0) {
+            if (alerta) alerta.remove();
+            return;
+        }
+        if (!alerta) {
+            alerta = document.createElement('div');
+            alerta.id = 'alerta-pedidos-pendientes';
+            alerta.style.cssText = 'background:#fff3cd;border:1px solid #ffc107;padding:12px;border-radius:8px;margin:8px 0';
+            contenedor.parentNode.insertBefore(alerta, contenedor);
+        }
+        alerta.innerHTML = `
+            <strong><i class="fas fa-triangle-exclamation"></i> ${lista.length} pedido(s) requieren atención</strong>
+            <ul>${lista.map(p => `<li>#${escAlertaAdmin(p.numeroPedido)} · ${escAlertaAdmin(p.clienteNombre)} · ${p.tipo === 'atrasado' ? 'sin entregar' : 'sin marcar "listo" por la tienda'} hace ${Number(p.minutos) || 0} min</li>`).join('')}</ul>`;
+    } catch (error) {
+        console.warn('[ADMIN] No se pudieron cargar las alertas de pedidos:', error.message);
+    }
+}
+
+function iniciarAlertasPedidosPendientes() {
+    if (window.__alertasPedidosPendientesIniciadas) return;
+    window.__alertasPedidosPendientesIniciadas = true;
+    cargarAlertasPedidosPendientes();
+    setInterval(cargarAlertasPedidosPendientes, 60000);
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarAlertasPedidosPendientes);
+} else {
+    iniciarAlertasPedidosPendientes();
 }
