@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-21T16-13-23",
-  "ultimaActualizacion": "2026-12-21T16:13:23.614Z",
+  "version": "v2026-12-21T16-14-24",
+  "ultimaActualizacion": "2026-12-21T16:14:24.567Z",
   "tiendas": [
     {
       "id": 1,
@@ -1112,7 +1112,7 @@
       "nombre": "Mantenimiento",
       "descripcion": "no esta habilitado",
       "direccion": "calle 41 número 5232",
-      "horario": "{\"mon\":\"00:00-11:30\",\"tue\":\"08:00-15:00\",\"wed\":\"00:00-05:00\",\"thu\":\"00:00-23:45\",\"fri\":\"12:00-23:30\",\"sat\":\"02:00-12:00\",\"sun\":\"12:00-23:45\"}",
+      "horario": "{\"mon\":\"06:00-14:30\",\"tue\":\"08:00-15:00\",\"wed\":\"00:00-05:00\",\"thu\":\"00:00-23:45\",\"fri\":\"12:00-23:30\",\"sat\":\"02:00-12:00\",\"sun\":\"12:00-23:45\"}",
       "rating": 1,
       "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
       "promovida": 0,
