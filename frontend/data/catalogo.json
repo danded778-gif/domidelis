@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-21T18-01-52",
-  "ultimaActualizacion": "2026-12-21T18:01:52.634Z",
+  "version": "v2026-12-23T02-14-20",
+  "ultimaActualizacion": "2026-12-23T02:14:20.524Z",
   "tiendas": [
     {
       "id": 1,
@@ -1345,10 +1345,10 @@
       "nombre": "Astro",
       "descripcion": "Comida del Medio Oriente en el Santuario",
       "direccion": "calle comercio",
-      "horario": "{\"mon\":\"16:00 - 22:00\",\"tue\":\"Cerrado\",\"wed\":\"16:00 - 22:00\",\"thu\":\"16:00 - 22:00\",\"fri\":\"16:00 - 22:30\",\"sat\":\"16:00 - 22:30\",\"sun\":\"16:00 - 22:30\"}",
+      "horario": "{\"mon\":\"16:00-22:00\",\"tue\":\"Cerrado\",\"wed\":\"16:00-22:00\",\"thu\":\"16:00-22:00\",\"fri\":\"16:00-22:30\",\"sat\":\"16:00-22:30\",\"sun\":\"16:00-22:30\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/astro/astro.png",
-      "promovida": 0,
+      "promovida": 1,
       "activo": true,
       "productos": [
         {
@@ -1396,7 +1396,7 @@
           "descripcion": "Papas fritas chorizo de cerdo queso feta y orégano",
           "precio": 14000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/astro/papas_griegas_170kb.png",
-          "badge": "Más vendido",
+          "badge": "Disponible",
           "categoria": "Menu",
           "cantidadTipo": "UND",
           "activo": true,
@@ -2322,18 +2322,6 @@
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
-      "promovida": 1,
-      "activo": true,
-      "productos": []
-    },
-    {
-      "id": 24,
-      "nombre": "El Arte de la Carne",
-      "descripcion": "Calidad y Sabor en cada Corte",
-      "direccion": "el santuario",
-      "horario": "{\"mon\":\"Abierto hasta las 21:00\",\"tue\":\"Abierto hasta las 21:00\",\"wed\":\"Abierto hasta las 21:00\",\"thu\":\"Abierto hasta las 21:00\",\"fri\":\"Abierto hasta las 21:00\",\"sat\":\"Abierto hasta las 21:00\",\"sun\":\"Abierto hasta las 21:00\"}",
-      "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Arte%20carnes/El%20arte%20de%20la%20carne_%20calidad%20y%20sabor_200kb.webp",
       "promovida": 1,
       "activo": true,
       "productos": []
@@ -3451,7 +3439,7 @@
       "descripcion": "Papas fritas chorizo de cerdo queso feta y orégano",
       "precio": 14000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/astro/papas_griegas_170kb.png",
-      "badge": "Más vendido",
+      "badge": "Disponible",
       "categoria": "Menu",
       "cantidadTipo": "UND",
       "activo": true,
