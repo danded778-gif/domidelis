@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-24T20-25-30",
-  "ultimaActualizacion": "2026-12-24T20:25:30.878Z",
+  "version": "v2026-12-24T20-25-59",
+  "ultimaActualizacion": "2026-12-24T20:25:59.472Z",
   "tiendas": [
     {
       "id": 1,
@@ -1242,7 +1242,7 @@
       "nombre": "Mr Simon",
       "descripcion": "Arroz al wok -",
       "direccion": "",
-      "horario": "{\"mon\":\"11:30-20:00\",\"tue\":\"11:30-20:00\",\"wed\":\"11:30-20:00\",\"thu\":\"11:30-17:00\",\"fri\":\"11:30-21:00\",\"sat\":\"11:30-21:00\",\"sun\":\"11:30-20:00\"}",
+      "horario": "{\"mon\":\"11:30-20:00\",\"tue\":\"11:30-20:00\",\"wed\":\"11:30-20:00\",\"thu\":\"11:30-17:00\",\"fri\":\"11:00-17:00\",\"sat\":\"11:30-21:00\",\"sun\":\"11:30-20:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/mr%20simon/mrsimon_201kb.jpg",
       "promovida": 0,
