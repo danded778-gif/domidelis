@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-24T20-26-05",
-  "ultimaActualizacion": "2026-12-24T20:26:05.782Z",
+  "version": "v2026-12-24T20-29-22",
+  "ultimaActualizacion": "2026-12-24T20:29:22.972Z",
   "tiendas": [
     {
       "id": 1,
@@ -1240,8 +1240,8 @@
     {
       "id": 12,
       "nombre": "Mr Simon",
-      "descripcion": "Arroz al wok -",
-      "direccion": "",
+      "descripcion": "MR SIMON Arroz al wok",
+      "direccion": "Cra 46 #48A-46",
       "horario": "{\"mon\":\"11:30-20:00\",\"tue\":\"11:30-20:00\",\"wed\":\"11:30-20:00\",\"thu\":\"11:30-17:00\",\"fri\":\"11:00-17:00\",\"sat\":\"11:30-21:00\",\"sun\":\"11:30-20:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/mr%20simon/mrsimon_201kb.jpg",
