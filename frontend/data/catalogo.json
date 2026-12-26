@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-09-53",
-  "ultimaActualizacion": "2026-12-26T05:09:53.866Z",
+  "version": "v2026-12-26T05-11-02",
+  "ultimaActualizacion": "2026-12-26T05:11:02.725Z",
   "tiendas": [
     {
       "id": 1,
@@ -2246,6 +2246,19 @@
           "activo": true,
           "tiendaId": "23",
           "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1007,
+          "nombre": "Costilla sasa bbq",
+          "descripcion": "papas y ensalada fresas",
+          "precio": 25000,
+          "imagen_url": "",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
         }
       ]
     },
@@ -4359,15 +4372,15 @@
     {
       "id": 1007,
       "nombre": "Costilla sasa bbq",
-      "descripcion": "",
-      "precio": 0,
+      "descripcion": "papas y ensalada fresas",
+      "precio": 25000,
       "imagen_url": "",
       "badge": "Disponible",
-      "categoria": "Otras",
+      "categoria": "Almuerzo",
       "cantidadTipo": "UND",
       "activo": true,
-      "tiendaId": "",
-      "tiendaNombre": "Sin tienda"
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
     },
     {
       "id": 1008,
