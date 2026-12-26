@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-48-43",
-  "ultimaActualizacion": "2026-12-26T05:48:43.683Z",
+  "version": "v2026-12-26T05-48-46",
+  "ultimaActualizacion": "2026-12-26T05:48:46.222Z",
   "tiendas": [
     {
       "id": 1,
@@ -7987,7 +7987,7 @@
     {
       "id": 702,
       "id_producto": 188,
-      "grupo": "carbohidratos",
+      "grupo": "carbohidrato",
       "nombre": "frijoles",
       "precio": 0,
       "tipo": "opcion",
