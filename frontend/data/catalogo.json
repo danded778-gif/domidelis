@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-40-11",
-  "ultimaActualizacion": "2026-12-26T05:40:11.415Z",
+  "version": "v2026-12-26T05-40-40",
+  "ultimaActualizacion": "2026-12-26T05:40:40.875Z",
   "tiendas": [
     {
       "id": 1,
@@ -7998,7 +7998,7 @@
       "id": 704,
       "id_producto": 188,
       "grupo": "Presentación",
-      "nombre": "Ensalada, Tajada de maduro",
+      "nombre": "Pasta",
       "precio": 0,
       "tipo": "verdura",
       "max": 2,
