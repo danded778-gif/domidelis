@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T04-23-43",
-  "ultimaActualizacion": "2026-12-26T04:23:43.595Z",
+  "version": "v2026-12-26T04-39-51",
+  "ultimaActualizacion": "2026-12-26T04:39:51.789Z",
   "tiendas": [
     {
       "id": 1,
@@ -2336,7 +2336,21 @@
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Evory/Carrito%20Evory%20bajo%20luces%20c%C3%A1lidas2_200kb.webp",
       "promovida": 1,
       "activo": true,
-      "productos": []
+      "productos": [
+        {
+          "id": 1104,
+          "nombre": "evory",
+          "descripcion": "evory",
+          "precio": 10,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Evory/Postre%20de%20waffles%20con%20fresas%20y%20chocolate_200kb.webp",
+          "badge": "Nuevo",
+          "categoria": "Otras",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "26",
+          "tiendaNombre": "Evory"
+        }
+      ]
     }
   ],
   "productosGlobal": [
@@ -4419,6 +4433,19 @@
       "activo": true,
       "tiendaId": "24",
       "tiendaNombre": "El Arte de la Carne"
+    },
+    {
+      "id": 1104,
+      "nombre": "evory",
+      "descripcion": "evory",
+      "precio": 10,
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Evory/Postre%20de%20waffles%20con%20fresas%20y%20chocolate_200kb.webp",
+      "badge": "Nuevo",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "26",
+      "tiendaNombre": "Evory"
     }
   ],
   "complementosGlobal": [
