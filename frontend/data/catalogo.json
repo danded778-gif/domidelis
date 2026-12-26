@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-36-36",
-  "ultimaActualizacion": "2026-12-26T05:36:36.832Z",
+  "version": "v2026-12-26T05-39-31",
+  "ultimaActualizacion": "2026-12-26T05:39:31.657Z",
   "tiendas": [
     {
       "id": 1,
@@ -7977,7 +7977,7 @@
     {
       "id": 702,
       "id_producto": 188,
-      "grupo": "Acompañamiento",
+      "grupo": "Presentación",
       "nombre": "frijoles",
       "precio": 0,
       "tipo": "opcion",
@@ -7997,7 +7997,7 @@
     {
       "id": 704,
       "id_producto": 188,
-      "grupo": "",
+      "grupo": "Presentación",
       "nombre": "Ensalada, Tajada de maduro",
       "precio": 0,
       "tipo": "verdura",
@@ -8007,7 +8007,7 @@
     {
       "id": 705,
       "id_producto": 188,
-      "grupo": "Verdura",
+      "grupo": "Presentación",
       "nombre": "chips de papa",
       "precio": 0,
       "tipo": "verdura",
