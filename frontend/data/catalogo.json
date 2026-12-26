@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-50-42",
-  "ultimaActualizacion": "2026-12-26T06:50:42.530Z",
+  "version": "v2026-12-26T06-53-29",
+  "ultimaActualizacion": "2026-12-26T06:53:29.570Z",
   "tiendas": [
     {
       "id": 1,
@@ -2163,7 +2163,7 @@
       "nombre": "Gusto Pan",
       "descripcion": "Desayunos y Almuerzos Caseros",
       "direccion": "Sector Hospital",
-      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"cerrado\",\"fri\":\"cerrado\",\"sat\":\"cerrado\",\"sun\":\"cerrado\"}",
+      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"cerrado\",\"fri\":\"cerrado\",\"sat\":\"00:30 - 03:45\",\"sun\":\"cerrado\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/gusto%20pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_201kb.webp",
       "promovida": 1,
