@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T01-52-15",
-  "ultimaActualizacion": "2026-12-26T01:52:15.998Z",
+  "version": "v2026-12-26T01-53-40",
+  "ultimaActualizacion": "2026-12-26T01:53:40.299Z",
   "tiendas": [
     {
       "id": 1,
@@ -2330,7 +2330,7 @@
       "id": 26,
       "nombre": "Evory",
       "descripcion": "Endulza tu momento",
-      "direccion": "calle 47 # 49-47",
+      "direccion": "calle 47 # 49-43",
       "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
