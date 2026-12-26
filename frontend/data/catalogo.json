@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-27-36",
-  "ultimaActualizacion": "2026-12-26T05:27:36.452Z",
+  "version": "v2026-12-26T05-28-55",
+  "ultimaActualizacion": "2026-12-26T05:28:55.721Z",
   "tiendas": [
     {
       "id": 1,
@@ -7797,62 +7797,62 @@
     {
       "id": 600,
       "id_producto": 1004,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Acompañamiento",
+      "nombre": "sopa del dia",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 601,
       "id_producto": 1005,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Acompañamiento",
+      "nombre": "frijoles",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 602,
       "id_producto": 1006,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Proteína",
+      "nombre": "carne res",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 603,
       "id_producto": 1007,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Proteína",
+      "nombre": "carne cerdo",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 604,
       "id_producto": "",
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Proteína",
+      "nombre": "pollo",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 605,
       "id_producto": "",
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Proteína",
+      "nombre": "Chicharrón",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 700,
