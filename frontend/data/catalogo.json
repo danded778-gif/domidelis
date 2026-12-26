@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T01-58-39",
-  "ultimaActualizacion": "2026-12-26T01:58:39.610Z",
+  "version": "v2026-12-26T01-58-52",
+  "ultimaActualizacion": "2026-12-26T01:58:52.352Z",
   "tiendas": [
     {
       "id": 1,
@@ -1997,7 +1997,7 @@
       "horario": "{\"mon\":\"08:00-20:00\",\"tue\":\"08:00-20:00\",\"wed\":\"08:00-20:00\",\"thu\":\"08:00-20:00\",\"fri\":\"08:00-20:00\",\"sat\":\"08:00-20:00\",\"sun\":\"08:00-20:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Mr.pollo/Restaurante%20Mr.%20Pollo%20al%20anochecer_201kb.jpg",
-      "promovida": 1,
+      "promovida": 0,
       "activo": true,
       "productos": [
         {
