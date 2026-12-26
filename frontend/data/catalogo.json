@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T07-05-18",
-  "ultimaActualizacion": "2026-12-26T07:05:18.076Z",
+  "version": "v2026-12-26T07-11-41",
+  "ultimaActualizacion": "2026-12-26T07:11:41.074Z",
   "tiendas": [
     {
       "id": 1,
@@ -2163,7 +2163,7 @@
       "nombre": "Gusto Pan",
       "descripcion": "Desayunos y Almuerzos Caseros",
       "direccion": "Sector Hospital",
-      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"cerrado\",\"fri\":\"cerrado\",\"sat\":\"00:30 - 03:45\",\"sun\":\"cerrado\"}",
+      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"cerrado\",\"fri\":\"cerrado\",\"sat\":\"cerrado\",\"sun\":\"cerrado\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/gusto%20pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_201kb.webp",
       "promovida": 1,
@@ -8338,7 +8338,7 @@
       "id": 654,
       "id_producto": 1009,
       "grupo": "Proteína",
-      "nombre": "Chicharron",
+      "nombre": "Chuleta",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
