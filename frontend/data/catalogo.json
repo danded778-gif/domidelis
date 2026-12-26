@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-53-29",
-  "ultimaActualizacion": "2026-12-26T06:53:29.570Z",
+  "version": "v2026-12-26T06-56-02",
+  "ultimaActualizacion": "2026-12-26T06:56:02.889Z",
   "tiendas": [
     {
       "id": 1,
@@ -7908,7 +7908,7 @@
       "id": 611,
       "id_producto": 1005,
       "grupo": "Proteína",
-      "nombre": "Pescado",
+      "nombre": "Cerdo",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
