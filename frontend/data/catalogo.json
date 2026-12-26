@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-59-46",
-  "ultimaActualizacion": "2026-12-26T06:59:46.590Z",
+  "version": "v2026-12-26T07-00-11",
+  "ultimaActualizacion": "2026-12-26T07:00:11.365Z",
   "tiendas": [
     {
       "id": 1,
@@ -7796,6 +7796,26 @@
     },
     {
       "id": 600,
+      "id_producto": 1001,
+      "grupo": "",
+      "nombre": "Porcion Sopa",
+      "precio": 5000,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 601,
+      "id_producto": 1002,
+      "grupo": "",
+      "nombre": "Porcion Sopa",
+      "precio": 5000,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 602,
       "id_producto": 1004,
       "grupo": "Acompañamiento",
       "nombre": "Sopa del dia",
@@ -7805,7 +7825,7 @@
       "min": 1
     },
     {
-      "id": 601,
+      "id": 603,
       "id_producto": 1004,
       "grupo": "Proteína",
       "nombre": "Pescado",
