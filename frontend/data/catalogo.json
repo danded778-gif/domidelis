@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T04-11-59",
-  "ultimaActualizacion": "2026-12-26T04:11:59.867Z",
+  "version": "v2026-12-26T04-13-59",
+  "ultimaActualizacion": "2026-12-26T04:13:59.444Z",
   "tiendas": [
     {
       "id": 1,
@@ -1655,7 +1655,7 @@
       "id": 19,
       "nombre": "Luna Cremosa",
       "descripcion": "Copas de diferentes sabores",
-      "direccion": "Carrera 49 #41-51 Parque principal",
+      "direccion": "Cra. 49 #51-31",
       "horario": "{\"mon\":\"11:00 - 20:00\",\"tue\":\"11:00 - 20:00\",\"wed\":\"11:00 - 20:00\",\"thu\":\"11:00 - 20:00\",\"fri\":\"11:00 - 20:00\",\"sat\":\"10:00 - 20:00\",\"sun\":\"10:00 - 20:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/lunacremosa/Fachada%20colorida%20de%20Luna%20Cremosa_200k.jpg",
