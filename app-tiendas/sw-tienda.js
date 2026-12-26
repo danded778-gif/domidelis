@@ -41,7 +41,7 @@ messaging.onBackgroundMessage((payload) => {
 // ============================================
 // CONFIGURACIÓN PWA (Caché)
 // ============================================
-const CACHE_NAME = 'tienda-cache-v1.1.7';
+const CACHE_NAME = 'tienda-cache-v1.1.8';
 
 // Archivos estáticos de la tienda para cachear al instalar (RUTAS ABSOLUTAS)
 const ARCHIVOS_ESTATICOS_TIENDA = [

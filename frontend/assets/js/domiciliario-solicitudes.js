@@ -22,6 +22,11 @@ async function cargarSolicitudesDomiciliario() {
         await cargarPedidosDisponibles(); // ★ v4.0
     } catch (error) {
         console.warn('[DOMI] No se pudieron cargar las solicitudes:', error.message);
+        const contenedor = document.getElementById('solicitudes-disponibles');
+        if (contenedor && !contenedor.innerHTML.trim()) {
+            contenedor.hidden = false;
+            contenedor.innerHTML = `<div class="panel-card empty-state"><i class="fas fa-triangle-exclamation"></i><h3>No se pudieron cargar los pedidos disponibles</h3><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="btn btn-secondary" type="button" onclick="cargarSolicitudesDomiciliario()"><i class="fas fa-sync-alt"></i> Reintentar</button></div>`;
+        }
     }
 }
 

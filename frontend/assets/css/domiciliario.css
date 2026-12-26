@@ -22,20 +22,20 @@
 }
 
 /* Compacta la navegación y el título para dejar más pedidos a la vista. */
-body:has(#nombre-usuario-top) .tabs-container {
+.panel-domiciliario .tabs-container {
     gap: 0.35rem;
     margin-bottom: 0.65rem;
     padding-bottom: 0.25rem;
     border-bottom-width: 2px;
 }
 
-body:has(#nombre-usuario-top) .tabs-container .tab-btn {
+.panel-domiciliario .tabs-container .tab-btn {
     gap: 0.35rem;
     padding: 0.55rem 0.8rem;
     font-size: 0.82rem;
 }
 
-body:has(#nombre-usuario-top) .section-title {
+.panel-domiciliario .section-title {
     font-size: 1.2rem;
     line-height: 1.25;
     gap: 0.4rem;
@@ -45,9 +45,9 @@ body:has(#nombre-usuario-top) .section-title {
 @media (max-width: 480px) {
     .domiciliario-saludo h2 { font-size: 0.98rem; }
 
-    body:has(#nombre-usuario-top) main > .container { padding-left: 12px; padding-right: 12px; }
+    .panel-domiciliario main > .container { padding-left: 12px; padding-right: 12px; }
 
-    body:has(#nombre-usuario-top) .pedidos-grid {
+    .panel-domiciliario .pedidos-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.55rem;
     }
@@ -59,12 +59,12 @@ body:has(#nombre-usuario-top) .section-title {
     .pedido-card-domi .pedido-recogida-tienda { padding: 0.5rem; }
     .pedido-card-domi .estado-botones { gap: 0.4rem; margin-top: 0.5rem; }
 
-    body:has(#nombre-usuario-top) .tabs-container .tab-btn {
+    .panel-domiciliario .tabs-container .tab-btn {
         padding: 0.45rem 0.65rem;
         font-size: 0.78rem;
     }
 
-    body:has(#nombre-usuario-top) .section-title { font-size: 1.08rem; }
+    .panel-domiciliario .section-title { font-size: 1.08rem; }
 }
 
 @media (min-width: 390px) and (max-width: 768px) {
@@ -224,6 +224,18 @@ body:has(#nombre-usuario-top) .section-title {
 .solicitud-disponible-card {
     border-left: 4px solid var(--secondary);
     background: linear-gradient(135deg, rgba(244, 162, 97, 0.06), rgba(255, 255, 255, 1));
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.panel-domiciliario .pedido-card,
+.panel-domiciliario .pedido-card * {
+    min-width: 0;
+}
+
+.panel-domiciliario .pedido-card .pedido-info p {
+    overflow-wrap: anywhere;
 }
 
 .solicitud-disponible-detalle { font-size: 0.85rem; color: var(--gray); margin: 4px 0; }
@@ -240,7 +252,7 @@ body:has(#nombre-usuario-top) .section-title {
 @media (min-width: 769px) {
     /* Menos columnas, pero tarjetas más anchas para distribuir el contenido
        en horizontal y reducir la altura de cada pedido. */
-    body:has(#nombre-usuario-top) .pedidos-grid {
+    .panel-domiciliario .pedidos-grid {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
         gap: 0.85rem;
     }

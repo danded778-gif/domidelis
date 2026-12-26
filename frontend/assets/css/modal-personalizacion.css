@@ -688,7 +688,7 @@
 
 .domi-modal__desc-toggle[hidden] { display: none; }
 
-/* ====== NUEVO: Texto Instructivo Superior ====== */
+/* ====== Texto Instructivo Superior ====== */
 .domi-modal__instruction {
     text-align: center;
     font-size: 0.9rem;
@@ -800,4 +800,3 @@
     color: var(--dark);
     font-weight: 500;
 }
- 

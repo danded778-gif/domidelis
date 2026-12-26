@@ -79,7 +79,7 @@ if (!JWT_SECRET) {
 // ★ v2.4: CONFIGURACIÓN DEL GAS + CLAVE SECRETA
 // ============================================
 // GAS_URL ahora es opcional por .env (si no está, usa la URL actual).
-const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbwXwz0minTh2RHYTp8Lr67gp8B3hzddjUZBqJFvZ-FQ1x0efuSlqypz1EKSB33nv8f7/exec';
+const GAS_URL = process.env.GAS_URL || 'https://script.google.com/macros/s/AKfycbzB4iptdHrm88sPkzj9ahORv0-hbAgXtXaAujkdmqYP1iwr0OMtI6WOU5teOu5Rdd6O/exec';
 
 // Clave compartida con el Apps Script. OBLIGATORIA: sin ella el GAS rechaza todo.
 const GAS_SECRET_KEY = process.env.GAS_SECRET_KEY;
@@ -1351,6 +1351,14 @@ app.all('/api', verificarToken, async (req, res) => {
 
         let data = response.data;
         console.log(`📤 GAS: success=${data.success ?? (Array.isArray(data) ? `array[${data.length}]` : '?')}`);
+
+        if (
+            data && data.success === true &&
+            (action === 'crearProducto' || action === 'actualizarProducto') &&
+            typeof catalogoRoutes.limpiarCache === 'function'
+        ) {
+            catalogoRoutes.limpiarCache();
+        }
 
         // ★ v3.0: la tienda solo ve SUS solicitudes (el GAS devuelve todas)
         if (action === 'getSolicitudes' && req.user && req.user.rol === 'tienda' && Array.isArray(data)) {

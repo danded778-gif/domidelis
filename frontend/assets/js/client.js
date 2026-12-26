@@ -517,17 +517,18 @@ function renderizarCategorias(categoriasDesdeJSON) {
     contenedor.innerHTML = listaFinal.map(cat => {
         let nombreArchivo = cat.toLowerCase()
             .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-            .replace(/\s+/g, '');
+            .replace(/[^a-z0-9_-]/g, '');
 
         let iconoUrl = `assets/img/categorias/${nombreArchivo}.png`;
         const claseActiva = cat === categoriaActiva ? 'active' : '';
+        const categoriaSegura = esc(cat).replace(/"/g, '&quot;');
 
         return `
-        <div class="category-item ${claseActiva}" onclick="filtrarPorCategoria('${cat}', event)">
+        <div class="category-item ${claseActiva}" data-categoria="${categoriaSegura}" onclick="filtrarPorCategoria(this.dataset.categoria, event)">
             <div class="category-icon">
-                <img src="${iconoUrl}" alt="${cat}" onerror="this.onerror=null; this.src='assets/img/tienda-error.png';">
+                <img src="${iconoUrl}" alt="${esc(cat)}" onerror="this.onerror=null; this.src='assets/img/tienda-error.png';">
             </div>
-            <span>${cat}</span>
+            <span>${esc(cat)}</span>
         </div>`;
     }).join('');
 

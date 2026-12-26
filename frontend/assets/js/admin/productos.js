@@ -52,13 +52,86 @@ function mostrarModalProducto() {
     productoEditando = null;
     document.getElementById("modalProductoTitulo").textContent = "Nuevo Producto";
     document.getElementById("formProducto").reset();
+    cargarCategoriasProducto();
     document.getElementById("comision-calculo-box").style.display = "none";
     document.getElementById("modalProducto").classList.add("active");
+}
+
+async function cargarCategoriasProducto(categoriaSeleccionada = 'Otras') {
+    const select = document.getElementById('productoCategoria');
+    const inputNueva = document.getElementById('productoCategoriaNueva');
+    if (!select || !inputNueva) return;
+
+    let categorias = productosCache.map(producto => producto.categoria);
+    const pintarOpciones = (categoriaPreferida, textoNueva = '') => {
+        const unicas = new Map();
+        categorias.forEach(valor => {
+            const nombre = String(valor || '').trim().slice(0, 60);
+            if (nombre) unicas.set(nombre.toLocaleLowerCase('es-CO'), nombre);
+        });
+        unicas.set('otras', 'Otras');
+        const opciones = [...unicas.values()].filter(nombre => nombre.toLocaleLowerCase('es-CO') !== 'otras')
+            .sort((a, b) => a.localeCompare(b, 'es'));
+        opciones.push('Otras');
+        select.innerHTML = opciones.map(nombre => `<option value="${esc(nombre)}">${esc(nombre)}</option>`).join('') +
+            '<option value="__nueva__">＋ Crear categoría nueva…</option>';
+
+        const buscada = String(categoriaPreferida || 'Otras').trim().toLocaleLowerCase('es-CO');
+        const existente = [...select.options].find(option => option.value.toLocaleLowerCase('es-CO') === buscada);
+        select.value = existente ? existente.value : '__nueva__';
+        inputNueva.value = existente ? '' : (textoNueva || (buscada === '__nueva__' ? '' : String(categoriaPreferida || '').trim()));
+        actualizarCampoCategoriaNueva();
+    };
+
+    // Deja utilizable el selector y la opción de categoría nueva incluso
+    // mientras el catálogo remoto termina de responder.
+    pintarOpciones(categoriaSeleccionada);
+    try {
+        const response = await fetchConToken(`${API_URL}/catalogo`, { cache: 'no-store' });
+        const catalogo = await response.json();
+        if (response.ok && Array.isArray(catalogo.productosGlobal)) {
+            categorias = categorias.concat(catalogo.productosGlobal.map(producto => producto.categoria));
+            const seleccionActual = select.value;
+            const textoNuevaActual = inputNueva.value;
+            pintarOpciones(
+                seleccionActual || categoriaSeleccionada,
+                seleccionActual === '__nueva__' ? textoNuevaActual : ''
+            );
+        }
+    } catch (error) {
+        console.warn('No se pudo cargar el catálogo para las categorías:', error.message);
+    }
+}
+
+function activarCategoriaNueva() {
+    const select = document.getElementById('productoCategoria');
+    if (!select) return;
+    select.value = '__nueva__';
+    actualizarCampoCategoriaNueva();
+    document.getElementById('productoCategoriaNueva')?.focus();
+}
+
+function actualizarCampoCategoriaNueva() {
+    const select = document.getElementById('productoCategoria');
+    const input = document.getElementById('productoCategoriaNueva');
+    if (!select || !input) return;
+    const esNueva = select.value === '__nueva__';
+    input.style.display = esNueva ? 'block' : 'none';
+    input.required = esNueva;
+    if (!esNueva) input.value = '';
+}
+
+function obtenerCategoriaProducto() {
+    const seleccion = document.getElementById('productoCategoria').value;
+    return seleccion === '__nueva__'
+        ? document.getElementById('productoCategoriaNueva').value.trim()
+        : String(seleccion || 'Otras').trim();
 }
 
 function cerrarModalProducto() {
     document.getElementById("modalProducto").classList.remove("active");
     document.getElementById("formProducto").reset();
+    document.getElementById('productoCategoriaNueva').style.display = 'none';
     productoEditando = null;
 }
 
@@ -76,11 +149,12 @@ async function guardarProducto() {
         descripcion: document.getElementById("productoDescripcion").value.trim(),
         precio: document.getElementById("productoPrecio").value,
         imagen_url: document.getElementById("productoImagen").value.trim(),
-        badge: document.getElementById("productoBadge").value.trim()
+        badge: document.getElementById("productoBadge").value.trim(),
+        categoria: obtenerCategoriaProducto()
     };
 
-    if (!datos.nombre || !datos.precio) {
-        mostrarNotificacion("Nombre y precio obligatorios", "error");
+    if (!datos.nombre || !datos.precio || !datos.categoria || datos.categoria.length > 60) {
+        mostrarNotificacion("Nombre, precio y una categoría válida (máximo 60 caracteres) son obligatorios", "error");
         return;
     }
     btn.disabled = true;
@@ -121,6 +195,7 @@ async function editarProducto(id) {
     document.getElementById("productoPrecio").value = producto.precio;
     document.getElementById("productoImagen").value = producto.imagen_url || '';
     document.getElementById("productoBadge").value = producto.badge || '';
+    await cargarCategoriasProducto(producto.categoria || 'Otras');
     calcularComisionProducto();
     document.getElementById("modalProducto").classList.add("active");
 }

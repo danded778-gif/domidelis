@@ -1034,6 +1034,18 @@
                 <div class="form-group"><label><i class="fas fa-align-left"></i> Descripción</label><textarea
                         id="productoDescripcion" rows="2" placeholder="Ingredientes, detalles..."></textarea></div>
                 <div class="form-group">
+                    <label for="productoCategoria"><i class="fas fa-folder-open"></i> Categoría *</label>
+                    <select id="productoCategoria" onchange="actualizarCampoCategoriaNueva()" required>
+                        <option value="Otras">Otras</option>
+                    </select>
+                    <small style="color:var(--gray);font-size:.8rem;">Selecciona una categoría o crea una nueva para que el producto aparezca agrupado en el catálogo.</small>
+                    <button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="activarCategoriaNueva()">
+                        <i class="fas fa-plus"></i> Crear categoría nueva
+                    </button>
+                    <input type="text" id="productoCategoriaNueva" maxlength="60" placeholder="Escribe la nueva categoría"
+                        style="display:none;margin-top:8px;" aria-label="Nombre de la nueva categoría">
+                </div>
+                <div class="form-group">
                     <label><i class="fas fa-dollar-sign"></i> Precio en la App *</label>
                     <input type="number" id="productoPrecio" required min="0" placeholder="10000"
                         oninput="calcularComisionProducto()">
