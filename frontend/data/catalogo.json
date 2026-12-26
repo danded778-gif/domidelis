@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-36-38",
-  "ultimaActualizacion": "2026-12-26T06:36:38.584Z",
+  "version": "v2026-12-26T06-37-31",
+  "ultimaActualizacion": "2026-12-26T06:37:31.248Z",
   "tiendas": [
     {
       "id": 1,
@@ -7987,8 +7987,8 @@
     {
       "id": 702,
       "id_producto": 188,
-      "grupo": "carbohidrato",
-      "nombre": "frijoles",
+      "grupo": "Carbohidrato",
+      "nombre": "Frijoles",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -7997,7 +7997,7 @@
     {
       "id": 704,
       "id_producto": 188,
-      "grupo": "carbohidrato",
+      "grupo": "Carbohidrato",
       "nombre": "Pasta",
       "precio": 0,
       "tipo": "opcion",
@@ -8040,7 +8040,7 @@
       "grupo": "",
       "nombre": "porcion arroz",
       "precio": 6000,
-      "tipo": "extra",
+      "tipo": "",
       "max": null,
       "min": 0
     },
