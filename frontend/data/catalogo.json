@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-17-26",
-  "ultimaActualizacion": "2026-12-26T05:17:26.329Z",
+  "version": "v2026-12-26T05-19-34",
+  "ultimaActualizacion": "2026-12-26T05:19:34.742Z",
   "tiendas": [
     {
       "id": 1,
@@ -2250,7 +2250,7 @@
         {
           "id": 1007,
           "nombre": "Costilla sasa bbq",
-          "descripcion": "Costilla  papas y ensalada fresas",
+          "descripcion": "Costilla bañada en salsa BBQ con ajonjolí, acompañada de papas a la francesa y una fresca ensalada de frutas con fresas y aderezo cremoso.",
           "precio": 25000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20negro%20con%20carnes%2C%20papas%20y%20ensalada%20fresas_200kb.webp",
           "badge": "Disponible",
@@ -4372,7 +4372,7 @@
     {
       "id": 1007,
       "nombre": "Costilla sasa bbq",
-      "descripcion": "Costilla  papas y ensalada fresas",
+      "descripcion": "Costilla bañada en salsa BBQ con ajonjolí, acompañada de papas a la francesa y una fresca ensalada de frutas con fresas y aderezo cremoso.",
       "precio": 25000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20negro%20con%20carnes%2C%20papas%20y%20ensalada%20fresas_200kb.webp",
       "badge": "Disponible",
@@ -4398,7 +4398,7 @@
     {
       "id": 1009,
       "nombre": "Bandeja Paisa",
-      "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.  f",
+      "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.",
       "precio": 30000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
       "badge": "Disponible",
