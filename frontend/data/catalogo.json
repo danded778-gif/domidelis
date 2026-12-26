@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-34-44",
-  "ultimaActualizacion": "2026-12-26T06:34:44.085Z",
+  "version": "v2026-12-26T06-36-38",
+  "ultimaActualizacion": "2026-12-26T06:36:38.584Z",
   "tiendas": [
     {
       "id": 1,
@@ -8008,7 +8008,7 @@
       "id": 705,
       "id_producto": 188,
       "grupo": "Presentación",
-      "nombre": "chips de papa",
+      "nombre": "Ensalada",
       "precio": 0,
       "tipo": "verdura",
       "max": 2,
