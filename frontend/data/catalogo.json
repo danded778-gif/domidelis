@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-19-34",
-  "ultimaActualizacion": "2026-12-26T05:19:34.742Z",
+  "version": "v2026-12-26T05-20-30",
+  "ultimaActualizacion": "2026-12-26T05:20:30.605Z",
   "tiendas": [
     {
       "id": 1,
@@ -2259,6 +2259,32 @@
           "activo": true,
           "tiendaId": "23",
           "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1008,
+          "nombre": "Churrasco",
+          "descripcion": "",
+          "precio": 35000,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Filete%20a%20la%20parrilla%20con%20papas%20y%20salsa_200kb.webp",
+          "badge": "Disponible",
+          "categoria": "Carnes",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1009,
+          "nombre": "Bandeja Paisa",
+          "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.",
+          "precio": 30000,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
         }
       ]
     },
@@ -4389,11 +4415,11 @@
       "precio": 35000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Filete%20a%20la%20parrilla%20con%20papas%20y%20salsa_200kb.webp",
       "badge": "Disponible",
-      "categoria": "Otras",
+      "categoria": "Carnes",
       "cantidadTipo": "UND",
       "activo": true,
-      "tiendaId": "",
-      "tiendaNombre": "Sin tienda"
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
     },
     {
       "id": 1009,
@@ -4402,11 +4428,11 @@
       "precio": 30000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
       "badge": "Disponible",
-      "categoria": "Otras",
+      "categoria": "Almuerzo",
       "cantidadTipo": "UND",
       "activo": true,
-      "tiendaId": "",
-      "tiendaNombre": "Sin tienda"
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
     },
     {
       "id": 1100,
