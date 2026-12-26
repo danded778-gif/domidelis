@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-49-27",
-  "ultimaActualizacion": "2026-12-26T06:49:27.719Z",
+  "version": "v2026-12-26T06-50-15",
+  "ultimaActualizacion": "2026-12-26T06:50:15.678Z",
   "tiendas": [
     {
       "id": 1,
@@ -8080,46 +8080,6 @@
       "grupo": "",
       "nombre": "porcion arroz",
       "precio": 3000,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 629,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 630,
-      "id_producto": 1007,
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 631,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 632,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
       "tipo": "",
       "max": null,
       "min": 0
