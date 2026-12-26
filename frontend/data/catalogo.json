@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T04-39-51",
-  "ultimaActualizacion": "2026-12-26T04:39:51.789Z",
+  "version": "v2026-12-26T04-40-52",
+  "ultimaActualizacion": "2026-12-26T04:40:52.945Z",
   "tiendas": [
     {
       "id": 1,
@@ -2349,6 +2349,19 @@
           "activo": true,
           "tiendaId": "26",
           "tiendaNombre": "Evory"
+        },
+        {
+          "id": 1105,
+          "nombre": "evory",
+          "descripcion": "",
+          "precio": 10,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Evory/Bowl%20de%20postre%20dulce%20y%20colorido_200kb.webp",
+          "badge": "Nuevo",
+          "categoria": "Otras",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "26",
+          "tiendaNombre": "Evory"
         }
       ]
     }
@@ -4440,6 +4453,19 @@
       "descripcion": "evory",
       "precio": 10,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Evory/Postre%20de%20waffles%20con%20fresas%20y%20chocolate_200kb.webp",
+      "badge": "Nuevo",
+      "categoria": "Otras",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "26",
+      "tiendaNombre": "Evory"
+    },
+    {
+      "id": 1105,
+      "nombre": "evory",
+      "descripcion": "",
+      "precio": 10,
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/Evory/Bowl%20de%20postre%20dulce%20y%20colorido_200kb.webp",
       "badge": "Nuevo",
       "categoria": "Otras",
       "cantidadTipo": "UND",
