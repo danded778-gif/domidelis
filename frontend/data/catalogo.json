@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-13-48",
-  "ultimaActualizacion": "2026-12-26T05:13:48.959Z",
+  "version": "v2026-12-26T05-14-33",
+  "ultimaActualizacion": "2026-12-26T05:14:33.976Z",
   "tiendas": [
     {
       "id": 1,
@@ -4397,9 +4397,9 @@
     },
     {
       "id": 1009,
-      "nombre": "",
+      "nombre": "Bandeja Paisa",
       "descripcion": "",
-      "precio": 0,
+      "precio": 30000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
       "badge": "Disponible",
       "categoria": "Otras",
