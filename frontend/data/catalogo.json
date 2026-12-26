@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-37-31",
-  "ultimaActualizacion": "2026-12-26T06:37:31.248Z",
+  "version": "v2026-12-26T06-38-57",
+  "ultimaActualizacion": "2026-12-26T06:38:57.789Z",
   "tiendas": [
     {
       "id": 1,
@@ -8010,12 +8010,22 @@
       "grupo": "Presentación",
       "nombre": "Ensalada",
       "precio": 0,
-      "tipo": "verdura",
+      "tipo": "",
       "max": 2,
       "min": 0
     },
     {
       "id": 706,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 707,
       "id_producto": 188,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -8025,7 +8035,7 @@
       "min": 1
     },
     {
-      "id": 707,
+      "id": 708,
       "id_producto": 188,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
@@ -8035,7 +8045,7 @@
       "min": 1
     },
     {
-      "id": 708,
+      "id": 709,
       "id_producto": 188,
       "grupo": "",
       "nombre": "porcion arroz",
@@ -8045,7 +8055,7 @@
       "min": 0
     },
     {
-      "id": 709,
+      "id": 710,
       "id_producto": 188,
       "grupo": "",
       "nombre": "Carne extra",
@@ -8055,7 +8065,7 @@
       "min": 0
     },
     {
-      "id": 710,
+      "id": 711,
       "id_producto": "",
       "grupo": "",
       "nombre": "",
