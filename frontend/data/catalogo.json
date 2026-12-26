@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-43-53",
-  "ultimaActualizacion": "2026-12-26T06:43:53.658Z",
+  "version": "v2026-12-26T06-44-39",
+  "ultimaActualizacion": "2026-12-26T06:44:39.752Z",
   "tiendas": [
     {
       "id": 1,
@@ -8056,11 +8056,11 @@
     },
     {
       "id": 710,
-      "id_producto": 188,
+      "id_producto": "",
       "grupo": "",
-      "nombre": "Carne extra",
-      "precio": 7000,
-      "tipo": "extra",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
       "max": null,
       "min": 0
     },
