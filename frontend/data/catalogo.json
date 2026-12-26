@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-12-31",
-  "ultimaActualizacion": "2026-12-26T05:12:31.678Z",
+  "version": "v2026-12-26T05-12-59",
+  "ultimaActualizacion": "2026-12-26T05:12:59.841Z",
   "tiendas": [
     {
       "id": 1,
@@ -2252,7 +2252,7 @@
           "nombre": "Costilla sasa bbq",
           "descripcion": "Costilla  papas y ensalada fresas",
           "precio": 25000,
-          "imagen_url": "",
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20negro%20con%20carnes%2C%20papas%20y%20ensalada%20fresas_200kb.webp",
           "badge": "Disponible",
           "categoria": "Almuerzo",
           "cantidadTipo": "UND",
@@ -4374,7 +4374,7 @@
       "nombre": "Costilla sasa bbq",
       "descripcion": "Costilla  papas y ensalada fresas",
       "precio": 25000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20negro%20con%20carnes%2C%20papas%20y%20ensalada%20fresas_200kb.webp",
       "badge": "Disponible",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
@@ -4386,7 +4386,7 @@
       "id": 1008,
       "nombre": "Churrasco",
       "descripcion": "",
-      "precio": 0,
+      "precio": 35000,
       "imagen_url": "",
       "badge": "Disponible",
       "categoria": "Otras",
