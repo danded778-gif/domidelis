@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T07-04-38",
-  "ultimaActualizacion": "2026-12-26T07:04:38.378Z",
+  "version": "v2026-12-26T07-05-18",
+  "ultimaActualizacion": "2026-12-26T07:05:18.076Z",
   "tiendas": [
     {
       "id": 1,
@@ -8248,7 +8248,7 @@
       "id": 645,
       "id_producto": 1008,
       "grupo": "Proteína",
-      "nombre": "Chicharron",
+      "nombre": "Pollo",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -8327,49 +8327,89 @@
     {
       "id": 653,
       "id_producto": 1009,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Acompañamiento",
+      "nombre": "Sopa del dia",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 654,
       "id_producto": 1009,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Proteína",
+      "nombre": "Chicharron",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 655,
       "id_producto": 1009,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Carbohidrato",
+      "nombre": "Frijoles",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 656,
       "id_producto": 1009,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Carbohidrato",
+      "nombre": "Pasta",
       "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 657,
       "id_producto": 1009,
-      "grupo": "",
-      "nombre": "",
+      "grupo": "Presentación",
+      "nombre": "Ensalada",
       "precio": 0,
+      "tipo": "",
+      "max": 2,
+      "min": 0
+    },
+    {
+      "id": 658,
+      "id_producto": 1009,
+      "grupo": "Presentación",
+      "nombre": "Tajada de maduro",
+      "precio": 0,
+      "tipo": "",
+      "max": 2,
+      "min": 0
+    },
+    {
+      "id": 659,
+      "id_producto": 1009,
+      "grupo": "Tomar",
+      "nombre": "Guandolo",
+      "precio": 0,
+      "tipo": "tomar",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 660,
+      "id_producto": 1009,
+      "grupo": "Tomar",
+      "nombre": "Jugo Natural",
+      "precio": 0,
+      "tipo": "tomar",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 661,
+      "id_producto": 1009,
+      "grupo": "",
+      "nombre": "porcion arroz",
+      "precio": 3000,
       "tipo": "",
       "max": null,
       "min": 0
