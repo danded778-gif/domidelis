@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-48-48",
-  "ultimaActualizacion": "2026-12-26T06:48:48.524Z",
+  "version": "v2026-12-26T06-49-27",
+  "ultimaActualizacion": "2026-12-26T06:49:27.719Z",
   "tiendas": [
     {
       "id": 1,
@@ -7886,6 +7886,16 @@
     },
     {
       "id": 609,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 610,
       "id_producto": 1005,
       "grupo": "Acompañamiento",
       "nombre": "sopa del dia",
@@ -7895,7 +7905,7 @@
       "min": 1
     },
     {
-      "id": 610,
+      "id": 611,
       "id_producto": 1005,
       "grupo": "Proteína",
       "nombre": "Pescado",
@@ -7905,7 +7915,7 @@
       "min": 1
     },
     {
-      "id": 611,
+      "id": 612,
       "id_producto": 1005,
       "grupo": "Carbohidrato",
       "nombre": "Frijoles",
@@ -7915,7 +7925,7 @@
       "min": 1
     },
     {
-      "id": 612,
+      "id": 613,
       "id_producto": 1005,
       "grupo": "Carbohidrato",
       "nombre": "Pasta",
@@ -7925,7 +7935,7 @@
       "min": 1
     },
     {
-      "id": 613,
+      "id": 614,
       "id_producto": 1005,
       "grupo": "Presentación",
       "nombre": "Ensalada",
@@ -7935,7 +7945,7 @@
       "min": 0
     },
     {
-      "id": 614,
+      "id": 615,
       "id_producto": 1005,
       "grupo": "Presentación",
       "nombre": "Tajada de maduro",
@@ -7945,7 +7955,7 @@
       "min": 0
     },
     {
-      "id": 615,
+      "id": 616,
       "id_producto": 1005,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -7953,6 +7963,166 @@
       "tipo": "tomar",
       "max": 1,
       "min": 1
+    },
+    {
+      "id": 617,
+      "id_producto": 1005,
+      "grupo": "Tomar",
+      "nombre": "Jugo Natural",
+      "precio": 0,
+      "tipo": "tomar",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 618,
+      "id_producto": 1005,
+      "grupo": "",
+      "nombre": "porcion arroz",
+      "precio": 3000,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 619,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 620,
+      "id_producto": 1006,
+      "grupo": "Acompañamiento",
+      "nombre": "sopa del dia",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 621,
+      "id_producto": 1006,
+      "grupo": "Proteína",
+      "nombre": "Pescado",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 622,
+      "id_producto": 1006,
+      "grupo": "Carbohidrato",
+      "nombre": "Frijoles",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 623,
+      "id_producto": 1006,
+      "grupo": "Carbohidrato",
+      "nombre": "Pasta",
+      "precio": 0,
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 624,
+      "id_producto": 1006,
+      "grupo": "Presentación",
+      "nombre": "Ensalada",
+      "precio": 0,
+      "tipo": "",
+      "max": 2,
+      "min": 0
+    },
+    {
+      "id": 625,
+      "id_producto": 1006,
+      "grupo": "Presentación",
+      "nombre": "Tajada de maduro",
+      "precio": 0,
+      "tipo": "",
+      "max": 2,
+      "min": 0
+    },
+    {
+      "id": 626,
+      "id_producto": 1006,
+      "grupo": "Tomar",
+      "nombre": "Guandolo",
+      "precio": 0,
+      "tipo": "tomar",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 627,
+      "id_producto": 1006,
+      "grupo": "Tomar",
+      "nombre": "Jugo Natural",
+      "precio": 0,
+      "tipo": "tomar",
+      "max": 1,
+      "min": 1
+    },
+    {
+      "id": 628,
+      "id_producto": 1006,
+      "grupo": "",
+      "nombre": "porcion arroz",
+      "precio": 3000,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 629,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 630,
+      "id_producto": 1007,
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 631,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 632,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 700,
