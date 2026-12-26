@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-40-40",
-  "ultimaActualizacion": "2026-12-26T05:40:40.875Z",
+  "version": "v2026-12-26T05-41-04",
+  "ultimaActualizacion": "2026-12-26T05:41:04.378Z",
   "tiendas": [
     {
       "id": 1,
@@ -8000,9 +8000,9 @@
       "grupo": "Presentación",
       "nombre": "Pasta",
       "precio": 0,
-      "tipo": "verdura",
-      "max": 2,
-      "min": 0
+      "tipo": "opcion",
+      "max": 1,
+      "min": 1
     },
     {
       "id": 705,
