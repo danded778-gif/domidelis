@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-30-33",
-  "ultimaActualizacion": "2026-12-26T05:30:33.342Z",
+  "version": "v2026-12-26T05-32-06",
+  "ultimaActualizacion": "2026-12-26T05:32:06.871Z",
   "tiendas": [
     {
       "id": 1,
@@ -1110,7 +1110,7 @@
     {
       "id": 10,
       "nombre": "Mantenimiento",
-      "descripcion": "no esta habilitado(oculto)",
+      "descripcion": "no esta habilitado",
       "direccion": "calle 41 número 5232",
       "horario": "{\"mon\":\"23:00 - 00:00\",\"tue\":\"08:00 - 15:00\",\"wed\":\"00:00 - 05:00\",\"thu\":\"00:00 - 05:45\",\"fri\":\"12:00 - 23:30\",\"sat\":\"02:00 - 12:00\",\"sun\":\"00:00 - 05:45\"}",
       "rating": 1,
@@ -8046,7 +8046,7 @@
     },
     {
       "id": 709,
-      "id_producto": "",
+      "id_producto": 188,
       "grupo": "Verdura",
       "nombre": "chips de papa",
       "precio": 0,
@@ -8056,7 +8056,7 @@
     },
     {
       "id": 710,
-      "id_producto": "",
+      "id_producto": 188,
       "grupo": "Tomar",
       "nombre": "Guandolo",
       "precio": 0,
@@ -8066,7 +8066,7 @@
     },
     {
       "id": 711,
-      "id_producto": "",
+      "id_producto": 188,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
       "precio": 0,
@@ -8076,7 +8076,7 @@
     },
     {
       "id": 712,
-      "id_producto": "",
+      "id_producto": 188,
       "grupo": "",
       "nombre": "porcion arroz",
       "precio": 6000,
@@ -8086,7 +8086,7 @@
     },
     {
       "id": 713,
-      "id_producto": "",
+      "id_producto": 188,
       "grupo": "",
       "nombre": "Carne extra",
       "precio": 7000,
