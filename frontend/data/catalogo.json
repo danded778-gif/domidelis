@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-56-51",
-  "ultimaActualizacion": "2026-12-26T06:56:51.888Z",
+  "version": "v2026-12-26T06-58-54",
+  "ultimaActualizacion": "2026-12-26T06:58:54.268Z",
   "tiendas": [
     {
       "id": 1,
@@ -7798,7 +7798,7 @@
       "id": 600,
       "id_producto": 1004,
       "grupo": "Acompañamiento",
-      "nombre": "sopa del dia",
+      "nombre": "Sopa del dia",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -7998,7 +7998,7 @@
       "id": 620,
       "id_producto": 1006,
       "grupo": "Acompañamiento",
-      "nombre": "sopa del dia",
+      "nombre": "Sopa del dia",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -8098,7 +8098,7 @@
       "id": 630,
       "id_producto": 1007,
       "grupo": "Acompañamiento",
-      "nombre": "sopa del dia",
+      "nombre": "Sopa del dia",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
