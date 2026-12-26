@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-32-52",
-  "ultimaActualizacion": "2026-12-26T05:32:52.699Z",
+  "version": "v2026-12-26T05-33-56",
+  "ultimaActualizacion": "2026-12-26T05:33:56.627Z",
   "tiendas": [
     {
       "id": 1,
@@ -7986,43 +7986,43 @@
     },
     {
       "id": 703,
-      "id_producto": 188,
-      "grupo": "Proteína",
-      "nombre": "carne res",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 704,
-      "id_producto": 188,
-      "grupo": "Proteína",
-      "nombre": "carne cerdo",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 705,
-      "id_producto": 188,
-      "grupo": "Proteína",
-      "nombre": "pollo",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 706,
-      "id_producto": 188,
-      "grupo": "Proteína",
-      "nombre": "Chicharrón",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 707,
