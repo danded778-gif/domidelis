@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T04-09-37",
-  "ultimaActualizacion": "2026-12-26T04:09:37.482Z",
+  "version": "v2026-12-26T04-11-59",
+  "ultimaActualizacion": "2026-12-26T04:11:59.867Z",
   "tiendas": [
     {
       "id": 1,
@@ -1344,7 +1344,7 @@
       "id": 14,
       "nombre": "Astro",
       "descripcion": "Comida del Medio Oriente en el Santuario",
-      "direccion": "calle comercio",
+      "direccion": "Cl. 50 # 45-48",
       "horario": "{\"mon\":\"16:00 - 22:00\",\"tue\":\"cerrado\",\"wed\":\"16:00 - 22:00\",\"thu\":\"16:00 - 22:00\",\"fri\":\"16:00 - 22:30\",\"sat\":\"16:00 - 22:30\",\"sun\":\"16:00 - 22:30\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/astro/astro.png",
