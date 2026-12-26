@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-56-02",
-  "ultimaActualizacion": "2026-12-26T06:56:02.889Z",
+  "version": "v2026-12-26T06-56-51",
+  "ultimaActualizacion": "2026-12-26T06:56:51.888Z",
   "tiendas": [
     {
       "id": 1,
@@ -7898,7 +7898,7 @@
       "id": 610,
       "id_producto": 1005,
       "grupo": "Acompañamiento",
-      "nombre": "sopa del dia",
+      "nombre": "Sopa del dia",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -8008,7 +8008,7 @@
       "id": 621,
       "id_producto": 1006,
       "grupo": "Proteína",
-      "nombre": "Pescado",
+      "nombre": "Posta",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -8108,7 +8108,7 @@
       "id": 631,
       "id_producto": 1007,
       "grupo": "Proteína",
-      "nombre": "Pescado",
+      "nombre": "Chicharron",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
