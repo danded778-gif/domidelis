@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T04-40-52",
-  "ultimaActualizacion": "2026-12-26T04:40:52.945Z",
+  "version": "v2026-12-26T05-09-53",
+  "ultimaActualizacion": "2026-12-26T05:09:53.866Z",
   "tiendas": [
     {
       "id": 1,
@@ -4358,7 +4358,7 @@
     },
     {
       "id": 1007,
-      "nombre": "",
+      "nombre": "Costilla sasa bbq",
       "descripcion": "",
       "precio": 0,
       "imagen_url": "",
