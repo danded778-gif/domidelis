@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T08-09-02",
-  "ultimaActualizacion": "2026-12-26T08:09:02.522Z",
+  "version": "v2026-12-26T08-10-52",
+  "ultimaActualizacion": "2026-12-26T08:10:52.082Z",
   "tiendas": [
     {
       "id": 1,
@@ -2162,7 +2162,7 @@
       "id": 23,
       "nombre": "Gusto Pan",
       "descripcion": "Desayunos y Almuerzos Caseros",
-      "direccion": "Sector Hospital",
+      "direccion": "Cl. 49 #43-16",
       "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"cerrado\",\"fri\":\"cerrado\",\"sat\":\"cerrado\",\"sun\":\"cerrado\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/gusto%20pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_201kb.webp",
