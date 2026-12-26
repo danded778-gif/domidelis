@@ -27,9 +27,29 @@
         return `${String(hora).padStart(2, '0')}:${String(minuto).padStart(2, '0')}`;
     }
 
+    function normalizarHorarioDia(valor, fallback = '08:00 - 22:00') {
+        const texto = String(valor || '').trim();
+        if (!texto || /^cerrado$/i.test(texto)) return 'cerrado';
+        const hasta = texto.match(/^abierto\s+hasta(?:\s+las)?\s+(.+)$/i);
+        if (hasta) {
+            const cierre = normalizarHora(hasta[1]);
+            return cierre ? `08:00 - ${cierre}` : fallback;
+        }
+        const partes = texto.match(/^(.+?)\s*[-–—]\s*(.+)$/);
+        if (!partes) return fallback;
+        const abre = normalizarHora(partes[1]);
+        const cierra = normalizarHora(partes[2]);
+        return abre && cierra ? `${abre} - ${cierra}` : fallback;
+    }
+
     function separarHorario(valor) {
         const texto = String(valor || '').trim();
         if (!texto || /^cerrado$/i.test(texto)) return { abierto: false, abre: '08:00', cierra: '22:00' };
+        const normalizado = normalizarHorarioDia(texto, '');
+        if (normalizado && normalizado !== 'cerrado') {
+            const [abre, cierra] = normalizado.split(' - ');
+            return { abierto: true, abre, cierra };
+        }
         const partes = texto.match(/^(.+?)\s*[-–]\s*(.+)$/);
         if (!partes) return { abierto: true, abre: '08:00', cierra: '22:00', invalido: true };
         const abre = normalizarHora(partes[1]);
@@ -74,7 +94,7 @@
             const cierra = obtenerCampo(`horario-cierra-${dia}`);
             const fila = editor.querySelector(`[data-dia="${dia}"]`);
 
-            oculto.value = valoresIniciales[dia] || (dia === 'sun' ? 'Cerrado' : '08:00-22:00');
+            oculto.value = normalizarHorarioDia(valoresIniciales[dia], dia === 'sun' ? 'cerrado' : '08:00 - 22:00');
             oculto.defaultValue = oculto.value;
             toggle.checked = estado.abierto;
             abre.value = estado.abre;
@@ -132,7 +152,7 @@
             if (toggle.checked && (!abre.value || !cierra.value)) {
                 return { ok: false, error: `Selecciona apertura y cierre para ${nombre}.` };
             }
-            oculto.value = toggle.checked ? `${abre.value}-${cierra.value}` : 'Cerrado';
+            oculto.value = toggle.checked ? normalizarHorarioDia(`${abre.value} - ${cierra.value}`) : 'cerrado';
         }
         return { ok: true };
     }
@@ -140,5 +160,6 @@
     global.inicializarEditorHorariosTienda = inicializarEditorHorariosTienda;
     global.sincronizarEditorHorariosTienda = sincronizarEditorHorariosTienda;
     global.actualizarValoresHorariosTienda = actualizarValoresHorariosTienda;
+    global.normalizarHorarioDia = normalizarHorarioDia;
     inicializarEditorHorariosTienda();
 })(window);

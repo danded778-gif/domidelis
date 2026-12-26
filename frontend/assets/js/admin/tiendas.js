@@ -216,13 +216,16 @@ async function editarTienda(id) {
         horarioObj = { mon: '08:00-22:00', tue: '08:00-22:00', wed: '08:00-22:00', thu: '08:00-22:00', fri: '08:00-22:00', sat: '08:00-22:00', sun: 'Cerrado' };
     }
 
-    document.getElementById("horario-mon").value = horarioObj.mon || '08:00-22:00';
-    document.getElementById("horario-tue").value = horarioObj.tue || '08:00-22:00';
-    document.getElementById("horario-wed").value = horarioObj.wed || '08:00-22:00';
-    document.getElementById("horario-thu").value = horarioObj.thu || '08:00-22:00';
-    document.getElementById("horario-fri").value = horarioObj.fri || '08:00-22:00';
-    document.getElementById("horario-sat").value = horarioObj.sat || '08:00-22:00';
-    document.getElementById("horario-sun").value = horarioObj.sun || 'Cerrado';
+    const normalizar = (valor, fallback) => typeof normalizarHorarioDia === 'function'
+        ? normalizarHorarioDia(valor, fallback)
+        : (valor || fallback);
+    document.getElementById("horario-mon").value = normalizar(horarioObj.mon, '08:00 - 22:00');
+    document.getElementById("horario-tue").value = normalizar(horarioObj.tue, '08:00 - 22:00');
+    document.getElementById("horario-wed").value = normalizar(horarioObj.wed, '08:00 - 22:00');
+    document.getElementById("horario-thu").value = normalizar(horarioObj.thu, '08:00 - 22:00');
+    document.getElementById("horario-fri").value = normalizar(horarioObj.fri, '08:00 - 22:00');
+    document.getElementById("horario-sat").value = normalizar(horarioObj.sat, '08:00 - 22:00');
+    document.getElementById("horario-sun").value = normalizar(horarioObj.sun, 'cerrado');
     if (typeof sincronizarEditorHorariosTienda === 'function') sincronizarEditorHorariosTienda();
 
     document.getElementById("tiendaImagen").value = tienda.imagen || '';
