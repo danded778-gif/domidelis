@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-14-33",
-  "ultimaActualizacion": "2026-12-26T05:14:33.976Z",
+  "version": "v2026-12-26T05-17-26",
+  "ultimaActualizacion": "2026-12-26T05:17:26.329Z",
   "tiendas": [
     {
       "id": 1,
@@ -4398,7 +4398,7 @@
     {
       "id": 1009,
       "nombre": "Bandeja Paisa",
-      "descripcion": "",
+      "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.  f",
       "precio": 30000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
       "badge": "Disponible",
