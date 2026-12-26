@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-23-50",
-  "ultimaActualizacion": "2026-12-26T05:23:50.762Z",
+  "version": "v2026-12-26T05-24-15",
+  "ultimaActualizacion": "2026-12-26T05:24:15.402Z",
   "tiendas": [
     {
       "id": 1,
@@ -2222,32 +2222,6 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1002,
-          "nombre": "Menú del día – Pollo",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1003,
-          "nombre": "Menú del día – Chuleta",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
           "id": 1007,
           "nombre": "Costilla sasa bbq",
           "descripcion": "Costilla bañada en salsa BBQ con ajonjolí, acompañada de papas a la francesa y una fresca ensalada de frutas con fresas y aderezo cremoso.",
@@ -2279,6 +2253,32 @@
           "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.",
           "precio": 30000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1002,
+          "nombre": "Menú del día – Pollo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1003,
+          "nombre": "Menú del día – Chuleta",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "",
           "badge": "Disponible",
           "categoria": "Almuerzo",
           "cantidadTipo": "UND",
@@ -4370,32 +4370,6 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1002,
-      "nombre": "Menú del día – Pollo",
-      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-      "precio": 20000,
-      "imagen_url": "",
-      "badge": "Disponible",
-      "categoria": "Almuerzo",
-      "cantidadTipo": "UND",
-      "activo": true,
-      "tiendaId": "23",
-      "tiendaNombre": "Gusto Pan"
-    },
-    {
-      "id": 1003,
-      "nombre": "Menú del día – Chuleta",
-      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-      "precio": 20000,
-      "imagen_url": "",
-      "badge": "Disponible",
-      "categoria": "Almuerzo",
-      "cantidadTipo": "UND",
-      "activo": true,
-      "tiendaId": "23",
-      "tiendaNombre": "Gusto Pan"
-    },
-    {
       "id": 1007,
       "nombre": "Costilla sasa bbq",
       "descripcion": "Costilla bañada en salsa BBQ con ajonjolí, acompañada de papas a la francesa y una fresca ensalada de frutas con fresas y aderezo cremoso.",
@@ -4427,6 +4401,32 @@
       "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.",
       "precio": 30000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
+      "badge": "Disponible",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
+    },
+    {
+      "id": 1002,
+      "nombre": "Menú del día – Pollo",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
+      "imagen_url": "",
+      "badge": "Disponible",
+      "categoria": "Almuerzo",
+      "cantidadTipo": "UND",
+      "activo": true,
+      "tiendaId": "23",
+      "tiendaNombre": "Gusto Pan"
+    },
+    {
+      "id": 1003,
+      "nombre": "Menú del día – Chuleta",
+      "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+      "precio": 20000,
+      "imagen_url": "",
       "badge": "Disponible",
       "categoria": "Almuerzo",
       "cantidadTipo": "UND",
