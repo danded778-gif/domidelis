@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T03-39-31",
-  "ultimaActualizacion": "2026-12-26T03:39:31.175Z",
+  "version": "v2026-12-26T03-41-47",
+  "ultimaActualizacion": "2026-12-26T03:41:47.532Z",
   "tiendas": [
     {
       "id": 1,
@@ -2267,7 +2267,7 @@
       "nombre": "El Arte de la Carne",
       "descripcion": "Calidad y Sabor en cada Corte",
       "direccion": "el santuario",
-      "horario": "{\"mon\":\"08:00 - 22:00\",\"tue\":\"08:00 - 22:00\",\"wed\":\"08:00 - 22:00\",\"thu\":\"08:00 - 22:00\",\"fri\":\"23:30 - 03:45\",\"sat\":\"00:00 - 22:00\",\"sun\":\"08:00 - 22:00\"}",
+      "horario": "{\"mon\":\"08:00 - 22:00\",\"tue\":\"08:00 - 22:00\",\"wed\":\"08:00 - 22:00\",\"thu\":\"08:00 - 22:00\",\"fri\":\"23:30 - 03:45\",\"sat\":\"00:00 - 22:00\",\"sun\":\"09:30 - 22:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Arte%20carnes/El%20arte%20de%20la%20carne_%20calidad%20y%20sabor_200kb.webp",
       "promovida": 1,
