@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T03-55-56",
-  "ultimaActualizacion": "2026-12-26T03:55:56.174Z",
+  "version": "v2026-12-26T03-57-25",
+  "ultimaActualizacion": "2026-12-26T03:57:25.272Z",
   "tiendas": [
     {
       "id": 1,
@@ -1348,7 +1348,7 @@
       "horario": "{\"mon\":\"16:00 - 22:00\",\"tue\":\"cerrado\",\"wed\":\"16:00 - 22:00\",\"thu\":\"16:00 - 22:00\",\"fri\":\"16:00 - 22:30\",\"sat\":\"16:00 - 22:30\",\"sun\":\"16:00 - 22:30\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/astro/astro.png",
-      "promovida": 1,
+      "promovida": 0,
       "activo": true,
       "productos": [
         {
