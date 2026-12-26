@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-11-02",
-  "ultimaActualizacion": "2026-12-26T05:11:02.725Z",
+  "version": "v2026-12-26T05-12-31",
+  "ultimaActualizacion": "2026-12-26T05:12:31.678Z",
   "tiendas": [
     {
       "id": 1,
@@ -2250,7 +2250,7 @@
         {
           "id": 1007,
           "nombre": "Costilla sasa bbq",
-          "descripcion": "papas y ensalada fresas",
+          "descripcion": "Costilla  papas y ensalada fresas",
           "precio": 25000,
           "imagen_url": "",
           "badge": "Disponible",
@@ -4372,7 +4372,7 @@
     {
       "id": 1007,
       "nombre": "Costilla sasa bbq",
-      "descripcion": "papas y ensalada fresas",
+      "descripcion": "Costilla  papas y ensalada fresas",
       "precio": 25000,
       "imagen_url": "",
       "badge": "Disponible",
@@ -4384,7 +4384,7 @@
     },
     {
       "id": 1008,
-      "nombre": "",
+      "nombre": "Churrasco",
       "descripcion": "",
       "precio": 0,
       "imagen_url": "",
