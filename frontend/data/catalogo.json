@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T04-01-48",
-  "ultimaActualizacion": "2026-12-26T04:01:48.858Z",
+  "version": "v2026-12-26T04-09-37",
+  "ultimaActualizacion": "2026-12-26T04:09:37.482Z",
   "tiendas": [
     {
       "id": 1,
@@ -2333,7 +2333,7 @@
       "direccion": "calle 47 # 49-43",
       "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"cerrado\",\"fri\":\"cerrado\",\"sat\":\"cerrado\",\"sun\":\"cerrado\"}",
       "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/danded778-gif/domidelis/refs/heads/main/frontend/assets/img/tienda-error.png",
+      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Evory/Carrito%20Evory%20bajo%20luces%20c%C3%A1lidas2_200kb.webp",
       "promovida": 1,
       "activo": true,
       "productos": []
