@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-38-57",
-  "ultimaActualizacion": "2026-12-26T06:38:57.789Z",
+  "version": "v2026-12-26T06-39-41",
+  "ultimaActualizacion": "2026-12-26T06:39:41.445Z",
   "tiendas": [
     {
       "id": 1,
@@ -8016,12 +8016,12 @@
     },
     {
       "id": 706,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
+      "id_producto": 188,
+      "grupo": "Presentación",
+      "nombre": "Tajada de maduro",
       "precio": 0,
       "tipo": "",
-      "max": null,
+      "max": 2,
       "min": 0
     },
     {
