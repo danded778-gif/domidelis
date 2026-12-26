@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-24-40",
-  "ultimaActualizacion": "2026-12-26T05:24:40.656Z",
+  "version": "v2026-12-26T05-27-09",
+  "ultimaActualizacion": "2026-12-26T05:27:09.870Z",
   "tiendas": [
     {
       "id": 1,
@@ -2183,7 +2183,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1008,
+          "id": 1002,
           "nombre": "Churrasco",
           "descripcion": "Churrasco a la parrilla, papas a la francesa, salsa de la casa y especias",
           "precio": 35000,
@@ -2196,7 +2196,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1009,
+          "id": 1003,
           "nombre": "Bandeja Paisa",
           "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.",
           "precio": 30000,
@@ -2209,7 +2209,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1001,
+          "id": 1004,
           "nombre": "Menú del día – pescado",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 20000,
@@ -2222,7 +2222,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1004,
+          "id": 1005,
           "nombre": "Menú del día – Cerdo",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 20000,
@@ -2235,7 +2235,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1005,
+          "id": 1006,
           "nombre": "Menú del día – Posta",
           "descripcion": "",
           "precio": 20000,
@@ -2248,7 +2248,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1006,
+          "id": 1007,
           "nombre": "Menú del día – chicharron",
           "descripcion": "",
           "precio": 20000,
@@ -2261,7 +2261,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1002,
+          "id": 1008,
           "nombre": "Menú del día – Pollo",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 20000,
@@ -2274,7 +2274,7 @@
           "tiendaNombre": "Gusto Pan"
         },
         {
-          "id": 1003,
+          "id": 1009,
           "nombre": "Menú del día – Chuleta",
           "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
           "precio": 20000,
@@ -4331,7 +4331,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1008,
+      "id": 1002,
       "nombre": "Churrasco",
       "descripcion": "Churrasco a la parrilla, papas a la francesa, salsa de la casa y especias",
       "precio": 35000,
@@ -4344,7 +4344,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1009,
+      "id": 1003,
       "nombre": "Bandeja Paisa",
       "descripcion": "Bandeja tradicional con chicharrón, chorizo, morcilla, huevo, arroz, fríjoles, arepa, plátano maduro y aguacate.",
       "precio": 30000,
@@ -4357,7 +4357,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1001,
+      "id": 1004,
       "nombre": "Menú del día – pescado",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 20000,
@@ -4370,7 +4370,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1004,
+      "id": 1005,
       "nombre": "Menú del día – Cerdo",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 20000,
@@ -4383,7 +4383,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1005,
+      "id": 1006,
       "nombre": "Menú del día – Posta",
       "descripcion": "",
       "precio": 20000,
@@ -4396,7 +4396,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1006,
+      "id": 1007,
       "nombre": "Menú del día – chicharron",
       "descripcion": "",
       "precio": 20000,
@@ -4409,7 +4409,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1002,
+      "id": 1008,
       "nombre": "Menú del día – Pollo",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 20000,
@@ -4422,7 +4422,7 @@
       "tiendaNombre": "Gusto Pan"
     },
     {
-      "id": 1003,
+      "id": 1009,
       "nombre": "Menú del día – Chuleta",
       "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
       "precio": 20000,
