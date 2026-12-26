@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-39-41",
-  "ultimaActualizacion": "2026-12-26T06:39:41.445Z",
+  "version": "v2026-12-26T06-43-53",
+  "ultimaActualizacion": "2026-12-26T06:43:53.658Z",
   "tiendas": [
     {
       "id": 1,
@@ -8049,7 +8049,7 @@
       "id_producto": 188,
       "grupo": "",
       "nombre": "porcion arroz",
-      "precio": 6000,
+      "precio": 3000,
       "tipo": "",
       "max": null,
       "min": 0
