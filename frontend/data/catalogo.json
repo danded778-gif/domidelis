@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-35-55",
-  "ultimaActualizacion": "2026-12-26T05:35:55.525Z",
+  "version": "v2026-12-26T05-36-36",
+  "ultimaActualizacion": "2026-12-26T05:36:36.832Z",
   "tiendas": [
     {
       "id": 1,
@@ -7997,7 +7997,7 @@
     {
       "id": 704,
       "id_producto": 188,
-      "grupo": "Verdura",
+      "grupo": "",
       "nombre": "Ensalada, Tajada de maduro",
       "precio": 0,
       "tipo": "verdura",
