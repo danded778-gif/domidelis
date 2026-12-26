@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-33-56",
-  "ultimaActualizacion": "2026-12-26T05:33:56.627Z",
+  "version": "v2026-12-26T05-35-07",
+  "ultimaActualizacion": "2026-12-26T05:35:07.245Z",
   "tiendas": [
     {
       "id": 1,
@@ -7816,43 +7816,43 @@
     },
     {
       "id": 602,
-      "id_producto": 1004,
-      "grupo": "Proteína",
-      "nombre": "carne res",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 603,
-      "id_producto": 1004,
-      "grupo": "Proteína",
-      "nombre": "carne cerdo",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 604,
-      "id_producto": 1004,
-      "grupo": "Proteína",
-      "nombre": "pollo",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 605,
-      "id_producto": 1004,
-      "grupo": "Proteína",
-      "nombre": "Chicharrón",
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
       "precio": 0,
-      "tipo": "opcion",
-      "max": 1,
-      "min": 1
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 606,
@@ -7986,46 +7986,6 @@
     },
     {
       "id": 703,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 704,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 705,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 706,
-      "id_producto": "",
-      "grupo": "",
-      "nombre": "",
-      "precio": 0,
-      "tipo": "",
-      "max": null,
-      "min": 0
-    },
-    {
-      "id": 707,
       "id_producto": 188,
       "grupo": "Proteína",
       "nombre": "Chorizo",
@@ -8035,7 +7995,7 @@
       "min": 1
     },
     {
-      "id": 708,
+      "id": 704,
       "id_producto": 188,
       "grupo": "Verdura",
       "nombre": "Ensalada, Tajada de maduro",
@@ -8045,7 +8005,7 @@
       "min": 0
     },
     {
-      "id": 709,
+      "id": 705,
       "id_producto": 188,
       "grupo": "Verdura",
       "nombre": "chips de papa",
@@ -8055,7 +8015,7 @@
       "min": 0
     },
     {
-      "id": 710,
+      "id": 706,
       "id_producto": 188,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -8065,7 +8025,7 @@
       "min": 1
     },
     {
-      "id": 711,
+      "id": 707,
       "id_producto": 188,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
@@ -8073,6 +8033,46 @@
       "tipo": "tomar",
       "max": 1,
       "min": 1
+    },
+    {
+      "id": 708,
+      "id_producto": 188,
+      "grupo": "",
+      "nombre": "porcion arroz",
+      "precio": 6000,
+      "tipo": "extra",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 709,
+      "id_producto": 188,
+      "grupo": "",
+      "nombre": "Carne extra",
+      "precio": 7000,
+      "tipo": "extra",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 710,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 711,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
     },
     {
       "id": 712,
