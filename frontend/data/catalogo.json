@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T06-46-50",
-  "ultimaActualizacion": "2026-12-26T06:46:50.500Z",
+  "version": "v2026-12-26T06-47-14",
+  "ultimaActualizacion": "2026-12-26T06:47:14.059Z",
   "tiendas": [
     {
       "id": 1,
@@ -7936,7 +7936,7 @@
     },
     {
       "id": 614,
-      "id_producto": 1006,
+      "id_producto": 1005,
       "grupo": "188",
       "nombre": "Presentación",
       "precio": 0,
@@ -7946,7 +7946,7 @@
     },
     {
       "id": 615,
-      "id_producto": 1007,
+      "id_producto": 1005,
       "grupo": "188",
       "nombre": "Tomar",
       "precio": 0,
