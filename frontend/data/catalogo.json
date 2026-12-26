@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T01-58-52",
-  "ultimaActualizacion": "2026-12-26T01:58:52.352Z",
+  "version": "v2026-12-26T02-06-14",
+  "ultimaActualizacion": "2026-12-26T02:06:14.681Z",
   "tiendas": [
     {
       "id": 1,
@@ -1574,97 +1574,6 @@
       ]
     },
     {
-      "id": 23,
-      "nombre": "Gusto Pan",
-      "descripcion": "Desayunos y Almuerzos Caseros",
-      "direccion": "Sector Hospital",
-      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
-      "rating": 5,
-      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/gusto%20pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_201kb.webp",
-      "promovida": 1,
-      "activo": true,
-      "productos": [
-        {
-          "id": 1001,
-          "nombre": "Menú del día – pescado",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20pescado%20frito%20con%20guarniciones_200kb.webp",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1004,
-          "nombre": "Menú del día – Cerdo",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20bistec%20con%20arroz%20y%20ensalada_comprimido.webp",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1005,
-          "nombre": "Menú del día – Posta",
-          "descripcion": "",
-          "precio": 20000,
-          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20completo%20con%20bistec%2C%20arroz%20y%20ensalada_200kb.webp",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1006,
-          "nombre": "Menú del día – chicharron",
-          "descripcion": "",
-          "precio": 20000,
-          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20comida%20casera%20variada_comprimido.webp",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1002,
-          "nombre": "Menú del día – Pollo",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        },
-        {
-          "id": 1003,
-          "nombre": "Menú del día – Chuleta",
-          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
-          "precio": 20000,
-          "imagen_url": "",
-          "badge": "Disponible",
-          "categoria": "Almuerzo",
-          "cantidadTipo": "UND",
-          "activo": true,
-          "tiendaId": "23",
-          "tiendaNombre": "Gusto Pan"
-        }
-      ]
-    },
-    {
       "id": 18,
       "nombre": "Don perro",
       "descripcion": "Sabor Criminal",
@@ -2246,6 +2155,97 @@
           "activo": true,
           "tiendaId": "22",
           "tiendaNombre": "Mr Pollo"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "nombre": "Gusto Pan",
+      "descripcion": "Desayunos y Almuerzos Caseros",
+      "direccion": "Sector Hospital",
+      "horario": "{\"mon\":\"Cerrado\",\"tue\":\"Cerrado\",\"wed\":\"Cerrado\",\"thu\":\"Cerrado\",\"fri\":\"Cerrado\",\"sat\":\"Cerrado\",\"sun\":\"Cerrado\"}",
+      "rating": 5,
+      "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/gusto%20pan/Panader%C3%ADa%20Gusto%20Pan_%20desayunos%20caseros_201kb.webp",
+      "promovida": 1,
+      "activo": true,
+      "productos": [
+        {
+          "id": 1001,
+          "nombre": "Menú del día – pescado",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20pescado%20frito%20con%20guarniciones_200kb.webp",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1004,
+          "nombre": "Menú del día – Cerdo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20bistec%20con%20arroz%20y%20ensalada_comprimido.webp",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1005,
+          "nombre": "Menú del día – Posta",
+          "descripcion": "",
+          "precio": 20000,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20completo%20con%20bistec%2C%20arroz%20y%20ensalada_200kb.webp",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1006,
+          "nombre": "Menú del día – chicharron",
+          "descripcion": "",
+          "precio": 20000,
+          "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20de%20comida%20casera%20variada_comprimido.webp",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1002,
+          "nombre": "Menú del día – Pollo",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
+        },
+        {
+          "id": 1003,
+          "nombre": "Menú del día – Chuleta",
+          "descripcion": "Sopa del día arroz frijoles espaguetis ensalada del día tajada madura carne de res pos Sudada Con Papa carne molida chicharrón cerdo y filete de pescado apanado limonada",
+          "precio": 20000,
+          "imagen_url": "",
+          "badge": "Disponible",
+          "categoria": "Almuerzo",
+          "cantidadTipo": "UND",
+          "activo": true,
+          "tiendaId": "23",
+          "tiendaNombre": "Gusto Pan"
         }
       ]
     },
