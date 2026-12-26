@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T07-01-27",
-  "ultimaActualizacion": "2026-12-26T07:01:27.648Z",
+  "version": "v2026-12-26T07-01-30",
+  "ultimaActualizacion": "2026-12-26T07:01:30.924Z",
   "tiendas": [
     {
       "id": 1,
@@ -7819,6 +7819,16 @@
       "id_producto": 1002,
       "grupo": "",
       "nombre": "Porcion Sopa",
+      "precio": 5000,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 601,
+      "id_producto": 1001,
+      "grupo": "",
+      "nombre": "Porcion arroz",
       "precio": 5000,
       "tipo": "",
       "max": null,
