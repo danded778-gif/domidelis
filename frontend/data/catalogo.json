@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-39-31",
-  "ultimaActualizacion": "2026-12-26T05:39:31.657Z",
+  "version": "v2026-12-26T05-40-11",
+  "ultimaActualizacion": "2026-12-26T05:40:11.415Z",
   "tiendas": [
     {
       "id": 1,
@@ -7975,20 +7975,20 @@
       "min": 1
     },
     {
-      "id": 702,
+      "id": 703,
       "id_producto": 188,
-      "grupo": "Presentación",
-      "nombre": "frijoles",
+      "grupo": "Proteína",
+      "nombre": "Pescado",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
       "min": 1
     },
     {
-      "id": 703,
+      "id": 702,
       "id_producto": 188,
-      "grupo": "Proteína",
-      "nombre": "Pescado",
+      "grupo": "Presentación",
+      "nombre": "frijoles",
       "precio": 0,
       "tipo": "opcion",
       "max": 1,
@@ -8076,21 +8076,21 @@
     },
     {
       "id": 712,
-      "id_producto": 188,
+      "id_producto": "",
       "grupo": "",
-      "nombre": "porcion arroz",
-      "precio": 6000,
-      "tipo": "extra",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
       "max": null,
       "min": 0
     },
     {
       "id": 713,
-      "id_producto": 188,
+      "id_producto": "",
       "grupo": "",
-      "nombre": "Carne extra",
-      "precio": 7000,
-      "tipo": "extra",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
       "max": null,
       "min": 0
     },
