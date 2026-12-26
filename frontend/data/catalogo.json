@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-12-59",
-  "ultimaActualizacion": "2026-12-26T05:12:59.841Z",
+  "version": "v2026-12-26T05-13-48",
+  "ultimaActualizacion": "2026-12-26T05:13:48.959Z",
   "tiendas": [
     {
       "id": 1,
@@ -4387,7 +4387,7 @@
       "nombre": "Churrasco",
       "descripcion": "",
       "precio": 35000,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Filete%20a%20la%20parrilla%20con%20papas%20y%20salsa_200kb.webp",
       "badge": "Disponible",
       "categoria": "Otras",
       "cantidadTipo": "UND",
@@ -4400,7 +4400,7 @@
       "nombre": "",
       "descripcion": "",
       "precio": 0,
-      "imagen_url": "",
+      "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Bandeja%20paisa%20en%20sart%C3%A9n%20negra_200kb.webp",
       "badge": "Disponible",
       "categoria": "Otras",
       "cantidadTipo": "UND",
