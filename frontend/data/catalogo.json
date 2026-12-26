@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T07-00-11",
-  "ultimaActualizacion": "2026-12-26T07:00:11.365Z",
+  "version": "v2026-12-26T07-00-58",
+  "ultimaActualizacion": "2026-12-26T07:00:58.019Z",
   "tiendas": [
     {
       "id": 1,
@@ -7806,6 +7806,16 @@
     },
     {
       "id": 601,
+      "id_producto": "",
+      "grupo": "",
+      "nombre": "",
+      "precio": 0,
+      "tipo": "",
+      "max": null,
+      "min": 0
+    },
+    {
+      "id": 601,
       "id_producto": 1002,
       "grupo": "",
       "nombre": "Porcion Sopa",
@@ -7835,7 +7845,7 @@
       "min": 1
     },
     {
-      "id": 602,
+      "id": 604,
       "id_producto": 1004,
       "grupo": "Carbohidrato",
       "nombre": "Frijoles",
@@ -7845,7 +7855,7 @@
       "min": 1
     },
     {
-      "id": 603,
+      "id": 605,
       "id_producto": 1004,
       "grupo": "Carbohidrato",
       "nombre": "Pasta",
@@ -7855,7 +7865,7 @@
       "min": 1
     },
     {
-      "id": 604,
+      "id": 606,
       "id_producto": 1004,
       "grupo": "Presentación",
       "nombre": "Ensalada",
@@ -7865,7 +7875,7 @@
       "min": 0
     },
     {
-      "id": 605,
+      "id": 607,
       "id_producto": 1004,
       "grupo": "Presentación",
       "nombre": "Tajada de maduro",
@@ -7875,7 +7885,7 @@
       "min": 0
     },
     {
-      "id": 606,
+      "id": 608,
       "id_producto": 1004,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -7885,7 +7895,7 @@
       "min": 1
     },
     {
-      "id": 607,
+      "id": 609,
       "id_producto": 1004,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
@@ -7895,7 +7905,7 @@
       "min": 1
     },
     {
-      "id": 608,
+      "id": 610,
       "id_producto": 1004,
       "grupo": "",
       "nombre": "porcion arroz",
@@ -7905,7 +7915,7 @@
       "min": 0
     },
     {
-      "id": 609,
+      "id": 611,
       "id_producto": "",
       "grupo": "",
       "nombre": "",
@@ -7915,7 +7925,7 @@
       "min": 0
     },
     {
-      "id": 610,
+      "id": 612,
       "id_producto": 1005,
       "grupo": "Acompañamiento",
       "nombre": "Sopa del dia",
@@ -7925,7 +7935,7 @@
       "min": 1
     },
     {
-      "id": 611,
+      "id": 613,
       "id_producto": 1005,
       "grupo": "Proteína",
       "nombre": "Cerdo",
@@ -7935,7 +7945,7 @@
       "min": 1
     },
     {
-      "id": 612,
+      "id": 614,
       "id_producto": 1005,
       "grupo": "Carbohidrato",
       "nombre": "Frijoles",
@@ -7945,7 +7955,7 @@
       "min": 1
     },
     {
-      "id": 613,
+      "id": 615,
       "id_producto": 1005,
       "grupo": "Carbohidrato",
       "nombre": "Pasta",
@@ -7955,7 +7965,7 @@
       "min": 1
     },
     {
-      "id": 614,
+      "id": 616,
       "id_producto": 1005,
       "grupo": "Presentación",
       "nombre": "Ensalada",
@@ -7965,7 +7975,7 @@
       "min": 0
     },
     {
-      "id": 615,
+      "id": 617,
       "id_producto": 1005,
       "grupo": "Presentación",
       "nombre": "Tajada de maduro",
@@ -7975,7 +7985,7 @@
       "min": 0
     },
     {
-      "id": 616,
+      "id": 618,
       "id_producto": 1005,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -7985,7 +7995,7 @@
       "min": 1
     },
     {
-      "id": 617,
+      "id": 619,
       "id_producto": 1005,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
@@ -7995,7 +8005,7 @@
       "min": 1
     },
     {
-      "id": 618,
+      "id": 620,
       "id_producto": 1005,
       "grupo": "",
       "nombre": "porcion arroz",
@@ -8005,7 +8015,7 @@
       "min": 0
     },
     {
-      "id": 619,
+      "id": 621,
       "id_producto": "",
       "grupo": "",
       "nombre": "",
@@ -8015,7 +8025,7 @@
       "min": 0
     },
     {
-      "id": 620,
+      "id": 622,
       "id_producto": 1006,
       "grupo": "Acompañamiento",
       "nombre": "Sopa del dia",
@@ -8025,7 +8035,7 @@
       "min": 1
     },
     {
-      "id": 621,
+      "id": 623,
       "id_producto": 1006,
       "grupo": "Proteína",
       "nombre": "Posta",
@@ -8035,7 +8045,7 @@
       "min": 1
     },
     {
-      "id": 622,
+      "id": 624,
       "id_producto": 1006,
       "grupo": "Carbohidrato",
       "nombre": "Frijoles",
@@ -8045,7 +8055,7 @@
       "min": 1
     },
     {
-      "id": 623,
+      "id": 625,
       "id_producto": 1006,
       "grupo": "Carbohidrato",
       "nombre": "Pasta",
@@ -8055,7 +8065,7 @@
       "min": 1
     },
     {
-      "id": 624,
+      "id": 626,
       "id_producto": 1006,
       "grupo": "Presentación",
       "nombre": "Ensalada",
@@ -8065,7 +8075,7 @@
       "min": 0
     },
     {
-      "id": 625,
+      "id": 627,
       "id_producto": 1006,
       "grupo": "Presentación",
       "nombre": "Tajada de maduro",
@@ -8075,7 +8085,7 @@
       "min": 0
     },
     {
-      "id": 626,
+      "id": 628,
       "id_producto": 1006,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -8085,7 +8095,7 @@
       "min": 1
     },
     {
-      "id": 627,
+      "id": 629,
       "id_producto": 1006,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
@@ -8095,7 +8105,7 @@
       "min": 1
     },
     {
-      "id": 628,
+      "id": 630,
       "id_producto": 1006,
       "grupo": "",
       "nombre": "porcion arroz",
@@ -8105,7 +8115,7 @@
       "min": 0
     },
     {
-      "id": 629,
+      "id": 631,
       "id_producto": "",
       "grupo": "",
       "nombre": "",
@@ -8115,7 +8125,7 @@
       "min": 0
     },
     {
-      "id": 630,
+      "id": 632,
       "id_producto": 1007,
       "grupo": "Acompañamiento",
       "nombre": "Sopa del dia",
@@ -8125,7 +8135,7 @@
       "min": 1
     },
     {
-      "id": 631,
+      "id": 633,
       "id_producto": 1007,
       "grupo": "Proteína",
       "nombre": "Chicharron",
@@ -8135,7 +8145,7 @@
       "min": 1
     },
     {
-      "id": 632,
+      "id": 634,
       "id_producto": 1007,
       "grupo": "Carbohidrato",
       "nombre": "Frijoles",
@@ -8145,7 +8155,7 @@
       "min": 1
     },
     {
-      "id": 633,
+      "id": 635,
       "id_producto": 1007,
       "grupo": "Carbohidrato",
       "nombre": "Pasta",
@@ -8155,7 +8165,7 @@
       "min": 1
     },
     {
-      "id": 634,
+      "id": 636,
       "id_producto": 1007,
       "grupo": "Presentación",
       "nombre": "Ensalada",
@@ -8165,7 +8175,7 @@
       "min": 0
     },
     {
-      "id": 635,
+      "id": 637,
       "id_producto": 1007,
       "grupo": "Presentación",
       "nombre": "Tajada de maduro",
@@ -8175,7 +8185,7 @@
       "min": 0
     },
     {
-      "id": 636,
+      "id": 638,
       "id_producto": 1007,
       "grupo": "Tomar",
       "nombre": "Guandolo",
@@ -8185,7 +8195,7 @@
       "min": 1
     },
     {
-      "id": 637,
+      "id": 639,
       "id_producto": 1007,
       "grupo": "Tomar",
       "nombre": "Jugo Natural",
@@ -8195,7 +8205,7 @@
       "min": 1
     },
     {
-      "id": 638,
+      "id": 640,
       "id_producto": 1007,
       "grupo": "",
       "nombre": "porcion arroz",
