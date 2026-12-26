@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-20-30",
-  "ultimaActualizacion": "2026-12-26T05:20:30.605Z",
+  "version": "v2026-12-26T05-21-14",
+  "ultimaActualizacion": "2026-12-26T05:21:14.959Z",
   "tiendas": [
     {
       "id": 1,
@@ -2254,7 +2254,7 @@
           "precio": 25000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20negro%20con%20carnes%2C%20papas%20y%20ensalada%20fresas_200kb.webp",
           "badge": "Disponible",
-          "categoria": "Almuerzo",
+          "categoria": "Carnes",
           "cantidadTipo": "UND",
           "activo": true,
           "tiendaId": "23",
@@ -4402,7 +4402,7 @@
       "precio": 25000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Plato%20negro%20con%20carnes%2C%20papas%20y%20ensalada%20fresas_200kb.webp",
       "badge": "Disponible",
-      "categoria": "Almuerzo",
+      "categoria": "Carnes",
       "cantidadTipo": "UND",
       "activo": true,
       "tiendaId": "23",
