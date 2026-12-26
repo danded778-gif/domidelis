@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-21-14",
-  "ultimaActualizacion": "2026-12-26T05:21:14.959Z",
+  "version": "v2026-12-26T05-23-50",
+  "ultimaActualizacion": "2026-12-26T05:23:50.762Z",
   "tiendas": [
     {
       "id": 1,
@@ -2263,7 +2263,7 @@
         {
           "id": 1008,
           "nombre": "Churrasco",
-          "descripcion": "",
+          "descripcion": "Churrasco a la parrilla, papas a la francesa, salsa de la casa y especias",
           "precio": 35000,
           "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Filete%20a%20la%20parrilla%20con%20papas%20y%20salsa_200kb.webp",
           "badge": "Disponible",
@@ -4411,7 +4411,7 @@
     {
       "id": 1008,
       "nombre": "Churrasco",
-      "descripcion": "",
+      "descripcion": "Churrasco a la parrilla, papas a la francesa, salsa de la casa y especias",
       "precio": 35000,
       "imagen_url": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/main/gusto%20pan/Filete%20a%20la%20parrilla%20con%20papas%20y%20salsa_200kb.webp",
       "badge": "Disponible",
