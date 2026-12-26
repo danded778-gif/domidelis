@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-26T05-28-55",
-  "ultimaActualizacion": "2026-12-26T05:28:55.721Z",
+  "version": "v2026-12-26T05-29-23",
+  "ultimaActualizacion": "2026-12-26T05:29:23.022Z",
   "tiendas": [
     {
       "id": 1,
@@ -7806,7 +7806,7 @@
     },
     {
       "id": 601,
-      "id_producto": 1005,
+      "id_producto": "",
       "grupo": "Acompañamiento",
       "nombre": "frijoles",
       "precio": 0,
@@ -7816,7 +7816,7 @@
     },
     {
       "id": 602,
-      "id_producto": 1006,
+      "id_producto": "",
       "grupo": "Proteína",
       "nombre": "carne res",
       "precio": 0,
@@ -7826,7 +7826,7 @@
     },
     {
       "id": 603,
-      "id_producto": 1007,
+      "id_producto": "",
       "grupo": "Proteína",
       "nombre": "carne cerdo",
       "precio": 0,
