@@ -1,6 +1,6 @@
 {
-  "version": "v2026-12-30T22-42-01",
-  "ultimaActualizacion": "2026-12-30T22:42:01.623Z",
+  "version": "v2027-01-01T18-04-42",
+  "ultimaActualizacion": "2027-01-01T18:04:42.786Z",
   "tiendas": [
     {
       "id": 1,
@@ -1151,7 +1151,7 @@
       "nombre": "Dulce fusión",
       "descripcion": "Restaurante Bar Cafe",
       "direccion": "la judea",
-      "horario": "{\"mon\":\"08:00 - 20:00\",\"tue\":\"08:00 - 20:00\",\"wed\":\"08:00 - 20:00\",\"thu\":\"08:00 - 20:00\",\"fri\":\"08:00 - 20:00\",\"sat\":\"08:00 - 21:00\",\"sun\":\"08:00 - 21:00\"}",
+      "horario": "{\"mon\":\"08:00 - 20:00\",\"tue\":\"08:00 - 20:00\",\"wed\":\"08:00 - 20:00\",\"thu\":\"08:00 - 20:00\",\"fri\":\"cerrado\",\"sat\":\"08:00 - 21:00\",\"sun\":\"08:00 - 21:00\"}",
       "rating": 5,
       "imagen": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@refs/heads/main/Dulce%20fusion/dulcefusion.png",
       "promovida": 1,
