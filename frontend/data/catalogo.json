@@ -1,6 +1,6 @@
 {
-  "version": "v2027-01-01T18-04-42",
-  "ultimaActualizacion": "2027-01-01T18:04:42.786Z",
+  "version": "v2027-01-01T18-05-08",
+  "ultimaActualizacion": "2027-01-01T18:05:08.116Z",
   "tiendas": [
     {
       "id": 1,
@@ -1903,7 +1903,7 @@
       "nombre": "Mr Pollo",
       "descripcion": "el Santuario",
       "direccion": "Cl. 45 #42-6, El Santuario, Antioquia",
-      "horario": "{\"mon\":\"08:00 - 20:00\",\"tue\":\"08:00 - 20:00\",\"wed\":\"08:00 - 20:00\",\"thu\":\"08:00 - 20:00\",\"fri\":\"08:00 - 20:00\",\"sat\":\"08:00 - 20:00\",\"sun\":\"08:00 - 20:00\"}",
+      "horario": "{\"mon\":\"08:00 - 20:00\",\"tue\":\"08:00 - 20:00\",\"wed\":\"08:00 - 20:00\",\"thu\":\"08:00 - 20:00\",\"fri\":\"cerrado\",\"sat\":\"08:00 - 20:00\",\"sun\":\"08:00 - 20:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/Mr.pollo/Restaurante%20Mr.%20Pollo%20al%20anochecer_201kb.jpg",
       "promovida": 0,
