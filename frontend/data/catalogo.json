@@ -1,6 +1,6 @@
 {
-  "version": "v2027-01-01T18-05-52",
-  "ultimaActualizacion": "2027-01-01T18:05:52.485Z",
+  "version": "v2027-01-01T18-06-09",
+  "ultimaActualizacion": "2027-01-01T18:06:09.956Z",
   "tiendas": [
     {
       "id": 1,
@@ -1578,7 +1578,7 @@
       "nombre": "Don perro",
       "descripcion": "Sabor Criminal",
       "direccion": "Parque Lineal",
-      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"17:30 - 22:00\",\"thu\":\"17:30 - 22:00\",\"fri\":\"17:30 - 22:00\",\"sat\":\"17:30 - 22:00\",\"sun\":\"17:30 - 22:00\"}",
+      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"17:30 - 22:00\",\"thu\":\"17:30 - 22:00\",\"fri\":\"cerrado\",\"sat\":\"17:30 - 22:00\",\"sun\":\"17:30 - 22:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/don%20perro/Hamburguesas%20Don%20Perro%20de%20Noche_200kb.jpg",
       "promovida": 0,
