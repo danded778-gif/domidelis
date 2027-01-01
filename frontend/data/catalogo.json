@@ -1,6 +1,6 @@
 {
-  "version": "v2027-01-01T18-07-05",
-  "ultimaActualizacion": "2027-01-01T18:07:05.427Z",
+  "version": "v2027-01-01T19-23-58",
+  "ultimaActualizacion": "2027-01-01T19:23:58.418Z",
   "tiendas": [
     {
       "id": 1,
@@ -1047,7 +1047,7 @@
       "nombre": "Chorizos Santuarianos",
       "descripcion": "Comidas rapidas",
       "direccion": "Autopista Medellín-Bogotá #42a35, El Santuario, Antioquia",
-      "horario": "{\"mon\":\"14:00 - 22:00\",\"tue\":\"14:00 - 22:00\",\"wed\":\"14:00 - 22:00\",\"thu\":\"08:00 - 22:00\",\"fri\":\"14:00 - 22:00\",\"sat\":\"14:00 - 23:00\",\"sun\":\"14:00 - 23:00\"}",
+      "horario": "{\"mon\":\"14:00 - 22:00\",\"tue\":\"14:00 - 22:00\",\"wed\":\"14:00 - 22:00\",\"thu\":\"08:00 - 22:00\",\"fri\":\"cerrado\",\"sat\":\"14:00 - 23:00\",\"sun\":\"14:00 - 23:00\"}",
       "rating": 5,
       "imagen": "https://cdn.jsdelivr.net/gh/soluvencon/imagenes-domicilios@refs/heads/main/chorizosantuariano/chorizosantuarianocopia_100kb.jpg",
       "promovida": 0,
