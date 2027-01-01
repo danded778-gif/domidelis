@@ -1,6 +1,6 @@
 {
-  "version": "v2027-01-01T18-05-08",
-  "ultimaActualizacion": "2027-01-01T18:05:08.116Z",
+  "version": "v2027-01-01T18-05-22",
+  "ultimaActualizacion": "2027-01-01T18:05:22.993Z",
   "tiendas": [
     {
       "id": 1,
@@ -1812,7 +1812,7 @@
       "nombre": "Pika Peke",
       "descripcion": "Aqui No Hay Remordimiento",
       "direccion": "Carrera 50 # 49-81",
-      "horario": "{\"mon\":\"09:00 - 21:00\",\"tue\":\"09:00 - 21:00\",\"wed\":\"09:00 - 21:00\",\"thu\":\"09:00 - 21:00\",\"fri\":\"09:00 - 21:00\",\"sat\":\"09:00 - 21:00\",\"sun\":\"09:00 - 21:00\"}",
+      "horario": "{\"mon\":\"09:00 - 21:00\",\"tue\":\"09:00 - 21:00\",\"wed\":\"09:00 - 21:00\",\"thu\":\"09:00 - 21:00\",\"fri\":\"cerrado\",\"sat\":\"09:00 - 21:00\",\"sun\":\"09:00 - 21:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/pikapeke/Pika%20%26%20Peke_%20Picader%C3%ADa%20acogedora.webp",
       "promovida": 0,
