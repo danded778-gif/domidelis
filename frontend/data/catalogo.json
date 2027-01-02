@@ -1,6 +1,6 @@
 {
-  "version": "v2027-01-02T14-54-44",
-  "ultimaActualizacion": "2027-01-02T14:54:44.335Z",
+  "version": "v2027-01-02T14-55-05",
+  "ultimaActualizacion": "2027-01-02T14:55:05.747Z",
   "tiendas": [
     {
       "id": 1,
@@ -1734,7 +1734,7 @@
       "nombre": "Kiosko la Judea",
       "descripcion": "La judea",
       "direccion": "P. La judea",
-      "horario": "{\"mon\":\"15:00 - 21:00\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"15:00 - 21:00\",\"fri\":\"15:00 - 21:00\",\"sat\":\"13:00 - 23:00\",\"sun\":\"13:00 - 22:00\"}",
+      "horario": "{\"mon\":\"cerrado\",\"tue\":\"cerrado\",\"wed\":\"cerrado\",\"thu\":\"15:00 - 21:00\",\"fri\":\"15:00 - 21:00\",\"sat\":\"13:00 - 23:00\",\"sun\":\"13:00 - 22:00\"}",
       "rating": 5,
       "imagen": "https://raw.githubusercontent.com/soluvencon/imagenes-domicilios/refs/heads/main/kioskojudea/Plaza%20urbana%20con%20pabell%C3%B3n%20y%20visitantes_200kb.jpg",
       "promovida": 0,
