@@ -50,11 +50,11 @@ messaging.onBackgroundMessage((payload) => {
 
 // 2. Estrategia PWA: Cache First + Network Fallback
 const isDev = false;
-// ★ v2.1 — TOQUE 1: versión subida (era v2.0). Al activarse, el SW borra
+// ★ v2.1 — TOQUE 1: versión subida (era v2.3.16). Al activarse, el SW borra
 //   todo caché que no sea este nombre ni el de imágenes: se lleva puesta
 //   la basura acumulada por el truco viejo del ?v= (una copia del catálogo
 //   por visita) y obliga a re-precachear la lista nueva de archivos.
-const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.16';
+const CACHE_NAME = isDev ? 'dev-' + Date.now() : 'domidelis-v2.3.17';
 // ★ v2.1 — imágenes SIN tocar (v2.0): se conservan entre versiones.
 const IMAGES_CACHE_NAME = 'domidelis-img-cache-v2.1.3';
 
